@@ -310,8 +310,8 @@
     <div class="cmd-grid">
       <a class="cmd-next" href="lecturas_rivales.html">
         <div class="cmd-next-tag" id="cmdNextTag">🏆 Campeones Copa de la Liga · ⚑ Próximo partido</div>
-        <div class="cmd-next-vs" id="cmdNextVs">Coquimbo Unido <span>vs</span> Everton</div>
-        <div class="cmd-next-meta" id="cmdNextMeta">Sáb 21 nov · 12:00 · Estadio Bicentenario F. Sánchez Rumoroso (local) · Everton PROPONE — primer rival propositivo de peso</div>
+        <div class="cmd-next-vs" id="cmdNextVs">Coquimbo Unido <span>vs</span> Deportes Limache</div>
+        <div class="cmd-next-meta" id="cmdNextMeta">Sáb 29 nov · Estadio Bicentenario F. Sánchez Rumoroso (local) · Limache: ataque potente (Castro 13, Sosa 8) y la defensa más frágil que enfrentamos</div>
         <div class="cmd-next-cta">Ver lectura del rival →</div>
       </a>
       <div class="cmd-kpis" id="cmdKpis">
@@ -340,7 +340,7 @@
     <h3>Informe ejecutivo</h3>
     <div id="reporte"></div>
     <div class="glos" id="comoLeer"></div>
-    <p class="sub">Fuentes: FBref (detalle partido-a-partido) + CFDB (totales oficiales). 🏆 <b>CAMPEONES DE LA COPA DE LA LIGA</b> (final 3-0 a O'Higgins, 14-11: doblete de Riveros + Vadalá, 2,21 xG con 38% de balón). Liga 2026 reconciliada (CFDB): <b>27 PJ · 11-5-11 · 38 pts · 6º</b> (GF 39 / GC 36, DG +3) — <b>racha de 3 victorias</b> entre todas las competencias (La Calera 1-0, Audax 1-0, O'Higgins 3-0). Próximo (liga, fecha 28): <b>Everton de local</b> (sáb 21-11, Rumoroso). Actualizado <span id="fecha"></span>.</p>
+    <p class="sub">Fuentes: FBref (detalle partido-a-partido) + CFDB (totales oficiales). 🏆 <b>CAMPEONES DE LA COPA DE LA LIGA</b>. Liga 2026 (CFDB): <b>28 PJ · 12-5-11 · 41 pts</b> (GF 41 / GC 37) tras <b>GANAR 2-1 a Everton</b> (fecha 28, gol de Pratto al 90+7'). Próximo (liga, fecha 29): <b>Deportes Limache de local</b> (sáb 29-11, Rumoroso) — ataque potente y defensa frágil. Actualizado <span id="fecha"></span>.</p>
   </section>
 
   <!-- ===== IDENTIDAD / ESTILO ===== -->
@@ -722,6 +722,7 @@
 <script src="wyscout_audax.js"></script>
 <script src="wyscout_ohiggins.js"></script>
 <script src="wyscout_everton.js"></script>
+<script src="wyscout_limache.js"></script>
 <script src="wyscout_acumulado.js"></script>
 <script>
 const C={gold:'#ffd200',blue:'#7fb0ff',mut:'#b7b7ad',green:'#4ad991',amber:'#ffcf5c',red:'#ff6b6b',grid:'rgba(255,210,0,.10)'};
@@ -1781,7 +1782,7 @@ $('#modeSwitch').onclick=function(){this.classList.toggle('on');document.body.cl
       }
     }catch(e){}
     if(typeof WYSCOUT!=='undefined' && WYSCOUT.equipos){
-      var map=[['Colo-Colo',ADVC.colo],['Ñublense',ADVC.nub],['Unión La Calera',ADVC.cal],['Audax Italiano','#b07cff'],["O'Higgins",'#ff8a5c'],['Everton','#5cc8ff']];
+      var map=[['Colo-Colo',ADVC.colo],['Ñublense',ADVC.nub],['Unión La Calera',ADVC.cal],['Audax Italiano','#b07cff'],["O'Higgins",'#ff8a5c'],['Everton','#5cc8ff'],['Deportes Limache','#b6ff5c']];
       for(var i=0;i<map.length;i++){
         var e=WYSCOUT.equipos[map[i][0]]; if(!e||!e.partidos)continue;
         var p=e.partidos;

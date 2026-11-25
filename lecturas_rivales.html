@@ -13,6 +13,7 @@
 <script src="wyscout_audax.js"></script>
 <script src="wyscout_ohiggins.js"></script>
 <script src="wyscout_everton.js"></script>
+<script src="wyscout_limache.js"></script>
 <script src="wyscout_acumulado.js"></script>
 <script src="nosotros.js"></script>
 <script src="liga_wyscout.js"></script>
@@ -352,8 +353,10 @@ function renderHudl(f){
          <div class="sub" style="margin-top:6px">Enlace más usado: <b>${esc(w.redPases.enlaceTop)}</b>.</div></div>
      </div>`+
 
-    `<div class="card"><h3>Jugadores clave a neutralizar</h3><div class="scroll-x"><table><thead><tr><th>#</th><th>Jugador</th><th>Rol</th><th>Métrica Wyscout</th></tr></thead><tbody>`+
-       w.jugadores.map(j=>`<tr><td class="num">${j.d}</td><td><b>${esc(j.n)}</b></td><td>${esc(j.rol)}</td><td class="sub">${esc(j.metr)}</td></tr>`).join('')+
+    `<div class="card"><h3>Jugadores clave a neutralizar</h3>`+
+     (w.jugadores.some(j=>j.perdProp!=null)?`<div class="sub" style="margin-bottom:6px"><b>Pérd. ½ propia</b> = balones perdidos en su propia mitad por partido (promedio Hudl). Cuanto más alto, más rentable es presionarlo ahí: es una zona de robo para nuestra transición. <span class="badge b-dato">DATO WYSCOUT</span></div>`:'')+
+     `<div class="scroll-x"><table><thead><tr><th>#</th><th>Jugador</th><th>Rol</th><th>Pérd. ½ propia</th><th>Métrica Wyscout</th></tr></thead><tbody>`+
+       w.jugadores.map(j=>{const pp=j.perdProp!=null?j.perdProp:null;const hot=pp!=null&&pp>=11;return `<tr><td class="num">${j.d}</td><td><b>${esc(j.n)}</b></td><td>${esc(j.rol)}</td><td class="num"${hot?' style="color:var(--gold);font-weight:800"':''}>${pp!=null?pp:'—'}</td><td class="sub">${esc(j.metr)}</td></tr>`;}).join('')+
        `</tbody></table></div></div>`+
 
     (w.balonParado?`<div class="card"><h3>Balón parado y debilidad aérea</h3>
