@@ -83,27 +83,29 @@ if(N&&PM){
 H('3) Próximo rival coherente en el sitio');
 const RIV=loadConst('rivales_prematch.js','RIVALES');
 let next=null;
-if(RIV&&RIV.rivales){
-  // último partido jugado (fixtures LIG con resultado)
-  const played=FIX.filter(x=>x.comp==='LIG'&&['W','D','L'].includes(x.res)).map(x=>x.date).sort();
+if(RIV&&RIV.fixture){
+  // último partido jugado (cualquier comp con resultado W/D/L)
+  const played=FIX.filter(x=>['W','D','L'].includes(x.res)).map(x=>x.date).sort();
   const lastPlayed=played[played.length-1]||'2000-01-01';
-  const fut=RIV.rivales.filter(r=>r.date> lastPlayed).sort((a,b)=>a.date<b.date?-1:1);
+  // próximo = el partido futuro MÁS CERCANO de rivales_prematch.fixture (incluye Copa Chile)
+  const fut=(RIV.fixture||[]).filter(r=>r.date> lastPlayed).sort((a,b)=>a.date<b.date?-1:1);
   next=fut[0]||null;
 }
 if(!next) warn('no pude derivar el próximo rival de rivales_prematch');
 else{
-  ok(`próximo rival derivado: ${next.opp} (${next.date}, ${next.ven==='H'?'local':'visita'})`);
+  const comp = next.comp==='COPA'?'Copa Chile':next.comp==='LIG'?'liga':next.comp;
+  ok(`próximo partido derivado: ${next.opp} (${next.date}, ${next.ven==='H'?'local':'visita'}, ${comp})`);
   // ¿lo muestra el dashboard EN EL ELEMENTO del próximo partido (no en cualquier parte)?
   const idx=exists('index_conapi.html')?fs.readFileSync('index_conapi.html','utf8'):'';
-  const key=next.opp.replace(/^D\. /,''); // "D. Limache" -> "Limache"
+  const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[^a-z]/g,'');
+  const lastWord=next.opp.trim().split(/\s+/).pop().replace(/[.'`]/g,''); // palabra distintiva: Chile, Limache, Higgins...
   const mNext=idx.match(/id="cmdNextVs"[^>]*>([\s\S]*?)<\/div>/);
   const mMeta=idx.match(/id="cmdNextMeta"[^>]*>([\s\S]*?)<\/div>/);
   const zone=(mNext?mNext[1]:'')+' '+(mMeta?mMeta[1]:'');
-  (zone.includes(next.opp)||zone.includes(key))?ok(`index_conapi muestra "${key}" en la tarjeta de próximo partido`):bad(`la tarjeta de próximo partido del index NO muestra "${key}" (dice: "${zone.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim().slice(0,60)}")`);
-  // ¿tiene módulo Wyscout?
-  const slug=key.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]/g,'');
-  const mod='wyscout_'+slug+'.js';
-  exists(mod)?ok(`módulo del próximo rival presente (${mod})`):warn(`sin módulo Wyscout para el próximo rival (${mod}) — lectura proxy`);
+  (norm(zone).includes(norm(lastWord)))?ok(`index_conapi muestra "${next.opp}" en la tarjeta de próximo partido`):bad(`la tarjeta de próximo partido del index NO coincide con "${next.opp}" (dice: "${zone.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim().slice(0,60)}")`);
+  // ¿tiene módulo Wyscout? (buscar por contenido: qué archivo monta ese rival)
+  const modFile=fs.readdirSync('.').filter(f=>/^wyscout_[a-z]+\.js$/.test(f)).find(f=>fs.readFileSync(f,'utf8').includes('WYSCOUT.equipos["'+next.opp+'"]'));
+  modFile?ok(`módulo del próximo rival presente (${modFile})`):warn(`sin módulo Wyscout para "${next.opp}" — lectura proxy`);
 }
 
 /* ===== 4. MÓDULOS WYSCOUT DE RIVALES ===== */
