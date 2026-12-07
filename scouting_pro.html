@@ -121,14 +121,14 @@
   <!-- 2. INFRAVALORADOS -->
   <section class="pane" id="p-inf">
     <div class="card">
-      <div class="formula">undervaluation = performance_index − market_index</div>
+      <div class="formula">undervaluation = rendimiento proyectado − market_index</div>
       <div class="sub" style="margin-top:6px">performance_index (0-100): percentiles en su línea de ataque (goles+asist./90, proxy de xG+xA), creación (pases clave + ocasiones claras /90), defensa (entradas + intercepciones + duelos /90) y minutos.
-        market_index (0-100): percentil del valor de mercado, corregido por edad (el mercado paga juventud) y años de contrato.</div>
+        Rendimiento proyectado = performance_index × margen de mejora (M) del Potential: castiga a los mayores del pico de su línea. market_index (0-100): percentil del valor de mercado, corregido por edad (el mercado paga juventud) y años de contrato.</div>
       <div class="warn" id="infwarn" style="margin-top:10px"></div>
       <div class="row" style="margin-top:10px">
         <select id="infclub"><option value="">Todos los clubes</option></select>
         <select id="inflin"><option value="">Todas las líneas</option><option value="ARQ">Arqueros</option><option value="DEF">Defensas</option><option value="MED">Mediocampo</option><option value="DEL">Delanteros</option></select>
-        <label class="sub">Edad ≤ <input id="infedad" type="number" style="width:60px"></label>
+        <label class="sub">Edad ≤ <input id="infedad" type="number" value="29" style="width:60px"></label>
         <label class="sub">Presupuesto (valor ≤ €) <input id="infpres" type="number" step="50000" style="width:110px"></label>
       </div>
     </div>
@@ -281,11 +281,11 @@
     const club=$('infclub').value,lin=$('inflin').value,ed=+$('infedad').value||0,pres=+$('infpres').value||0;
     const L=J.filter(j=>j.perf!=null&&(!club||j.eq===club)&&(!lin||j.linea===lin)&&(!ed||(j.edad!=null&&j.edad<=ed))&&(!pres||(j.valor!=null&&j.valor<=pres)))
       .sort((a,b)=>M.con_mercado?((b.underv??-999)-(a.underv??-999)):(b.perf-a.perf));
-    let h=`<tr><th>#</th><th>Jugador</th><th>Club</th><th>Pos</th><th class="n">Edad</th><th>performance_index</th><th class="n">Ataque</th><th class="n">Creación</th><th class="n">Defensa</th><th class="n">Minutos</th><th class="n">market_index</th><th class="n">undervaluation</th><th class="n">Contrato</th></tr>`;
+    let h=`<tr><th>#</th><th>Jugador</th><th>Club</th><th>Pos</th><th class="n">Edad</th><th>performance_index</th><th class="n">Ataque</th><th class="n">Creación</th><th class="n">Defensa</th><th class="n">Minutos</th><th class="n">Proyectado</th><th class="n">market_index</th><th class="n">undervaluation</th><th class="n">Contrato</th></tr>`;
     L.forEach((j,i)=>{const d=j.perf_det||{};
       h+=`<tr class="${j.eq==='Coquimbo Unido'?'coq':''}"><td>${i+1}</td><td>${esc(NOM(j))}</td><td>${esc(j.eq)}</td><td>${j.pos}</td><td class="n">${j.edad??'—'}</td><td>${bar(j.perf)}</td>
         <td class="n">${d.ataque??'—'}</td><td class="n">${d.creacion??'—'}</td><td class="n">${d.defensa??d.rol_ADS??'—'}</td><td class="n">${d.minutos??'—'}</td>
-        <td class="n">${f1(j.market)}</td><td class="n" style="${j.underv>0?'color:var(--green)':''}">${f1(j.underv)}</td><td class="n">${j.contrato||'—'}</td></tr>`;});
+        <td class="n">${f1(j.perf_proj)}</td><td class="n">${f1(j.market)}</td><td class="n" style="${j.underv>0?'color:var(--green)':''}">${f1(j.underv)}</td><td class="n">${j.contrato||'—'}</td></tr>`;});
     $('tinf').innerHTML=h;
   }
   ['infclub','inflin','infedad','infpres'].forEach(id=>$(id).oninput=renderInf);renderInf();

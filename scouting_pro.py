@@ -371,8 +371,6 @@ for j in con_valor:
         anios = (int(ch[:4]) - HOY.year) + (int(ch[5:7]) - HOY.month) / 12 if len(ch) >= 7 else int(ch[:4]) - HOY.year
         aj += 5 * clip(anios - 1.5, -1.5, 2)
     j["market"] = round(clip(base_v + aj, 0, 100), 1)
-    if j.get("perf") is not None:
-        j["underv"] = round(j["perf"] - j["market"], 1)
 
 # ------------------------------------------------------------------ 5. Potential Score
 for j in J:
@@ -434,6 +432,14 @@ for j in J:
     j["pot_conf"] = ("alta" if j.get("roles") and j["edad"] is not None else
                      "media" if j.get("roles") else "baja")
 
+# undervaluation = rendimiento PROYECTADO - market_index. Proyectado = performance_index x margen de mejora (M)
+# del Potential, para que un veterano barato no aparezca como "infravalorado" solo por su edad [INFERENCIA]
+for j in J:
+    if j.get("perf") is not None and j.get("market") is not None:
+        m = (j.get("pot_c") or {}).get("M", 1.0)
+        j["perf_proj"] = round(min(100.0, j["perf"] * m), 1)
+        j["underv"] = round(j["perf_proj"] - j["market"], 1)
+
 # ------------------------------------------------------------------ 6. alertas
 AL = []
 
@@ -483,7 +489,7 @@ for j in J:
     if am is not None and am >= 4:
         alerta(j, "disciplina", f"{int(am)} amarillas en el torneo (4 = riesgo de suspensión, 5 = suspensión).", "DATO")
     # e2) riesgo de lesión: historial de los últimos 12 meses (Transfermarkt) [DATO + HIPÓTESIS del umbral]
-    if j["les_dias"] is not None and (j["les_n"] >= 2 or j["les_dias"] >= 45):
+    if j["les_dias"] is not None and (j["les_n"] >= 3 or j["les_dias"] >= 60):
         alerta(j, "lesion", f"{j['les_n']} lesiones y {j['les_dias']} días fuera en los últimos 12 meses.", "DATO")
     # f) contrato por vencer + rendimiento ascendente (solo si hay mercado cargado)
     if j["mkt"] and j["mkt"].get("contrato_hasta") and j["mkt"]["contrato_hasta"][:7] <= f"{HOY.year + 1}-06":
@@ -513,7 +519,7 @@ for j in J:
         edad=j["edad"], edad_f=j["edad_fuente"], min=j["min"], pj=j["pj"],
         cuota=None if j["cuota"] is None else round(j["cuota"], 3), min_base=j["min_base"],
         roles=j.get("roles", {}), rol_top=j.get("rol_top"), perf=j.get("perf"), perf_det=j.get("perf_det"),
-        market=j.get("market"), underv=j.get("underv"),
+        market=j.get("market"), underv=j.get("underv"), perf_proj=j.get("perf_proj"),
         valor=num(j["mkt"]["valor_mercado_eur"]) if j["mkt"] and j["mkt"].get("valor_mercado_eur") else None,
         contrato=(j["mkt"] or {}).get("contrato_hasta") or None,
         pot=j.get("pot"), pot_c=j.get("pot_c"), pot_cob=j.get("pot_cob"), pot_conf=j.get("pot_conf"),
