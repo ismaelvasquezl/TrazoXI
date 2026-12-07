@@ -14,29 +14,27 @@ import json
 from pathlib import Path
 BASE = Path(__file__).resolve().parent  # ruta relativa al script (blindaje de ruta)
 
-# candidatos: (n, team, min, mp, g, a, rating, pass, kp, sh, sot, bc, tk, intc, du, dr, fl, yc, rc)
-K=["n","team","min","mp","g","a","rating","pass","kp","sh","sot","bc","tk","intc","du","dr","fl","yc","rc"]
-def mk(*v): return dict(zip(K,v))
-POOL={
- "CF":[mk("Jorge Sáez","U. La Calera",1593,18,9,1,7.13,59.80,7,40,15,1,21,5,82,7,11,2,0),
-       mk("Nelson Da Silva","Palestino",1225,17,9,2,7.03,62.60,11,46,19,1,7,1,82,7,19,3,1),
-       mk("Arnaldo Castillo","O'Higgins",1562,22,8,0,6.96,68.07,12,47,24,4,8,4,91,7,28,5,0)],
- "AM":[mk("Matías Plaza","Ñublense",1345,22,2,5,7.18,80.53,35,26,7,3,37,14,86,18,17,3,0),
-       mk("Bryan Carvallo","Cobresal",1194,21,1,5,7.09,82.65,43,21,6,3,17,9,67,17,15,1,0),
-       mk("Matías Palavecino","U. Católica",1268,21,2,6,7.17,81.10,29,30,11,10,13,5,57,21,10,3,1)],
- "CB":[mk("Enzo Ferrario","Audax Italiano",1791,20,1,0,6.94,85.23,2,7,1,0,32,19,114,7,14,3,0),
-       mk("Rafael Caroca","Huachipato",1890,21,1,0,6.90,89.80,3,13,4,1,28,32,97,1,13,3,0),
-       mk("Franco Bechtholdt","Cobresal",1381,20,0,0,6.69,84.24,0,4,0,0,37,22,79,1,21,4,1)],
- "DM":[mk("Francis Mac Allister","Deportes La Serena",1683,20,0,0,6.78,77.48,2,8,0,0,44,25,88,5,13,7,1),
-       mk("Jhojan Valencia","U. Católica",1456,21,0,0,6.85,86.04,10,10,2,0,42,19,73,9,30,7,0),
-       mk("Felipe Ogaz","O'Higgins",1746,22,1,1,6.93,85.10,12,5,2,1,39,32,77,3,20,4,0)],
-}
-# titular actual de Coquimbo (baseline) por puesto: (nombre, headline metric value)
+from datos import leer, jugador
+
+# Datos: data/scouting_candidatos.csv (qué jugadores se evalúan por puesto) +
+# data/jugadores_temporada.csv (sus estadísticas CFDB). El orden del CSV se respeta.
+def mk(r):
+    return dict(n=r["nombre_completo"] or r["jugador"],team=r["equipo"],min=r["min"],mp=r["pj"],g=r["goles"],
+                a=r["asist"],rating=r["rating"],**{"pass":r["pase_pct"]},kp=r["pases_clave"],sh=r["tiros"],
+                sot=r["tiros_arco"],bc=r["big_chances"],tk=r["entradas"],intc=r["intercepciones"],
+                du=r["duelos_ganados"],dr=r["regates"],fl=r["faltas"],yc=r["amarillas"],rc=r["rojas"])
+POOL={}
+for c in leer("scouting_candidatos"):
+    POOL.setdefault(c["puesto"],[]).append(mk(jugador(c["equipo"],c["jugador"])))
+# titular actual de Coquimbo (baseline) por puesto: nombre elegido aquí, cifras desde el CSV
+COQ="Coquimbo Unido"
+def _p90(n,k): r=jugador(COQ,n); return round(r[k]/(r["min"]/90),2)
+_j=jugador(COQ,"Johansen"); _gz=jugador(COQ,"Gazzolo")
 BASE_INC={
- "CF":dict(nombre="Johansen", g90=round(7/(1317/90),2), conv=round(7/30*100,1)),
- "AM":dict(nombre="Vadalá", kp90=round(14/(990/90),2)),
- "CB":dict(nombre="Gazzolo", int90=round(20/(1620/90),2), duel90=round(95/(1620/90),2), passpct=80.4),
- "DM":dict(nombre="Camargo", tk90=round(36/(1489/90),2), int90=round(18/(1489/90),2)),
+ "CF":dict(nombre="Johansen", g90=_p90("Johansen","goles"), conv=round(_j["goles"]/_j["tiros"]*100,1)),
+ "AM":dict(nombre="Vadalá", kp90=_p90("Vadalá","pases_clave")),
+ "CB":dict(nombre="Gazzolo", int90=_p90("Gazzolo","intercepciones"), duel90=_p90("Gazzolo","duelos_ganados"), passpct=round(_gz["pase_pct"],1)),
+ "DM":dict(nombre="Camargo", tk90=_p90("Camargo","entradas"), int90=_p90("Camargo","intercepciones")),
 }
 NEED={
  "CF":dict(titulo="Delantero centro goleador", porque="Ningún jugador de Coquimbo en el top-10 de la liga; el gol depende solo de Johansen (0,48 g/90). Falta un '9' que garantice cifras.", metrica="goles por 90'", ref=f"Johansen {BASE_INC['CF']['g90']} g/90"),
