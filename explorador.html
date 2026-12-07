@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explorador de jugadores · Liga de Primera 2026 · por TrazoXI</title>
+<link rel="stylesheet" href="trazoxi_fx.css">
+<script src="trazoxi_guard.js"></script>
+<script src="explorador.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+  :root{--bg1:#0e1319;--panel:#151b22;--panel2:#1b222b;--gold:#ffd21f;--white:#f4f7fa;--txt:#dfe6ec;--mut:#aab8c4;
+    --teal:#3fd0c4;--green:#38d98a;--amber:#f5a623;--red:#ff5f5f;--line:rgba(255,255,255,.075);--line-gold:rgba(255,210,0,.22);
+    --r:14px;--f-display:'Barlow Condensed','Segoe UI',system-ui,sans-serif;--f-body:'Inter','Segoe UI',system-ui,Arial,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--f-body);color:var(--txt);line-height:1.45;background:radial-gradient(1200px 700px at 18% -8%,#14202c 0,#0d131a 52%,#090c10 100%) fixed}
+  h1,h2,h3,.brand{font-family:var(--f-display);letter-spacing:.3px}
+  header{position:sticky;top:0;z-index:40;background:rgba(8,11,15,.94);border-bottom:1px solid var(--line-gold)}
+  .hin{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+  .brand{font-weight:800;font-size:16px;color:var(--white)} .back{margin-left:auto;font-size:13px;color:var(--mut)}
+  a{color:var(--teal);text-decoration:none}
+  main{max-width:1280px;margin:0 auto;padding:14px 16px 80px}
+  h2{font-size:24px;margin:8px 0 2px} h3{font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:.7px;margin:2px 0 8px}
+  .sub{color:var(--mut);font-size:13px}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-top:12px}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  input,select,button{font:inherit;font-size:13px;color:var(--txt);background:var(--bg1);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+  button{cursor:pointer} button.pri{background:var(--gold);color:#0a0d11;border-color:var(--gold);font-weight:700}
+  .chip{border-radius:999px;padding:4px 10px;cursor:pointer;user-select:none;border:1px solid var(--line);background:var(--bg1);font-size:12.5px}
+  .chip.on{background:var(--gold);color:#0a0d11;border-color:var(--gold);font-weight:700}
+  .filt{display:grid;grid-template-columns:minmax(220px,1.4fr) 70px 1fr 90px 30px;gap:8px;align-items:center;margin-top:8px}
+  .filt input[type=range]{width:100%;accent-color:var(--gold);padding:0}
+  .filt .pv{font-size:12px;color:var(--mut)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px} th,td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+  th{color:var(--mut);font-weight:600;cursor:pointer;position:sticky;top:0;background:#141a21;z-index:2} th.s{color:var(--gold)}
+  td.n{text-align:right;font-variant-numeric:tabular-nums} tr.j:hover{background:rgba(255,255,255,.03);cursor:pointer}
+  tr.coq td:first-child{box-shadow:inset 3px 0 var(--gold)}
+  .b{display:inline-block;font-size:10.5px;border-radius:6px;padding:0 5px;margin-left:3px;border:1px solid var(--line);color:var(--mut)}
+  .b-m{color:var(--amber);border-color:var(--amber)} .b-ml{color:var(--red);border-color:var(--red)} .b-p{color:var(--teal);border-color:rgba(63,208,196,.4)}
+  .det{background:var(--bg1);white-space:normal} .det .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 16px;font-size:12px}
+  .det .g div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line)}
+  .tw{overflow:auto;max-height:70vh}
+  .foot{font-size:12px;color:var(--mut);margin-top:8px}
+</style>
+</head>
+<body>
+<header><div class="hin"><span class="brand">TrazoXI · Explorador de jugadores</span><a class="back" href="modelos_puesto.html">Modelos por puesto</a><a href="index.html" style="font-size:13px;color:var(--mut)">← Centro de análisis</a></div></header>
+<main>
+  <h2>Todos los jugadores de la liga, filtrados por sus métricas</h2>
+  <div class="sub" id="meta"></div>
+
+  <div class="card">
+    <h3>Filtros rápidos</h3>
+    <div class="row">
+      <input id="q" placeholder="Buscar jugador…" style="min-width:200px">
+      <select id="club"><option value="">Todos los clubes</option></select>
+      <label class="sub">Minutos ≥ <input id="minmin" type="number" value="0" step="90" style="width:80px"></label>
+      <label class="chip" id="cMulti">Solo multiposición</label>
+      <label class="chip" id="cMultiL">Solo multilínea</label>
+      <label class="chip" id="cAdv">Solo con métricas avanzadas</label>
+      <label class="chip" id="cWy">Solo con Wyscout</label>
+    </div>
+    <div class="row" id="puestos" style="margin-top:8px"></div>
+    <div class="row" style="margin-top:8px"><span class="sub">Modelos:</span><span id="presets" class="row"></span></div>
+  </div>
+
+  <div class="card">
+    <h3>Filtros por métrica</h3>
+    <div class="sub">Cada filtro deja solo a los jugadores que cumplen el umbral. Quien no tiene el dato queda fuera de ese filtro.</div>
+    <div id="filtros"></div>
+    <div class="row" style="margin-top:10px"><button class="pri" id="add">+ Agregar métrica</button><button id="limpiar">Limpiar todo</button><button id="csv">Descargar CSV</button></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><h3 style="margin:0" id="cuenta"></h3><span class="sub" id="orden"></span></div>
+    <div class="tw"><table id="tabla"></table></div>
+    <div class="foot" id="nota"></div>
+  </div>
+</main>
+<script>
+(function(){
+  if(typeof EXPLORADOR==='undefined'){document.getElementById('meta').textContent='Falta explorador.js';return;}
+  const E=EXPLORADOR,$=id=>document.getElementById(id),J=E.jugadores,MET={};E.metricas.forEach(m=>MET[m.k]=m);
+  const PUESTOS=['GK','CB','LB','RB','DM','CM','AM','SS','LW','RW','CF'];
+  const NP={GK:'Arquero',CB:'Central',LB:'Lateral izq.',RB:'Lateral der.',DM:'Contención',CM:'Volante central',AM:'Volante ofensivo',SS:'Segundo delantero',LW:'Extremo izq.',RW:'Extremo der.',CF:'Centrodelantero'};
+  const PERF={GK:['Arquero',['GK']],LI:['Lateral izq.',['LB']],CI:['Central izq.',['CB']],CD:['Central der.',['CB']],LD:['Lateral der.',['RB']],
+    'VC-R':['Contención recup.',['DM','CM']],'VC-O':['Contención organiz.',['DM','CM']],VCR:['Creación',['AM','CM','SS']],BTB:['Box to box',['CM','DM','AM']],
+    ED:['Extremo der.',['RW']],EI:['Extremo izq.',['LW']],CF:['Centrodelantero',['CF']],DD:['Delantero defensivo',['CF','SS']]};
+  const st={q:'',club:'',minmin:0,multi:false,multiL:false,adv:false,wy:false,puestos:new Set(),filtros:[],sort:'min',dir:-1,abierto:null};
+  const m=E.meta;
+  $('meta').innerHTML=`${m.jugadores} jugadores de ${m.equipos} clubes · ${m.cfdb_consultados} ya consultados en CFDB (el resto se suma día a día) · `+
+    `${m.con_avanzadas} con métricas avanzadas · ${m.con_wyscout} con Wyscout · <b>${m.multiposicion}</b> multiposición, <b>${m.multilinea}</b> en más de una línea.`;
+  $('nota').textContent=m.nota+' Fuentes: CFDB [DATO], datalabs/API-Football (secundaria), Hudl Wyscout [DATO Wyscout], índices de modelos_puesto.py.';
+  [...new Set(J.map(j=>j.eq))].sort().forEach(e=>$('club').insertAdjacentHTML('beforeend',`<option>${e}</option>`));
+  $('puestos').innerHTML='<span class="sub">Puesto:</span>'+PUESTOS.map(p=>`<span class="chip" data-p="${p}">${NP[p]}</span>`).join('');
+  $('presets').innerHTML=Object.entries(PERF).map(([k,v])=>`<span class="chip" data-perf="${k}">${v[0]}</span>`).join('');
+
+  const rango={};E.metricas.forEach(x=>{const vs=J.map(j=>j.v[x.k]).filter(v=>v!=null);rango[x.k]=vs.length?[Math.min(...vs),Math.max(...vs),vs.length]:[0,0,0];});
+  const opts=()=>{const g={};E.metricas.forEach(x=>(g[x.g]=g[x.g]||[]).push(x));
+    return Object.entries(g).map(([gr,xs])=>`<optgroup label="${gr}">`+xs.map(x=>`<option value="${x.k}">${x.l} · ${x.f} (${rango[x.k][2]})</option>`).join('')+'</optgroup>').join('');};
+  const fmt=v=>v==null?'—':(Number.isInteger(v)?v:(+v).toFixed(2));
+
+  function addFiltro(k,op,val){
+    k=k||'pases_clave_90';const r=rango[k];
+    st.filtros.push({k,op:op||'>=',val:val!=null?val:+(r[0]+(r[1]-r[0])/2).toFixed(2)});pintaFiltros();render();
+  }
+  function pintaFiltros(){
+    $('filtros').innerHTML=st.filtros.map((f,i)=>{const r=rango[f.k],step=(r[1]-r[0])>20?1:0.01;
+      return `<div class="filt" data-i="${i}"><select class="fk">${opts()}</select>
+        <select class="fo"><option value=">=">≥</option><option value="<=">≤</option></select>
+        <input type="range" class="fr" min="${r[0]}" max="${r[1]}" step="${step}" value="${f.val}">
+        <input type="number" class="fv" step="${step}" value="${f.val}">
+        <button class="fx" title="Quitar">✕</button>
+        <div class="pv" style="grid-column:1/-1">${MET[f.k].l}: rango en la liga ${fmt(r[0])} – ${fmt(r[1])} · ${r[2]} jugadores con el dato</div></div>`;}).join('');
+    document.querySelectorAll('.filt').forEach(el=>{const i=+el.dataset.i,f=st.filtros[i];
+      el.querySelector('.fk').value=f.k;el.querySelector('.fo').value=f.op;
+      el.querySelector('.fk').onchange=e=>{f.k=e.target.value;const r=rango[f.k];f.val=+(r[0]+(r[1]-r[0])/2).toFixed(2);pintaFiltros();render();};
+      el.querySelector('.fo').onchange=e=>{f.op=e.target.value;render();};
+      el.querySelector('.fr').oninput=e=>{f.val=+e.target.value;el.querySelector('.fv').value=f.val;render();};
+      el.querySelector('.fv').oninput=e=>{f.val=+e.target.value;el.querySelector('.fr').value=f.val;render();};
+      el.querySelector('.fx').onclick=()=>{st.filtros.splice(i,1);pintaFiltros();render();};});
+  }
+  function pasa(j){
+    if(st.q&&!(j.n+' '+j.corto).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(st.q))return false;
+    if(st.club&&j.eq!==st.club)return false;
+    if((j.v.min||0)<st.minmin)return false;
+    if(st.multi&&!j.multi)return false; if(st.multiL&&!j.multi_linea)return false;
+    if(st.adv&&j.v.pases_clave_90==null)return false; if(st.wy&&j.v.wy_xg_90==null)return false;
+    if(st.puestos.size&&!j.puestos.some(p=>st.puestos.has(p))&&!st.puestos.has(j.pos))return false;
+    for(const f of st.filtros){const v=j.v[f.k];if(v==null)return false;if(f.op==='>='?v<f.val:v>f.val)return false;}
+    return true;
+  }
+  function cols(){const base=['min','goles','asist'];const fk=st.filtros.map(f=>f.k);
+    const extra=st.sort&&!base.includes(st.sort)&&!fk.includes(st.sort)&&MET[st.sort]?[st.sort]:[];
+    return [...new Set([...base,...fk,...extra])];}
+  let ult=[];
+  function render(){
+    const C=cols();let L=J.filter(pasa);
+    L.sort((a,b)=>{const x=st.sort==='n'?a.n:a.v[st.sort],y=st.sort==='n'?b.n:b.v[st.sort];
+      if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (x>y?1:x<y?-1:0)*st.dir;});
+    ult=L;$('cuenta').textContent=`${L.length} jugadores`;
+    $('orden').textContent=st.sort?`· ordenado por ${st.sort==='n'?'nombre':MET[st.sort].l} ${st.dir<0?'↓':'↑'}`:'';
+    const th=(k,l)=>`<th data-s="${k}" class="${st.sort===k?'s':''}">${l}</th>`;
+    let h='<tr>'+th('n','Jugador')+'<th>Club</th><th>Puestos registrados</th>'+C.map(k=>th(k,MET[k].l)).join('')+'</tr>';
+    h+=L.slice(0,400).map(j=>{
+      const pu=(j.puestos.length?j.puestos:[j.pos].filter(Boolean)).map(p=>`<span class="b b-p">${p}</span>`).join('')+
+        (j.multi?'<span class="b b-m">multiposición</span>':'')+(j.multi_linea?'<span class="b b-ml">multilínea</span>':'')+(j.lado?`<span class="b">central ${j.lado}</span>`:'');
+      let r=`<tr class="j ${j.eq==='Coquimbo Unido'?'coq':''}" data-id="${j.id}"><td>${j.n}${j.estado==='pendiente'?' <span class="b">CFDB pendiente</span>':''}${j.base==='estimada'?' <span class="b">min. estimados</span>':''}</td><td>${j.eq}</td><td>${pu}</td>`+
+        C.map(k=>`<td class="n">${fmt(j.v[k])}</td>`).join('')+'</tr>';
+      if(st.abierto===j.id)r+=`<tr><td class="det" colspan="${3+C.length}">${detalle(j)}</td></tr>`;
+      return r;}).join('');
+    if(L.length>400)h+=`<tr><td colspan="${3+C.length}" class="sub">Se muestran 400 de ${L.length}: agrega filtros o descarga el CSV.</td></tr>`;
+    $('tabla').innerHTML=h;
+    document.querySelectorAll('th[data-s]').forEach(t=>t.onclick=()=>{const k=t.dataset.s;if(st.sort===k)st.dir*=-1;else{st.sort=k;st.dir=k==='n'?1:-1;}render();});
+    document.querySelectorAll('tr.j').forEach(t=>t.onclick=()=>{st.abierto=st.abierto===t.dataset.id?null:t.dataset.id;render();});
+  }
+  function detalle(j){
+    const g={};Object.entries(j.v).forEach(([k,v])=>{if(MET[k])(g[MET[k].g]=g[MET[k].g]||[]).push(`<div><span>${MET[k].l}</span><b>${fmt(v)}</b></div>`);});
+    const pd=Object.entries(j.pos_det).map(([p,s])=>`${NP[p]||p} (${s.join(', ')})`).join(' · ')||'sin registro';
+    return `<div class="sub" style="margin-bottom:6px"><b>Posiciones:</b> ${pd}${j.otros?` · <b>Otros clubes:</b> ${j.otros}`:''} · <b>Fuentes:</b> ${j.fuentes||'solo plantel CFDB'} · última aparición ${j.ult}</div>`+
+      Object.entries(g).map(([gr,xs])=>`<h3 style="margin-top:8px">${gr}</h3><div class="g">${xs.join('')}</div>`).join('');
+  }
+  $('q').oninput=e=>{st.q=e.target.value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');render();};
+  $('club').onchange=e=>{st.club=e.target.value;render();};
+  $('minmin').oninput=e=>{st.minmin=+e.target.value||0;render();};
+  [['cMulti','multi'],['cMultiL','multiL'],['cAdv','adv'],['cWy','wy']].forEach(([id,k])=>$(id).onclick=()=>{st[k]=!st[k];$(id).classList.toggle('on',st[k]);render();});
+  document.querySelectorAll('[data-p]').forEach(c=>c.onclick=()=>{const p=c.dataset.p;st.puestos.has(p)?st.puestos.delete(p):st.puestos.add(p);c.classList.toggle('on');render();});
+  document.querySelectorAll('[data-perf]').forEach(c=>c.onclick=()=>{
+    const k=c.dataset.perf;document.querySelectorAll('[data-perf]').forEach(x=>x.classList.toggle('on',x===c));
+    st.puestos=new Set(PERF[k][1]);document.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('on',st.puestos.has(x.dataset.p)));
+    st.sort='idx_'+k;st.dir=-1;render();});
+  $('add').onclick=()=>addFiltro();
+  $('limpiar').onclick=()=>{Object.assign(st,{q:'',club:'',minmin:0,multi:false,multiL:false,adv:false,wy:false,filtros:[],sort:'min',dir:-1});st.puestos.clear();
+    $('q').value='';$('club').value='';$('minmin').value=0;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));pintaFiltros();render();};
+  $('csv').onclick=()=>{const ks=E.metricas.map(x=>x.k);
+    const esc=s=>`"${String(s==null?'':s).replace(/"/g,'""')}"`;
+    const rows=[['id_cfdb','jugador','club','puestos','multiposicion','multilinea',...ks].map(esc).join(',')].concat(
+      ult.map(j=>[j.id,j.n,j.eq,j.puestos.join('/'),j.multi?1:0,j.multi_linea?1:0,...ks.map(k=>j.v[k])].map(esc).join(',')));
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+rows.join('\n')],{type:'text/csv'}));a.download='jugadores_filtrados.csv';a.click();};
+  render();
+})();
+</script>
+</body>
+</html>

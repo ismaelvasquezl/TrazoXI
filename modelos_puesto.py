@@ -270,6 +270,17 @@ with open(BASE / "data" / "modelos_puesto_ranking.csv", "w", newline="", encodin
     w.writeheader()
     w.writerows(ranking)
 
+# base por 90' de todos los jugadores con avanzadas (la usa explorador.py)
+M90 = ["pases_clave_90", "big_chances_90", "regates_90", "entradas_90", "intercepciones_90", "duelos_90", "tiros_90",
+       "tiros_arco_90", "faltas_90", "atajadas_90", "goles_recibidos_90", "goles_90", "asist_90", "tarjetas_90",
+       "pct_atajadas", "pase_pct", "rating"]
+with open(BASE / "data" / "jugadores_metricas_90.csv", "w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow(["id_cfdb", "equipo", "jugador", "pos", "base_tipo", "min_base", "min_actual"] + M90)
+    for b in sorted(base.values(), key=lambda b: (b["equipo"], b["jugador"])):
+        w.writerow([b["id_cfdb"], b["equipo"], b["jugador"], b["pos"], b["base_tipo"], b["min_base"], b["min_actual"]] +
+                   ["" if b[m] is None else round(b[m], 3) for m in M90])
+
 cob = dict(con_avanzadas=len(base), exactas=sum(b["base_tipo"] == "exacta" for b in base.values()),
            equipos=len({b["equipo"] for b in base.values()}), universo=len(uni),
            cfdb_pendientes=sum(1 for c in cfdb.values() if c["estado"] == "pendiente"))

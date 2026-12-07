@@ -114,3 +114,15 @@ promedio ponderado de percentiles del jugador dentro de su puesto, por 90'.
 Corre después de `extraer_jugadores.py`; a medida que se completa el barrido de CFDB, el pool por puesto
 crece solo. Como las avanzadas de CFDB están al corte de septiembre, los /90 usan los minutos de ese
 corte (exactos para los jugadores de `jugadores_temporada.csv`, estimados por club para el resto).
+
+## Explorador de jugadores — `explorador.py` + `explorador.html`
+
+Página con los 572 jugadores y filtros dinámicos: club, puesto, minutos, multiposición y cualquier
+cantidad de filtros "métrica ≥ / ≤ valor" sobre las 48 métricas (CFDB, datalabs, Wyscout e índices
+de los modelos por puesto). Ordena por cualquier columna, abre la ficha completa de cada jugador y
+descarga el listado filtrado en CSV. `explorador.py` corre después de `modelos_puesto.py` y se
+regenera con cada tanda de CFDB.
+
+`jugadores_posiciones.csv`: todos los puestos que registra cada fuente para cada jugador (plantel CFDB,
+sitio, FBref, Wyscout, perfil de carrera), con `multiposicion` (2 o más puestos) y `multilinea`
+(2 o más líneas). Es un piso: ninguna fuente trae hoy la posición partido a partido de toda la liga.
