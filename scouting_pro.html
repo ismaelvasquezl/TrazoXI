@@ -46,7 +46,7 @@
   .grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px} @media(max-width:900px){.grid2{grid-template-columns:1fr}}
   .al{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:8px 10px;margin:6px 0;background:var(--bg1)}
   .al.ascenso,.al.oportunidad,.al.juvenil,.al.valor{border-left-color:var(--green)} .al.minutos,.al.contrato{border-left-color:var(--amber)}
-  .al.descenso,.al.disciplina{border-left-color:var(--red)}
+  .al.descenso,.al.disciplina,.al.lesion{border-left-color:var(--red)}
   .warn{border:1px dashed var(--amber);border-radius:10px;padding:10px;color:var(--txt);font-size:13px;background:rgba(245,166,35,.06)}
   .foot{font-size:12px;color:var(--mut);margin-top:8px}
   code{background:var(--bg1);padding:1px 5px;border-radius:5px;font-size:12px}
@@ -153,7 +153,7 @@
   const COL=['#ffd21f','#3fd0c4','#ff5f5f','#38d98a'];
   $('meta').innerHTML=`${M.jugadores} jugadores evaluables de ${M.universo} · ${M.con_avanzadas} con métricas avanzadas CFDB · `+
     `edad conocida: <b>${M.con_edad}</b> · tendencia 2025→2026: <b>${M.con_tendencia}</b> · consistencia Wyscout: <b>${M.con_consistencia}</b> · valor de mercado: <b>${M.con_mercado}</b>. `+
-    `Lesiones, salario y contrato: sin fuente todavía.`;
+    (M.con_lesiones?`lesiones: <b>${M.con_lesiones}</b>.`:`Lesiones y contrato: pendientes de Transfermarkt.`);
   const clubs=[...new Set(J.map(j=>j.eq))].sort();
   ['potclub','infclub','alclub'].forEach(id=>clubs.forEach(c=>$(id).insertAdjacentHTML('beforeend',`<option>${esc(c)}</option>`)));
   document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
@@ -292,12 +292,13 @@
 
   /* ---------- 5. Alertas ---------- */
   const TIP={ascenso:'Rendimiento en alza',oportunidad:'Rinde con pocos minutos',juvenil:'Joven con volumen alto',minutos:'Caída de minutos',
-    contrato:'Contrato por vencer',valor:'Central joven y barato',descenso:'Rendimiento en baja',disciplina:'Riesgo de suspensión'};
+    contrato:'Contrato por vencer',valor:'Central joven y barato',descenso:'Rendimiento en baja',lesion:'Riesgo de lesión',disciplina:'Riesgo de suspensión'};
   const alOn=new Set(Object.keys(TIP));
   $('altipos').innerHTML=Object.entries(TIP).map(([k,l])=>{const n=S.alertas.filter(a=>a.tipo===k).length;return `<span class="chip on" data-k="${k}">${l} (${n})</span>`;}).join('');
   $('altipos').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const k=c.dataset.k;alOn.has(k)?alOn.delete(k):alOn.add(k);c.classList.toggle('on');renderAl();});
   $('alclub').oninput=renderAl;
-  $('alnota').innerHTML='Sin fuente aún: <b>riesgo de lesión</b> (CFDB no trae lesiones; se muestra el riesgo de suspensión por amarillas) y <b>contrato por vencer</b> / <b>central joven barato</b> (necesitan <code>jugadores_mercado.csv</code>). '+
+  $('alnota').innerHTML=(M.con_mercado?'':'Sin datos de mercado aún: <b>contrato por vencer</b> y <b>central joven barato</b> necesitan <code>jugadores_mercado.csv</code>. ')+
+    (M.con_lesiones?'':'<b>Riesgo de lesión</b> necesita <code>jugadores_lesiones.csv</code> (transfermarkt_a_csv.py --lesiones). ')+
     'La caída de minutos compara la cuota hasta el 23-09 (datalabs) con la posterior (CFDB al día), solo para jugadores ya consultados en CFDB.';
   function renderAl(){const club=$('alclub').value;
     const L=S.alertas.filter(a=>alOn.has(a.tipo)&&(!club||a.eq===club));

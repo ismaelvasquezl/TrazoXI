@@ -144,3 +144,12 @@ Salida tabular: `scouting_pro_jugadores.csv`. Supuestos editables al inicio del 
 | contrato_hasta | AAAA-MM-DD o AAAA-MM; habilita alerta de contrato por vencer |
 | salario_mensual_clp | opcional, aún no se usa en el índice |
 | fuente, fecha_consulta | de dónde y cuándo se tomó el dato |
+
+### Llenar `jugadores_mercado.csv` desde Transfermarkt — `herramientas/transfermarkt_a_csv.py`
+Corre en un computador con la API abierta [felipeall/transfermarkt-api](https://github.com/felipeall/transfermarkt-api)
+encendida en local (`docker build -t transfermarkt-api .` y `docker run -d -p 8000:8000 transfermarkt-api`).
+Pide los 16 planteles (una consulta por club, con 2 s de pausa), cruza nombres con `id_cfdb` y escribe
+`jugadores_mercado.csv` (fecha de nacimiento, valor en EUR, contrato) y `jugadores_mercado_sin_cruce.csv`.
+Con `--lesiones` agrega `jugadores_lesiones.csv` (id_cfdb, temporada, lesion, desde, hasta, dias, partidos_perdidos),
+que `scouting_pro.py` usa para descontar disponibilidad y para la alerta de riesgo de lesión.
+Los datos son de Transfermarkt: uso interno, no publicar la tabla de valores en el sitio.

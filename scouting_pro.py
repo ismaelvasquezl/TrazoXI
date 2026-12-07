@@ -22,8 +22,9 @@ LÍMITES CONOCIDOS (dic 2026):
   - Edad: solo Wyscout temporada (Coquimbo) o data/jugadores_mercado.csv (fecha_nacimiento).
   - Historial: líderes de asistencias 2025 (datalabs, 50 jugadores) para la tendencia 2025 -> 2026.
   - Consistencia: Wyscout por partido solo Coquimbo y Ñublense.
-  - Lesiones, valor de mercado, salario y contrato: NO hay fuente en el repo. Se activan llenando
-    data/jugadores_mercado.csv (p. ej. desde Transfermarkt) y volviendo a correr este script.
+  - Lesiones, valor de mercado y contrato: se activan con herramientas/transfermarkt_a_csv.py (corre en un
+    computador con la API local felipeall/transfermarkt-api), que llena data/jugadores_mercado.csv y, con
+    --lesiones, data/jugadores_lesiones.csv. Salario: sin fuente.
 
 Salida: scouting_pro.js (const SCOUTING_PRO={...}) y data/scouting_pro_jugadores.csv.
 Uso: python3 scouting_pro.py   (después de extraer_jugadores.py, modelos_puesto.py y explorador.py)
@@ -48,6 +49,7 @@ CONTEXTO_PESO = 0.08         # +-8% según la fuerza del equipo (mismo número e
 DISP_PISO = 0.5              # disponibilidad mínima (jugador sin minutos) y techo al 70% de los minutos
 DISP_TECHO_CUOTA = 0.70
 CONSIST_PESO = 0.15          # hasta -15% por irregularidad partido a partido (solo Wyscout)
+LESION_PESO = 0.20           # hasta -20% de disponibilidad por días lesionado en 12 meses (tope a 120 días)
 
 LINEA = {"GK": "ARQ", "CB": "DEF", "LB": "DEF", "RB": "DEF", "DM": "MED", "CM": "MED", "AM": "MED",
          "SS": "DEL", "LW": "DEL", "RW": "DEL", "CF": "DEL"}
@@ -160,6 +162,31 @@ cre25 = {}
 for r in leer_csv("jugadores_creadores_2025"):
     cre25.setdefault(norm(r["jugador"]), []).append(r)
 mercado = {r["id_cfdb"]: r for r in leer_csv("jugadores_mercado") if r.get("id_cfdb")}
+lesiones = {}  # id_cfdb -> [filas] (herramientas/transfermarkt_a_csv.py --lesiones) [DATO TM]
+for r in leer_csv("jugadores_lesiones"):
+    lesiones.setdefault(r["id_cfdb"], []).append(r)
+HAY_LESIONES = bool(lesiones) or (BASE / "data" / "jugadores_lesiones.csv").exists()
+
+
+def fecha(s):
+    try:
+        y, m, d = (int(x) for x in s[:10].split("-"))
+        return date(y, m, d)
+    except (ValueError, AttributeError):
+        return None
+
+
+def lesiones_12m(i):
+    """(días fuera en los últimos 365 días, n° de lesiones que empezaron en ese lapso)."""
+    desde = date.fromordinal(HOY.toordinal() - 365)
+    dias = n = 0
+    for r in lesiones.get(i, []):
+        a, b = fecha(r.get("desde")), fecha(r.get("hasta")) or HOY
+        if not a or b < desde:
+            continue
+        dias += (min(b, HOY) - max(a, desde)).days
+        n += a >= desde
+    return dias, n
 
 # fuerza de equipo: puntos por partido en la tabla CFDB (corte 13-10) [DATO]
 tabla = {}
@@ -265,6 +292,7 @@ for p in EXP["jugadores"]:
         elif d and (num(d["min"]) or 0) >= MIN_BASE:
             j["ga90_26"] = ((num(d["goles"]) or 0) + (num(d["asist"]) or 0)) * 90 / num(d["min"])
     j["mkt"] = mercado.get(j["id"])
+    j["les_dias"], j["les_n"] = lesiones_12m(j["id"]) if HAY_LESIONES else (None, None)
     J.append(j)
 
 
@@ -377,10 +405,15 @@ for j in J:
     # D: disponibilidad
     if j["cuota"] is not None:
         comp["D"] = round(DISP_PISO + (1 - DISP_PISO) * min(1, j["cuota"] / DISP_TECHO_CUOTA), 3)
-        cob["D"] = f"{round(100 * j['cuota'])}% de los minutos posibles ({j['cuota_fuente']}) · lesiones: sin fuente"
+        cob["D"] = f"{round(100 * j['cuota'])}% de los minutos posibles ({j['cuota_fuente']})"
     else:
         comp["D"] = 1.0
         cob["D"] = "sin minutos: neutro"
+    if j["les_dias"] is not None and j["mkt"]:
+        comp["D"] = round(comp["D"] * (1 - LESION_PESO * min(1, j["les_dias"] / 120)), 3)
+        cob["D"] += f" · lesiones 12 meses: {j['les_n']} ({j['les_dias']} días fuera, Transfermarkt)"
+    else:
+        cob["D"] += " · lesiones: sin dato"
     # A: ajuste contextual
     if j["eq"] in tabla and ppg_sd:
         z = (ppg_media - tabla[j["eq"]]) / ppg_sd
@@ -449,6 +482,9 @@ for j in J:
     am = num(c.get("amarillas")) if c.get("estado") in ("ok", "sin_avanzadas") else None
     if am is not None and am >= 4:
         alerta(j, "disciplina", f"{int(am)} amarillas en el torneo (4 = riesgo de suspensión, 5 = suspensión).", "DATO")
+    # e2) riesgo de lesión: historial de los últimos 12 meses (Transfermarkt) [DATO + HIPÓTESIS del umbral]
+    if j["les_dias"] is not None and (j["les_n"] >= 2 or j["les_dias"] >= 45):
+        alerta(j, "lesion", f"{j['les_n']} lesiones y {j['les_dias']} días fuera en los últimos 12 meses.", "DATO")
     # f) contrato por vencer + rendimiento ascendente (solo si hay mercado cargado)
     if j["mkt"] and j["mkt"].get("contrato_hasta") and j["mkt"]["contrato_hasta"][:7] <= f"{HOY.year + 1}-06":
         if j["ga90_25"] is not None and j["ga90_26"] is not None and j["ga90_26"] > j["ga90_25"]:
@@ -461,7 +497,7 @@ for j in J:
         alerta(j, "valor", f"Central de {j['edad']} años, percentil {j['roles']['CPR']['s']:.0f} como central progresivo y bajo costo relativo.",
                "INFERENCIA")
 
-ORDEN_AL = ["ascenso", "oportunidad", "juvenil", "minutos", "contrato", "valor", "descenso", "disciplina"]
+ORDEN_AL = ["ascenso", "oportunidad", "juvenil", "minutos", "contrato", "valor", "descenso", "lesion", "disciplina"]
 AL.sort(key=lambda a: (ORDEN_AL.index(a["tipo"]), a["eq"], a["n"]))
 
 # ------------------------------------------------------------------ 7. salida
@@ -494,10 +530,12 @@ meta = dict(
     con_edad=sum(1 for j in J if j["edad"] is not None),
     con_consistencia=sum(1 for j in J if j["cv"] is not None),
     con_tendencia=sum(1 for j in J if j["ga90_25"] is not None and j["ga90_26"] is not None),
-    con_mercado=len(con_valor), corte_tabla=corte_tabla,
+    con_mercado=len(con_valor), con_lesiones=sum(1 for j in J if j["les_dias"] is not None and j["mkt"]),
+    corte_tabla=corte_tabla,
     supuestos=dict(edad_pico=EDAD_PICO, margen_por_anio=MARGEN_POR_ANIO, margen_rango=MARGEN_RANGO,
                    tendencia_peso=TENDENCIA_PESO, contexto_peso=CONTEXTO_PESO, disp_piso=DISP_PISO,
-                   disp_techo_cuota=DISP_TECHO_CUOTA, consist_peso=CONSIST_PESO, min_base=MIN_BASE),
+                   disp_techo_cuota=DISP_TECHO_CUOTA, consist_peso=CONSIST_PESO, lesion_peso=LESION_PESO,
+                   min_base=MIN_BASE),
 )
 roles_out = [dict(id=r["id"], nombre=r["nombre"], pos=r["pos"], desc=r["desc"], falta=r["falta"], n_pool=r["n_pool"],
                   m=[dict(k=k, l=NOMBRE_M.get(k, k), w=w, s=s) for k, w, s in r["m"]]) for r in ROLES]
