@@ -339,8 +339,8 @@ for linea, pesos in PESO_PERF.items():
     pool = [j for j in J if j["linea"] == linea and j["con_avanzadas"] and (j["min_base"] or 0) >= MIN_BASE]
     dist = {k: [COMP[k](j) for j in pool if COMP[k](j) is not None] for k in pesos}
     for j in J:
-        if j["linea"] != linea or not j["con_avanzadas"]:
-            continue
+        if j["linea"] != linea or not j["con_avanzadas"] or (j["min_base"] or 0) < MIN_BASE:
+            continue  # con menos de 450' el índice es ruido (p. ej. un central con 3% de los minutos)
         tot = w = 0
         det = {}
         for k, peso in pesos.items():
@@ -354,7 +354,7 @@ for linea, pesos in PESO_PERF.items():
             j["perf"] = round(tot / w, 1)
             j["perf_det"] = det
 for j in J:  # arqueros: el rol ADS más la cuota de minutos
-    if j["linea"] == "ARQ" and j.get("roles", {}).get("ADS") and j["cuota"] is not None:
+    if j["linea"] == "ARQ" and j.get("roles", {}).get("ADS") and j["cuota"] is not None and (j["min_base"] or 0) >= MIN_BASE:
         j["perf"] = round(.75 * j["roles"]["ADS"]["s"] + .25 * 100 * min(1, j["cuota"]), 1)
         j["perf_det"] = dict(rol_ADS=j["roles"]["ADS"]["s"], minutos=round(100 * j["cuota"]))
 
