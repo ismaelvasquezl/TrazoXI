@@ -53,3 +53,48 @@ Fixture de Coquimbo: `fecha, equipo, rival, sede (H/A/N), competicion (LIG/COPA)
 - Los textos de lectura (ámbitos, insights, tendencias) siguen en el código y citan cifras fijas:
   si cambian los CSV, esos textos no se actualizan solos.
 - Formato Parquet: no se agregó para no sumar dependencias (pyarrow). Se puede generar desde los CSV.
+
+## Universo amplio de jugadores (16 clubes) — `extraer_jugadores.py`
+
+Todas las métricas por jugador que había en el repo, más la descarga de CFDB de los 16 planteles,
+quedan en tablas planas. Se regeneran con `python3 extraer_jugadores.py` (necesita `node` para leer
+los `.js` del sitio, vía `herramientas/js_a_json.js`). Cada columna está explicada en
+`diccionario_metricas.csv` (tabla, columna, tipo, unidad, definición); el script falla si aparece una
+columna sin definir.
+
+| tabla | qué trae | cobertura |
+|---|---|---|
+| `jugadores_universo.csv` | **una fila por jugador** (`id_cfdb`) con su nombre en cada fuente y qué fuentes lo tienen | 572 jugadores, 16 clubes |
+| `jugadores_cfdb_2026.csv` | CFDB `player_season_stats` (Primera División): PJ, minutos, goles, asist., tarjetas + 13 avanzadas | 572; `estado` dice si ya se consultó |
+| `jugadores_datalabs_2026.csv` | API-Football: rating, minutos, PJ, partidos ganados y % victorias con el jugador | 487, 16 clubes (corte 23-09) |
+| `jugadores_fbref_temporada.csv` | FBref: minutos, titularidades, tiros, intercepciones, centros, +/- por 90, puntos por partido | U. de Chile, UdeC, UC, Coquimbo |
+| `jugadores_fbref_partido.csv` | FBref del último partido cargado, ambos equipos | Coquimbo vs Colo-Colo |
+| `jugadores_wyscout_partido.csv` | Hudl Wyscout por jugador y partido: xG, xA, pases, regates, duelos, pérdidas, recuperaciones y (formato «Informe del equipo») aéreos, progresivos, último tercio | Coquimbo (12 partidos), Ñublense (4) |
+| `jugadores_wyscout_temporada.csv` | Wyscout temporada Coquimbo: edad, altura, xG, xA, pases | 25 |
+| `jugadores_wyscout_lideres_liga.csv` | rankings Wyscout de liga (goleadores, jugadas clave, toques en área, duelos def.) | top de los 16 clubes |
+| `jugadores_notas_wyscout.csv` | lectura cualitativa de jugadores clave de cada rival | 8 rivales |
+| `jugadores_carrera.csv` | minutos por temporada y totales de carrera | 9 jugadores de Coquimbo |
+| `jugadores_creadores_2025.csv` | líderes de asistencias 2025 (sin club en la fuente) | 50 |
+| `jugadores_sin_cruce.csv` | nombres de otras fuentes que no calzan (o calzan con 2) en los planteles CFDB: revisar a mano | — |
+
+Llave común: `id_cfdb`. El cruce de nombres compara palabras sin tildes, acepta iniciales («M. Fernández»)
+y desempata por posición; si un nombre no está en su club lo busca en el resto de la liga y lo anota en
+`otros_clubes` (traspasos durante el año). `datos.universo()` y `datos.ficha(id_cfdb)` leen todo esto.
+
+### CFDB por tandas
+CFDB se consulta por su conector y corta en **100 consultas al día** (se reinicia a las 00:00 UTC).
+Los planteles (`fuentes/cfdb/planteles_2026.csv`) ya están completos; las estadísticas por jugador
+(`fuentes/cfdb/player_season_stats_2026.csv`) se van sumando con `herramientas/cfdb_agregar.py`.
+Mientras tanto, `estado = pendiente` en `jugadores_cfdb_2026.csv`.
+
+### Avisos
+- Las métricas avanzadas de CFDB (rating, pases clave, entradas, etc.) parecen congeladas a mediados de
+  septiembre: coinciden con las de `jugadores_temporada.csv`, mientras PJ, minutos y goles sí están al
+  7-12. No mezclar por 90' avanzadas con minutos actuales sin tenerlo en cuenta.
+- `estado = sin_avanzadas`: CFDB no tiene métricas avanzadas para ese jugador (o las trae todas en 0 con
+  rating nulo, que es lo mismo). Quedan vacías, no en 0.
+- datalabs trae algunos jugadores duplicados con distinta ortografía (p. ej. «Martín Valdés» / «Martin
+  Valdes»); se conservan tal cual y el universo los junta en el mismo `id_cfdb`.
+- `_udechile_roster.json` es un subconjunto de `rosters.js` y no se extrae aparte.
+- La nómina formativa (`formativo_roster.js`) no trae métricas y tiene fechas de nacimiento de menores:
+  no entra al universo.

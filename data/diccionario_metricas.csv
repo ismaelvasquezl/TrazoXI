@@ -1,0 +1,235 @@
+tabla,columna,tipo,unidad,definicion
+jugadores_carrera,fuente,id,,origen del dato (proveedor y archivo)
+jugadores_carrera,equipo,id,,club (nombre canónico CFDB)
+jugadores_carrera,jugador,id,,nombre tal como lo trae la fuente
+jugadores_carrera,roles,id,,posiciones registradas en el perfil de carrera
+jugadores_carrera,es_arquero,id,,true si es arquero
+jugadores_carrera,temporada,id,,temporada
+jugadores_carrera,min,volumen,minutos,minutos jugados
+jugadores_carrera,temporadas,carrera,n,temporadas con minutos
+jugadores_carrera,clubes,carrera,n,clubes en la carrera
+jugadores_carrera,carrera_min,carrera,minutos,minutos en toda la carrera
+jugadores_carrera,carrera_pj,carrera,partidos,partidos en la carrera
+jugadores_carrera,carrera_goles,carrera,n,goles en la carrera
+jugadores_carrera,carrera_asist,carrera,n,asistencias en la carrera
+jugadores_carrera,carrera_amarillas,carrera,n,amarillas en la carrera
+jugadores_carrera,carrera_rojas,carrera,n,rojas en la carrera
+jugadores_carrera,amarillas_90,disciplina,por 90,amarillas cada 90' en la carrera
+jugadores_carrera,rojas_por_temporada,carrera,n,rojas por temporada
+jugadores_cfdb_2026,fuente,id,,origen del dato (proveedor y archivo)
+jugadores_cfdb_2026,temporada,id,,temporada
+jugadores_cfdb_2026,competicion,id,,competición
+jugadores_cfdb_2026,equipo,id,,club (nombre canónico CFDB)
+jugadores_cfdb_2026,id_cfdb,id,,id del jugador en CFDB: llave común del universo
+jugadores_cfdb_2026,jugador,id,,nombre tal como lo trae la fuente
+jugadores_cfdb_2026,pos,id,,posición declarada por la fuente
+jugadores_cfdb_2026,ultima_aparicion,id,fecha,último partido del jugador con ese club (CFDB)
+jugadores_cfdb_2026,estado,id,,ok | sin_avanzadas (CFDB no tiene métricas avanzadas) | nombre_ambiguo | pendiente (aún no consultado)
+jugadores_cfdb_2026,fecha_consulta,id,fecha,día en que se consultó CFDB para ese jugador
+jugadores_cfdb_2026,pj,volumen,partidos,partidos jugados
+jugadores_cfdb_2026,min,volumen,minutos,minutos jugados
+jugadores_cfdb_2026,goles,finalizacion,n,goles
+jugadores_cfdb_2026,asist,creacion,n,asistencias (CFDB las infiere de los goles y puede subcontar)
+jugadores_cfdb_2026,amarillas,disciplina,n,tarjetas amarillas
+jugadores_cfdb_2026,rojas,disciplina,n,tarjetas rojas
+jugadores_cfdb_2026,rating,global,0-10,nota del proveedor (CFDB / FBref por partido)
+jugadores_cfdb_2026,pase_pct,pase,%,% de pases acertados
+jugadores_cfdb_2026,pases_clave,creacion,n,pases clave
+jugadores_cfdb_2026,tiros,finalizacion,n,remates
+jugadores_cfdb_2026,tiros_arco,finalizacion,n,remates al arco
+jugadores_cfdb_2026,big_chances,creacion,n,ocasiones claras creadas
+jugadores_cfdb_2026,entradas,defensa,n,entradas (tackles)
+jugadores_cfdb_2026,intercepciones,defensa,n,intercepciones
+jugadores_cfdb_2026,duelos_ganados,duelo,n,duelos ganados
+jugadores_cfdb_2026,regates,progresion,n,regates exitosos
+jugadores_cfdb_2026,faltas,disciplina,n,faltas cometidas
+jugadores_cfdb_2026,atajadas,arquero,n,atajadas
+jugadores_cfdb_2026,goles_recibidos,arquero,n,goles recibidos con el jugador en cancha (también se informa a jugadores de campo)
+jugadores_creadores_2025,fuente,id,,origen del dato (proveedor y archivo)
+jugadores_creadores_2025,temporada,id,,temporada
+jugadores_creadores_2025,jugador,id,,nombre tal como lo trae la fuente
+jugadores_creadores_2025,pj,volumen,partidos,partidos jugados
+jugadores_creadores_2025,min,volumen,minutos,minutos jugados
+jugadores_creadores_2025,goles,finalizacion,n,goles
+jugadores_creadores_2025,asist,creacion,n,asistencias (CFDB las infiere de los goles y puede subcontar)
+jugadores_creadores_2025,rating_api,global,0-10,nota API-Football (datalabs)
+jugadores_datalabs_2026,fuente,id,,origen del dato (proveedor y archivo)
+jugadores_datalabs_2026,temporada,id,,temporada
+jugadores_datalabs_2026,fecha_corte,id,fecha,fecha a la que corresponde el acumulado de la fuente
+jugadores_datalabs_2026,equipo,id,,club (nombre canónico CFDB)
+jugadores_datalabs_2026,jugador,id,,nombre tal como lo trae la fuente
+jugadores_datalabs_2026,pj,volumen,partidos,partidos jugados
+jugadores_datalabs_2026,min,volumen,minutos,minutos jugados
+jugadores_datalabs_2026,goles,finalizacion,n,goles
+jugadores_datalabs_2026,asist,creacion,n,asistencias (CFDB las infiere de los goles y puede subcontar)
+jugadores_datalabs_2026,rating_api,global,0-10,nota API-Football (datalabs)
+jugadores_datalabs_2026,partidos_ganados,global,partidos,partidos ganados con el jugador en cancha
+jugadores_datalabs_2026,pct_victorias,global,%,% de partidos ganados con el jugador en cancha
+jugadores_fbref_partido,fuente,id,,origen del dato (proveedor y archivo)
+jugadores_fbref_partido,fecha,id,fecha,fecha del partido
+jugadores_fbref_partido,equipo,id,,club (nombre canónico CFDB)
+jugadores_fbref_partido,rival,id,,rival del partido
+jugadores_fbref_partido,jugador,id,,nombre tal como lo trae la fuente
+jugadores_fbref_partido,pos,id,,posición declarada por la fuente
+jugadores_fbref_partido,min,volumen,minutos,minutos jugados
+jugadores_fbref_partido,goles,finalizacion,n,goles
+jugadores_fbref_partido,asist,creacion,n,asistencias (CFDB las infiere de los goles y puede subcontar)
+jugadores_fbref_partido,tiros,finalizacion,n,remates
+jugadores_fbref_partido,tiros_arco,finalizacion,n,remates al arco
+jugadores_fbref_partido,centros,creacion,n,centros
+jugadores_fbref_partido,entradas_ganadas,defensa,n,entradas ganadas (FBref)
+jugadores_fbref_partido,intercepciones,defensa,n,intercepciones
+jugadores_fbref_partido,faltas,disciplina,n,faltas cometidas
+jugadores_fbref_partido,amarillas,disciplina,n,tarjetas amarillas
+jugadores_fbref_partido,rojas,disciplina,n,tarjetas rojas
+jugadores_fbref_partido,rating,global,0-10,nota del proveedor (CFDB / FBref por partido)
+jugadores_fbref_temporada,fuente,id,,origen del dato (proveedor y archivo)
+jugadores_fbref_temporada,equipo,id,,club (nombre canónico CFDB)
+jugadores_fbref_temporada,jugador,id,,nombre tal como lo trae la fuente
+jugadores_fbref_temporada,pos,id,,posición declarada por la fuente
+jugadores_fbref_temporada,nacionalidad,id,,nacionalidad (FBref)
+jugadores_fbref_temporada,edad,perfil,años,edad informada por la fuente
+jugadores_fbref_temporada,pj,volumen,partidos,partidos jugados
+jugadores_fbref_temporada,titular,volumen,partidos,partidos como titular
+jugadores_fbref_temporada,min,volumen,minutos,minutos jugados
+jugadores_fbref_temporada,min_pct,volumen,%,% de los minutos posibles del equipo
+jugadores_fbref_temporada,goles,finalizacion,n,goles
+jugadores_fbref_temporada,asist,creacion,n,asistencias (CFDB las infiere de los goles y puede subcontar)
+jugadores_fbref_temporada,goles_mas_asist,creacion,n,goles + asistencias
+jugadores_fbref_temporada,penales,finalizacion,n,goles de penal
+jugadores_fbref_temporada,goles_90,finalizacion,por 90,goles cada 90'
+jugadores_fbref_temporada,asist_90,creacion,por 90,asistencias cada 90'
+jugadores_fbref_temporada,tiros,finalizacion,n,remates
+jugadores_fbref_temporada,tiros_arco,finalizacion,n,remates al arco
+jugadores_fbref_temporada,intercepciones,defensa,n,intercepciones
+jugadores_fbref_temporada,entradas_ganadas,defensa,n,entradas ganadas (FBref)
+jugadores_fbref_temporada,centros,creacion,n,centros
+jugadores_fbref_temporada,faltas,disciplina,n,faltas cometidas
+jugadores_fbref_temporada,amarillas,disciplina,n,tarjetas amarillas
+jugadores_fbref_temporada,rojas,disciplina,n,tarjetas rojas
+jugadores_fbref_temporada,puntos_por_partido,global,pts,puntos por partido del equipo con el jugador (FBref)
+jugadores_fbref_temporada,mas_menos_90,global,por 90,"diferencia de gol del equipo con el jugador en cancha, cada 90' (FBref)"
+jugadores_notas_wyscout,fuente,id,,origen del dato (proveedor y archivo)
+jugadores_notas_wyscout,equipo,id,,club (nombre canónico CFDB)
+jugadores_notas_wyscout,dorsal,id,,número de camiseta
+jugadores_notas_wyscout,jugador,id,,nombre tal como lo trae la fuente
+jugadores_notas_wyscout,rol,cualitativo,,rol táctico descrito por el analista
+jugadores_notas_wyscout,perdidas_campo_propio,seguridad,n,pérdidas en campo propio (por partido en las notas)
+jugadores_notas_wyscout,lectura,cualitativo,,lectura del analista a partir de los informes
+jugadores_sin_cruce,fuente,id,,origen del dato (proveedor y archivo)
+jugadores_sin_cruce,equipo,id,,club (nombre canónico CFDB)
+jugadores_sin_cruce,jugador,id,,nombre tal como lo trae la fuente
+jugadores_sin_cruce,motivo,id,,sin_match = no está en ningún plantel CFDB; ambiguo = calza con 2 o más
+jugadores_temporada,fuente,id,,origen del dato (proveedor y archivo)
+jugadores_temporada,temporada,id,,temporada
+jugadores_temporada,competicion,id,,competición
+jugadores_temporada,equipo,id,,club (nombre canónico CFDB)
+jugadores_temporada,jugador,id,,nombre tal como lo trae la fuente
+jugadores_temporada,nombre_completo,id,,nombre completo (cuando la fuente lo trae)
+jugadores_temporada,pos,id,,posición declarada por la fuente
+jugadores_temporada,pj,volumen,partidos,partidos jugados
+jugadores_temporada,min,volumen,minutos,minutos jugados
+jugadores_temporada,goles,finalizacion,n,goles
+jugadores_temporada,asist,creacion,n,asistencias (CFDB las infiere de los goles y puede subcontar)
+jugadores_temporada,rating,global,0-10,nota del proveedor (CFDB / FBref por partido)
+jugadores_temporada,pase_pct,pase,%,% de pases acertados
+jugadores_temporada,pases_clave,creacion,n,pases clave
+jugadores_temporada,tiros,finalizacion,n,remates
+jugadores_temporada,tiros_arco,finalizacion,n,remates al arco
+jugadores_temporada,big_chances,creacion,n,ocasiones claras creadas
+jugadores_temporada,entradas,defensa,n,entradas (tackles)
+jugadores_temporada,intercepciones,defensa,n,intercepciones
+jugadores_temporada,duelos_ganados,duelo,n,duelos ganados
+jugadores_temporada,regates,progresion,n,regates exitosos
+jugadores_temporada,faltas,disciplina,n,faltas cometidas
+jugadores_temporada,amarillas,disciplina,n,tarjetas amarillas
+jugadores_temporada,rojas,disciplina,n,tarjetas rojas
+jugadores_temporada,atajadas,arquero,n,atajadas
+jugadores_temporada,goles_recibidos,arquero,n,goles recibidos con el jugador en cancha (también se informa a jugadores de campo)
+jugadores_temporada,nota,cualitativo,,comentario del analista
+jugadores_universo,id_cfdb,id,,id del jugador en CFDB: llave común del universo
+jugadores_universo,equipo,id,,club (nombre canónico CFDB)
+jugadores_universo,jugador,id,,nombre tal como lo trae la fuente
+jugadores_universo,pos,id,,posición declarada por la fuente
+jugadores_universo,ultima_aparicion,id,fecha,último partido del jugador con ese club (CFDB)
+jugadores_universo,estado_cfdb,id,,igual que `estado` de jugadores_cfdb_2026
+jugadores_universo,nombre_trazoxi,id,,nombre corto que usa el sitio (data/jugadores_temporada.csv)
+jugadores_universo,nombre_datalabs,id,,nombre(s) en datalabs
+jugadores_universo,nombre_fbref,id,,nombre(s) en FBref
+jugadores_universo,nombre_wyscout,id,,nombre(s) en informes Wyscout
+jugadores_universo,fuentes,id,,fuentes que tienen datos de ese jugador
+jugadores_universo,otros_clubes,id,,otra fuente lo registra en otro club (traspaso durante el año)
+jugadores_wyscout_lideres_liga,fuente,id,,origen del dato (proveedor y archivo)
+jugadores_wyscout_lideres_liga,fecha_corte,id,fecha,fecha a la que corresponde el acumulado de la fuente
+jugadores_wyscout_lideres_liga,ranking,id,,nombre del ranking de líderes Wyscout
+jugadores_wyscout_lideres_liga,puesto,id,,lugar en el ranking
+jugadores_wyscout_lideres_liga,equipo,id,,club (nombre canónico CFDB)
+jugadores_wyscout_lideres_liga,jugador,id,,nombre tal como lo trae la fuente
+jugadores_wyscout_lideres_liga,goles,finalizacion,n,goles
+jugadores_wyscout_lideres_liga,valor_90,ranking,por 90,"valor del ranking cada 90' (goles, jugadas clave, toques en área o duelos)"
+jugadores_wyscout_lideres_liga,xg,finalizacion,xG,goles esperados (Wyscout)
+jugadores_wyscout_lideres_liga,pct,ranking,%,% de éxito en el ranking de duelos defensivos
+jugadores_wyscout_partido,fuente,id,,origen del dato (proveedor y archivo)
+jugadores_wyscout_partido,equipo,id,,club (nombre canónico CFDB)
+jugadores_wyscout_partido,dorsal,id,,número de camiseta
+jugadores_wyscout_partido,jugador,id,,nombre tal como lo trae la fuente
+jugadores_wyscout_partido,fecha,id,fecha,fecha del partido
+jugadores_wyscout_partido,rival,id,,rival del partido
+jugadores_wyscout_partido,local_visita,id,,"L = local, V = visita"
+jugadores_wyscout_partido,resultado,id,,W/D/L del equipo
+jugadores_wyscout_partido,min,volumen,minutos,minutos jugados
+jugadores_wyscout_partido,goles,finalizacion,n,goles
+jugadores_wyscout_partido,xg,finalizacion,xG,goles esperados (Wyscout)
+jugadores_wyscout_partido,asist,creacion,n,asistencias (CFDB las infiere de los goles y puede subcontar)
+jugadores_wyscout_partido,xa,creacion,xA,asistencias esperadas (Wyscout)
+jugadores_wyscout_partido,tiros,finalizacion,n,remates
+jugadores_wyscout_partido,tiros_arco,finalizacion,n,remates al arco
+jugadores_wyscout_partido,pases,pase,n,pases intentados
+jugadores_wyscout_partido,pases_ok,pase,n,pases acertados
+jugadores_wyscout_partido,regates_int,progresion,n,regates intentados
+jugadores_wyscout_partido,regates_ok,progresion,n,regates exitosos
+jugadores_wyscout_partido,duelos_int,duelo,n,duelos disputados
+jugadores_wyscout_partido,duelos_ok,duelo,n,duelos ganados
+jugadores_wyscout_partido,perdidas,seguridad,n,pérdidas de balón
+jugadores_wyscout_partido,recuperaciones,defensa,n,recuperaciones de balón
+jugadores_wyscout_partido,toques_area,finalizacion,n,toques en el área rival (Wyscout)
+jugadores_wyscout_partido,centros,creacion,n,centros
+jugadores_wyscout_partido,centros_ok,creacion,n,centros acertados
+jugadores_wyscout_partido,perdidas_campo_propio,seguridad,n,pérdidas en campo propio (por partido en las notas)
+jugadores_wyscout_partido,recuperaciones_campo_rival,defensa,n,recuperaciones en campo rival
+jugadores_wyscout_partido,duelos_def_int,duelo,n,duelos defensivos disputados
+jugadores_wyscout_partido,duelos_def_ok,duelo,n,duelos defensivos ganados
+jugadores_wyscout_partido,duelos_of_int,duelo,n,duelos ofensivos disputados
+jugadores_wyscout_partido,duelos_of_ok,duelo,n,duelos ofensivos ganados
+jugadores_wyscout_partido,aereos_int,duelo,n,duelos aéreos disputados
+jugadores_wyscout_partido,aereos_ok,duelo,n,duelos aéreos ganados
+jugadores_wyscout_partido,intercepciones,defensa,n,intercepciones
+jugadores_wyscout_partido,despejes,defensa,n,despejes
+jugadores_wyscout_partido,faltas,disciplina,n,faltas cometidas
+jugadores_wyscout_partido,faltas_recibidas,disciplina,n,faltas recibidas
+jugadores_wyscout_partido,pases_prog,progresion,n,pases progresivos intentados
+jugadores_wyscout_partido,pases_prog_ok,progresion,n,pases progresivos acertados
+jugadores_wyscout_partido,pases_ult_tercio,progresion,n,pases al último tercio intentados
+jugadores_wyscout_partido,pases_ult_tercio_ok,progresion,n,pases al último tercio acertados
+jugadores_wyscout_partido,amarillas,disciplina,n,tarjetas amarillas
+jugadores_wyscout_partido,rojas,disciplina,n,tarjetas rojas
+jugadores_wyscout_temporada,fuente,id,,origen del dato (proveedor y archivo)
+jugadores_wyscout_temporada,fecha_corte,id,fecha,fecha a la que corresponde el acumulado de la fuente
+jugadores_wyscout_temporada,equipo,id,,club (nombre canónico CFDB)
+jugadores_wyscout_temporada,dorsal,id,,número de camiseta
+jugadores_wyscout_temporada,jugador,id,,nombre tal como lo trae la fuente
+jugadores_wyscout_temporada,pos,id,,posición declarada por la fuente
+jugadores_wyscout_temporada,grupo,id,,grupo posicional (GK/DEF/MID/FWD) según Wyscout
+jugadores_wyscout_temporada,edad,perfil,años,edad informada por la fuente
+jugadores_wyscout_temporada,altura_cm,perfil,cm,estatura
+jugadores_wyscout_temporada,pj,volumen,partidos,partidos jugados
+jugadores_wyscout_temporada,min,volumen,minutos,minutos jugados
+jugadores_wyscout_temporada,goles,finalizacion,n,goles
+jugadores_wyscout_temporada,xg,finalizacion,xG,goles esperados (Wyscout)
+jugadores_wyscout_temporada,asist,creacion,n,asistencias (CFDB las infiere de los goles y puede subcontar)
+jugadores_wyscout_temporada,xa,creacion,xA,asistencias esperadas (Wyscout)
+jugadores_wyscout_temporada,tiros,finalizacion,n,remates
+jugadores_wyscout_temporada,tiros_arco,finalizacion,n,remates al arco
+jugadores_wyscout_temporada,pases,pase,n,pases intentados
+jugadores_wyscout_temporada,pase_pct,pase,%,% de pases acertados
+jugadores_wyscout_temporada,nota,cualitativo,,comentario del analista

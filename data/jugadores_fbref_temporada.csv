@@ -1,0 +1,121 @@
+fuente,equipo,jugador,pos,nacionalidad,edad,pj,titular,min,min_pct,goles,asist,goles_mas_asist,penales,goles_90,asist_90,tiros,tiros_arco,intercepciones,entradas_ganadas,centros,faltas,amarillas,rojas,puntos_por_partido,mas_menos_90
+FBref (rosters.js),Universidad de Chile,Gabriel Castellón,GK,,,,0,1890,100,0,0,,,,,0,0,0,0,0,0,4,0,1.63,0.45
+FBref (rosters.js),Universidad de Chile,Fabián Hormazábal,"DF,MF",,,,0,1835,95.8,2,2,,,,,23,6,40,23,63,17,2,0,1.63,0.43
+FBref (rosters.js),Universidad de Chile,Nicolás Ramírez Aguilera,DF,,,,0,1539,82.3,2,0,,,,,4,2,13,17,5,10,0,0,1.65,0.44
+FBref (rosters.js),Universidad de Chile,Eduardo Vargas,FW,,,,0,1475,79,8,3,,,,,50,21,4,11,11,14,2,0,1.6,0.52
+FBref (rosters.js),Universidad de Chile,Maximiliano Guerrero,MF,,,,0,1463,77.6,2,3,,,,,36,14,6,8,80,12,2,0,1.63,0.59
+FBref (rosters.js),Universidad de Chile,Marcelo Morales,"DF,MF",,,,0,1314,69.4,1,2,,,,,18,6,18,17,126,18,7,0,1.88,0.79
+FBref (rosters.js),Universidad de Chile,Matías Zaldivia,DF,,,,0,1277,67.6,2,0,,,,,13,4,23,12,2,10,3,0,1.53,0.35
+FBref (rosters.js),Universidad de Chile,Israel Poblete,MF,,,,0,1116,60.9,0,2,,,,,8,3,16,25,18,19,1,0,1.5,0.3
+FBref (rosters.js),Universidad de Chile,Charles Aránguiz,MF,,,,0,1046,57.4,1,1,,,,,13,2,14,22,20,15,1,0,1.57,0.08
+FBref (rosters.js),Universidad de Chile,Agustin Arce,"MF,FW",,,,0,936,47.3,4,1,,,,,38,7,10,10,41,12,2,0,1.88,0.29
+FBref (rosters.js),Universidad de Chile,Javier Urzúa,MF,,,,0,927,51.4,2,0,,,,,20,6,8,10,25,26,3,0,1.58,0.35
+FBref (rosters.js),Universidad de Chile,Lucas Barrera,MF,,,,0,927,49,0,1,,,,,7,1,23,19,5,11,6,0,1.77,0.78
+FBref (rosters.js),Universidad de Chile,Franco Calderón,DF,,,,0,914,50.7,0,0,,,,,2,0,11,10,1,9,2,0,1.54,0
+FBref (rosters.js),Universidad de Chile,Lucas Assadi,"MF,FW",,,,0,803,42.5,0,4,,,,,21,8,4,4,28,2,0,0,1.73,0.67
+FBref (rosters.js),Universidad de Chile,Ignacio Vásquez,"MF,FW",,,,0,741,37.4,1,1,,,,,14,5,4,9,29,6,1,0,1.58,0.61
+FBref (rosters.js),Universidad de Chile,Juan Martín Lucero,FW,,,,0,663,34.3,1,1,,,,,21,10,0,7,2,10,3,1,1.53,0.66
+FBref (rosters.js),Universidad de Chile,Bianneider Tamayo,DF,,,,0,517,30.3,1,0,,,,,3,2,10,8,0,3,2,0,1.78,0.45
+FBref (rosters.js),Universidad de Chile,Diego Vargas,"MF,DF",,,,0,271,13.7,0,0,,,,,1,0,3,3,8,3,0,0,0.5,-0.33
+FBref (rosters.js),Universidad de Chile,Tobías Reinhart,MF,,,,0,247,13.1,0,0,,,,,10,1,1,5,7,1,1,0,1.5,1.09
+FBref (rosters.js),Universidad de Chile,Lucas Romero,MF,,,,0,200,10.1,0,0,,,,,1,1,4,2,0,2,1,0,2.6,0.9
+FBref (rosters.js),Universidad de Chile,Felipe Salomoni,"MF,DF",,,,0,151,9.1,0,1,,,,,2,1,2,1,18,3,0,1,1.13,-0.5
+FBref (rosters.js),Universidad de Chile,Octavio Rivero,FW,,,,0,92,4.9,0,0,,,,,4,1,0,0,1,1,1,0,1,0
+FBref (rosters.js),Universidad de Chile,Elías Rojas,MF,,,,0,77,3.9,0,0,,,,,0,0,1,0,0,1,0,0,3,1.17
+FBref (rosters.js),Universidad de Chile,Marcelo Díaz,MF,,,,0,74,4.1,0,0,,,,,3,2,1,2,1,0,0,1,1.4,0
+FBref (rosters.js),Universidad de Chile,Gonzalo Reyna,MF,,,,0,61,3.2,1,0,,,,,5,2,0,0,18,2,0,0,1.5,2.95
+FBref (rosters.js),Universidad de Chile,Nicolás Fernández,"DF,MF",,,,0,57,4.3,0,0,,,,,0,0,1,2,3,1,0,0,2.29,2.09
+FBref (rosters.js),Universidad de Chile,Igor Lichnovsky,DF,,,,0,45,2.4,0,0,,,,,2,0,1,0,0,0,0,0,0,-2
+FBref (rosters.js),Universidad de Chile,Vicente Ramírez,FW,,,,0,29,1.5,0,0,,,,,0,0,0,0,0,0,0,0,1,0
+FBref (rosters.js),Universidad de Chile,Jhon Cortes,FW,,,,0,27,1.4,0,0,,,,,0,0,0,0,3,0,0,0,3,3.33
+FBref (rosters.js),Universidad de Chile,Martin Espinoza,FW,,,,0,3,0.2,0,0,,,,,1,0,0,0,0,0,0,0,1,0
+FBref (rosters.js),Universidad de Concepción,Facundo Mater,MF,,,,0,1595,88.6,0,1,,,,,29,7,22,25,12,16,3,0,1.06,-0.96
+FBref (rosters.js),Universidad de Concepción,Jeison Fuentealba,"MF,FW",,,,0,1594,88.6,3,0,,,,,28,12,13,12,87,17,4,0,1.1,-0.79
+FBref (rosters.js),Universidad de Concepción,Yerco Oyanedel,"DF,MF",,,,0,1522,84.6,0,2,,,,,8,1,12,10,72,8,2,0,1.1,-1.06
+FBref (rosters.js),Universidad de Concepción,Osvaldo González,DF,,,,0,1499,83.3,1,0,,,,,8,2,21,14,1,17,6,0,1.06,-0.96
+FBref (rosters.js),Universidad de Concepción,Cecilio Waterman,FW,,,,0,1412,78.4,4,1,,,,,44,24,1,4,4,12,1,1,1.06,-0.96
+FBref (rosters.js),Universidad de Concepción,Jorge Espejo,"DF,MF",,,,0,1206,67,0,0,,,,,9,1,18,12,53,10,7,0,1.24,-1.04
+FBref (rosters.js),Universidad de Concepción,Cristopher Mesías,MF,,,,0,1095,60.8,1,0,,,,,20,5,11,24,18,27,7,0,1.17,-0.9
+FBref (rosters.js),Universidad de Concepción,Bryan Ogaz,MF,,,,0,958,53.2,0,1,,,,,2,0,12,21,6,14,6,0,1.19,-0.94
+FBref (rosters.js),Universidad de Concepción,David Retamal,DF,,,,0,888,49.3,0,0,,,,,5,1,14,10,0,16,5,1,1.36,-0.3
+FBref (rosters.js),Universidad de Concepción,Agustín Urzi,"MF,FW",,,,0,872,48.4,1,3,,,,,23,6,6,9,37,7,2,0,1.14,-0.83
+FBref (rosters.js),Universidad de Concepción,Leonel González,DF,,,,0,841,46.7,0,0,,,,,2,0,23,8,3,8,5,1,1.36,-0.86
+FBref (rosters.js),Universidad de Concepción,José Sanhueza,GK,,,,0,720,40,0,0,,,,,0,0,0,0,0,0,1,0,1.22,-0.75
+FBref (rosters.js),Universidad de Concepción,Santiago Silva,GK,,,,0,720,40,0,0,,,,,0,0,0,0,0,0,2,0,1.38,-0.87
+FBref (rosters.js),Universidad de Concepción,Bastián Ubal,"DF,MF",,,,0,533,29.6,0,0,,,,,2,2,8,5,1,7,3,0,0.89,-1.01
+FBref (rosters.js),Universidad de Concepción,Antonio Díaz,"MF,DF",,,,0,521,28.9,1,1,,,,,9,3,4,4,31,8,4,0,1.14,-1.21
+FBref (rosters.js),Universidad de Concepción,Luis Rojas,"MF,FW",,,,0,512,28.4,3,0,,,,,17,3,3,6,10,9,0,0,1,0
+FBref (rosters.js),Universidad de Concepción,Pablo Parra,"MF,FW",,,,0,453,25.2,0,1,,,,,10,1,2,4,17,4,2,0,1.62,-0.2
+FBref (rosters.js),Universidad de Concepción,Moisés González,DF,,,,0,432,24,0,0,,,,,2,0,1,5,5,4,2,0,1.33,-1.25
+FBref (rosters.js),Universidad de Concepción,Jorge Broun,GK,,,,0,359,19.9,0,0,,,,,0,0,0,0,0,0,2,1,0.75,-1
+FBref (rosters.js),Universidad de Concepción,Ariel Uribe,MF,,,,0,352,19.6,0,0,,,,,16,5,1,1,16,6,0,0,1.15,-2.05
+FBref (rosters.js),Universidad de Concepción,Harol Salgado,MF,,,,0,297,16.5,0,0,,,,,4,1,4,6,5,5,2,0,0.8,-1.21
+FBref (rosters.js),Universidad de Concepción,Benjamín Sáez,DF,,,,0,204,11.3,0,0,,,,,0,0,1,1,3,4,0,0,1,-1.32
+FBref (rosters.js),Universidad de Concepción,Miguel Barbieri,DF,,,,0,197,10.9,0,0,,,,,0,0,8,1,0,2,1,0,1,0
+FBref (rosters.js),Universidad de Concepción,Esteban Páez,DF,,,,0,171,9.5,1,0,,,,,1,1,3,3,1,1,0,0,1.25,-1.58
+FBref (rosters.js),Universidad de Concepción,Iam González,MF,,,,0,162,9,0,0,,,,,5,2,3,2,4,3,1,0,0,-1.11
+FBref (rosters.js),Universidad de Concepción,Diego Sabando,FW,,,,0,133,7.4,0,0,,,,,3,0,0,2,0,3,1,0,1,-0.68
+FBref (rosters.js),Universidad de Concepción,Cristóbal Zambrano,FW,,,,0,128,7.1,0,0,,,,,3,1,0,0,10,2,0,0,1,-2.11
+FBref (rosters.js),Universidad de Concepción,Daniel Barrea,FW,,,,0,95,5.3,1,0,,,,,2,2,1,1,1,1,0,0,0.5,0
+FBref (rosters.js),Universidad de Concepción,Rogelio Funes Mori,FW,,,,0,91,5.1,0,1,,,,,1,0,0,0,0,2,0,0,1.5,1.98
+FBref (rosters.js),Universidad de Concepción,Francisco Herrera,MF,,,,0,69,3.8,0,0,,,,,0,0,1,1,1,3,1,0,1.33,0
+FBref (rosters.js),Universidad de Concepción,Tomás Roco,MF,,,,0,66,3.7,0,0,,,,,1,1,0,1,2,0,0,0,0,-2.73
+FBref (rosters.js),Universidad de Concepción,Martin Suazo,MF,,,,0,45,2.5,0,0,,,,,0,0,0,0,1,1,0,0,0,-2
+FBref (rosters.js),Universidad de Concepción,Luca Kmet,MF,,,,0,22,1.2,0,0,,,,,0,0,1,0,1,1,0,0,0,0
+FBref (rosters.js),Universidad de Concepción,Martín Ramírez,FW,,,,0,14,0.8,0,0,,,,,1,0,0,0,0,1,0,0,1.5,0
+FBref (rosters.js),Universidad Católica,Branco Ampuero,DF,,,,0,2324,95.6,1,0,,,,,6,1,32,13,3,13,6,0,1.65,0.5
+FBref (rosters.js),Universidad Católica,Justo Giani,"MF,FW",,,,0,2209,90.9,9,5,,,,,83,25,8,18,26,33,7,0,1.63,0.37
+FBref (rosters.js),Universidad Católica,Vicente Bernedo,GK,,,,0,2160,88.9,0,1,,,,,0,0,0,1,0,0,2,0,1.67,0.54
+FBref (rosters.js),Universidad Católica,Fernando Zampedri,FW,,,,0,2101,86.5,23,2,,,,,74,37,2,3,11,29,8,0,1.64,0.64
+FBref (rosters.js),Universidad Católica,Cristián Cuevas,MF,,,,0,1915,78.8,1,5,,,,,11,4,26,33,101,34,10,0,1.76,0.66
+FBref (rosters.js),Universidad Católica,Jhojan Valencia,MF,,,,0,1788,73.6,0,1,,,,,19,2,34,44,18,48,10,0,1.52,0.25
+FBref (rosters.js),Universidad Católica,Juan Ignacio Díaz,DF,,,,0,1539,63.3,2,1,,,,,8,5,40,22,5,15,6,1,1.55,0.23
+FBref (rosters.js),Universidad Católica,Fernando Zuqui,MF,,,,0,1325,54.5,0,2,,,,,3,1,9,14,95,12,4,1,1.65,0.75
+FBref (rosters.js),Universidad Católica,Eugenio Mena,DF,,,,0,1305,53.7,1,1,,,,,7,2,11,14,42,5,1,0,1.6,0
+FBref (rosters.js),Universidad Católica,Jimmy Martinez,MF,,,,0,1287,53,2,2,,,,,23,6,14,13,58,26,2,0,1.61,0.63
+FBref (rosters.js),Universidad Católica,Matías Palavecino,MF,,,,0,1237,50.9,2,6,,,,,34,11,5,10,79,11,5,1,1.54,0.36
+FBref (rosters.js),Universidad Católica,Clemente Montes,MF,,,,0,1230,50.6,5,6,,,,,38,16,10,15,57,30,3,2,1.74,0.95
+FBref (rosters.js),Universidad Católica,Daniel González,DF,,,,0,1159,47.7,0,1,,,,,6,1,15,20,9,10,0,0,1.82,0.7
+FBref (rosters.js),Universidad Católica,Sebastián Arancibia,DF,,,,0,889,36.6,0,0,,,,,2,1,8,20,45,4,0,0,1.54,0.4
+FBref (rosters.js),Universidad Católica,Gary Medel,MF,,,,0,753,31,0,0,,,,,0,0,8,10,0,7,3,0,1.57,0.24
+FBref (rosters.js),Universidad Católica,Bernardo Cerezo,DF,,,,0,586,24.1,0,0,,,,,3,1,6,8,28,9,3,0,1.5,0.92
+FBref (rosters.js),Universidad Católica,Diego Corral,MF,,,,0,581,23.9,1,2,,,,,11,3,4,5,23,10,2,0,1.62,0.31
+FBref (rosters.js),Universidad Católica,Agustín Farías,DF,,,,0,515,21.2,0,0,,,,,4,0,10,9,0,5,2,0,2,0.35
+FBref (rosters.js),Universidad Católica,Tomás Astaburuaga,DF,,,,0,407,23.8,0,0,,,,,1,0,4,3,23,4,1,0,1.67,0.44
+FBref (rosters.js),Universidad Católica,Darío Melo,GK,,,,0,270,11.1,0,0,,,,,0,0,0,0,0,0,0,0,1.33,0.33
+FBref (rosters.js),Universidad Católica,Juan Rossel,MF,,,,0,261,10.7,1,0,,,,,7,3,0,1,2,6,1,0,1.54,1.72
+FBref (rosters.js),Universidad Católica,Nicolás L'Huillier,DF,,,,0,227,9.3,0,0,,,,,0,0,1,3,6,2,0,0,3,2.78
+FBref (rosters.js),Universidad Católica,Martín Gómez,MF,,,,0,164,6.7,0,1,,,,,1,0,1,1,5,1,0,0,1.8,0
+FBref (rosters.js),Universidad Católica,Alfred Canales,MF,,,,0,111,4.6,0,0,,,,,3,1,0,0,3,2,1,0,1.66,0.81
+FBref (rosters.js),Universidad Católica,Diego Valencia,"FW,MF",,,,0,84,3.5,0,1,,,,,0,0,0,0,3,0,0,0,1.67,3.21
+FBref (rosters.js),Universidad Católica,Vicente Cárcamo,MF,,,,0,75,3.1,0,0,,,,,2,1,0,2,4,0,0,0,1.5,0
+FBref (rosters.js),Universidad Católica,Francisco Daza,DF,,,,0,71,2.9,0,0,,,,,0,0,0,2,6,0,0,0,3,1.27
+FBref (rosters.js),Universidad Católica,Amaro Pérez,FW,,,,0,20,0.8,0,0,,,,,1,0,1,1,1,1,0,0,0,-4.5
+FBref (rosters.js),Universidad Católica,Ignacio Pérez,DF,,,,0,6,0.2,0,0,,,,,0,0,0,0,1,0,0,0,0,0
+FBref (coquimbo_data.js),Coquimbo Unido,Diego Sánchez Carvajal,GK,CHI,39,14,14,1259,,0,0,0,0,0,0,,,,,,,1,1,,
+FBref (coquimbo_data.js),Coquimbo Unido,Francisco Salinas,DF,CHI,26,14,14,1220,,0,1,1,0,0,0.07,,,,,,,6,1,,
+FBref (coquimbo_data.js),Coquimbo Unido,Benjamín Gazzolo,DF,CHI,29,14,14,1212,,0,0,0,0,0,0,,,,,,,5,1,,
+FBref (coquimbo_data.js),Coquimbo Unido,Alejandro Camargo,MF,ARG,37,14,14,1094,,3,0,3,0,0.25,0,,,,,,,2,0,,
+FBref (coquimbo_data.js),Coquimbo Unido,Manuel Fernández,DF,URU,37,14,13,1188,,1,0,1,0,0.08,0,,,,,,,7,2,,
+FBref (coquimbo_data.js),Coquimbo Unido,Juan Cornejo,DF,CHI,36,13,13,1122,,0,6,6,0,0,0.48,,,,,,,1,1,,
+FBref (coquimbo_data.js),Coquimbo Unido,Sebastián Galani,MF,CHI,29,14,13,1108,,1,0,1,0,0.08,0,,,,,,,5,0,,
+FBref (coquimbo_data.js),Coquimbo Unido,Nicolas Johansen,FW,ARG,27,16,12,964,,6,0,6,1,0.56,0,,,,,,,1,0,,
+FBref (coquimbo_data.js),Coquimbo Unido,Guido Vadalá,MF,ARG,29,14,12,901,,3,0,3,0,0.3,0,,,,,,,2,0,,
+FBref (coquimbo_data.js),Coquimbo Unido,Luis Riveros,MF,PAR,28,15,8,737,,1,3,4,0,0.12,0.37,,,,,,,2,1,,
+FBref (coquimbo_data.js),Coquimbo Unido,Cristián Zavala,MF,CHI,27,12,7,671,,2,3,5,0,0.27,0.4,,,,,,,3,0,,
+FBref (coquimbo_data.js),Coquimbo Unido,Martín Mundaca,MF,CHI,19,11,7,463,,1,0,1,0,0.19,0,,,,,,,1,0,,
+FBref (coquimbo_data.js),Coquimbo Unido,Benjamín Chandía,"MF,FW",CHI,23,15,6,692,,0,2,2,0,0,0.26,,,,,,,0,0,,
+FBref (coquimbo_data.js),Coquimbo Unido,Elvis Hernández,DF,ARG,26,7,6,535,,0,0,0,0,0,0,,,,,,,1,1,,
+FBref (coquimbo_data.js),Coquimbo Unido,Alejandro Azócar,MF,CHI,25,12,6,514,,2,1,3,0,0.35,0.18,,,,,,,1,0,,
+FBref (coquimbo_data.js),Coquimbo Unido,Lucas Pratto,FW,ARG,38,14,5,465,,1,0,1,0,0.19,0,,,,,,,0,0,,
+FBref (coquimbo_data.js),Coquimbo Unido,Salvador Cordero,MF,CHI,30,11,4,508,,0,0,0,0,0,0,,,,,,,2,0,,
+FBref (coquimbo_data.js),Coquimbo Unido,Dylan Glaby,MF,ARG,30,12,4,436,,0,0,0,0,0,0,,,,,,,3,0,,
+FBref (coquimbo_data.js),Coquimbo Unido,Sebastian Cabrera,DF,CHI,28,7,4,410,,0,0,0,0,0,0,,,,,,,2,0,,
+FBref (coquimbo_data.js),Coquimbo Unido,Pablo Rodríguez,MF,CHI,19,8,3,340,,2,0,2,0,0.53,0,,,,,,,3,0,,
+FBref (coquimbo_data.js),Coquimbo Unido,Dylan Escobar,DF,CHI,25,5,3,324,,0,0,0,0,0,0,,,,,,,1,0,,
+FBref (coquimbo_data.js),Coquimbo Unido,Gonzalo Flores,GK,CHI,26,3,3,270,,0,0,0,0,0,0,,,,,,,1,0,,
+FBref (coquimbo_data.js),Coquimbo Unido,Lukas Soza,DF,CHI,28,1,1,90,,0,0,0,0,0,0,,,,,,,0,0,,
+FBref (coquimbo_data.js),Coquimbo Unido,Dixon Pereira,MF,nan,,1,1,44,,0,0,0,0,0,0,,,,,,,0,0,,
+FBref (coquimbo_data.js),Coquimbo Unido,Rodrigo Holgado,FW,MAS,31,3,0,85,,0,0,0,0,0,0,,,,,,,0,0,,
+FBref (coquimbo_data.js),Coquimbo Unido,Facundo Pons,FW,ARG,30,1,0,21,,0,0,0,0,0,0,,,,,,,0,0,,
+FBref (coquimbo_data.js),Coquimbo Unido,Vicente Villegas,GK,CHI,16,1,0,1,,0,0,0,0,0,0,,,,,,,0,0,,

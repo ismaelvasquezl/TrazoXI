@@ -82,3 +82,67 @@ def equipos_info():
 
 def calendario(equipo="Coquimbo Unido"):
     return [r for r in leer("partidos_calendario") if r["equipo"] == equipo]
+
+
+# ------------------------------------------------------------------ universo amplio (16 clubes)
+# Tablas generadas por extraer_jugadores.py. Los tipos salen de data/diccionario_metricas.csv:
+# toda columna que no sea de identidad ni cualitativa se convierte a número (vacío -> None).
+def _numericas():
+    with open(DATA / "diccionario_metricas.csv", encoding="utf-8", newline="") as f:
+        return {(r["tabla"], r["columna"]) for r in csv.DictReader(f) if r["tipo"] not in ("id", "cualitativo")}
+
+
+def leer_jugadores(tabla):
+    """Lee data/<tabla>.csv (p. ej. 'jugadores_cfdb_2026') con las métricas como números."""
+    nums = _numericas()
+
+    def conv(k, v):
+        if v == "" or v is None:
+            return None
+        if (tabla, k) in nums:
+            try:
+                return int(v)
+            except ValueError:
+                try:
+                    return float(v)
+                except ValueError:
+                    return v
+        return v
+
+    with open(DATA / f"{tabla}.csv", encoding="utf-8", newline="") as f:
+        return [{k: conv(k, v) for k, v in r.items()} for r in csv.DictReader(f)]
+
+
+def universo(equipos=None):
+    """Una fila por jugador de los 16 planteles CFDB 2026, con su id_cfdb y su nombre en cada fuente."""
+    rows = leer_jugadores("jugadores_universo")
+    if equipos is not None:
+        rows = [r for r in rows if r["equipo"] in set(equipos)]
+    return rows
+
+
+TABLAS_JUGADOR = ["jugadores_cfdb_2026", "jugadores_datalabs_2026", "jugadores_fbref_temporada",
+                  "jugadores_fbref_partido", "jugadores_wyscout_temporada", "jugadores_wyscout_partido",
+                  "jugadores_wyscout_lideres_liga", "jugadores_notas_wyscout", "jugadores_carrera"]
+
+
+def ficha(id_cfdb):
+    """Todo lo que hay de un jugador en todas las fuentes: {tabla: [filas]}."""
+    u = next((r for r in universo() if str(r["id_cfdb"]) == str(id_cfdb)), None)
+    if u is None:
+        raise KeyError(f"id_cfdb {id_cfdb} no está en jugadores_universo.csv")
+    nombres = {"jugadores_cfdb_2026": [u["jugador"]]}
+    for col, tablas in (("nombre_datalabs", ["jugadores_datalabs_2026"]),
+                        ("nombre_fbref", ["jugadores_fbref_temporada", "jugadores_fbref_partido"]),
+                        ("nombre_wyscout", ["jugadores_wyscout_temporada", "jugadores_wyscout_partido",
+                                            "jugadores_wyscout_lideres_liga", "jugadores_notas_wyscout"])):
+        for t in tablas:
+            nombres[t] = (u.get(col) or "").split(" | ")
+    out = {"universo": u}
+    for t in TABLAS_JUGADOR:
+        ns = set(n for n in nombres.get(t, []) if n)
+        filas = [r for r in leer_jugadores(t) if r["jugador"] in ns
+                 or any(n in ns for n in str(r["jugador"]).replace(" · ", " / ").split(" / "))]
+        if filas:
+            out[t] = filas
+    return out

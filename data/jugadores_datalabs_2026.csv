@@ -1,0 +1,488 @@
+fuente,temporada,fecha_corte,equipo,jugador,pj,min,goles,asist,rating_api,partidos_ganados,pct_victorias
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Esteban Matus,14,1121,1,3,6.84,4,29
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Nicolás Aedo,10,576,0,2,6.77,3,30
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Giovani Chiaverano,15,1204,3,2,6.53,4,27
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Marcelo Ortíz,13,1248,0,1,6.61,4,31
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Federico Mateos,14,1097,1,1,6.91,4,29
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Paolo Guajardo,13,833,0,1,6.45,3,23
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Tomás Ahumada,15,1620,0,0,6.81,4,27
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Martín Jiménez,11,158,0,0,6.55,3,27
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Enzo Ferrario,12,1335,1,0,7.08,4,33
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Daniel Piña,15,1548,0,0,6.91,4,27
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Rodrigo Cabral,14,522,1,0,6.65,4,29
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Marco Collao,13,1193,1,0,6.75,3,23
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Michael Vadulli,11,927,3,0,6.77,2,18
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Diego Coelho,15,723,4,0,6.7,4,27
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Favian Loyola,14,429,0,0,6.69,4,29
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Franco Troyansky,14,744,3,0,6.71,4,29
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Diego Monreal,15,154,0,0,6.66,4,27
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Mario Sandoval,11,270,0,0,6.61,4,36
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Oliver Rojas,10,522,0,0,6.57,3,30
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Martín Valdés,4,135,0,0,6.9,1,25
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Vicente Zenteno,9,665,1,0,7.01,2,22
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Raimundo Rebolledo,10,515,0,0,6.79,2,20
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Bryan Soto,3,106,0,0,6.4,0,0
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Joel Ahumada,1,16,0,0,6.3,0,0
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Ignacio Fuenzalida,3,243,0,0,6.08,0,0
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Pedro Garrido,15,0,0,0,,4,27
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Martin Valdes,1,0,0,0,,0,0
+datalabs (API-Football),2026,2026-09-23,Audax Italiano,Tomás Leyton,5,0,0,0,,2,40
+datalabs (API-Football),2026,2026-09-23,Cobresal,Bryan Carvallo,14,1494,1,5,7.3,3,21
+datalabs (API-Football),2026,2026-09-23,Cobresal,César Yanis,11,924,0,3,6.79,3,27
+datalabs (API-Football),2026,2026-09-23,Cobresal,Benjamín Valenzuela,9,372,1,3,6.8,1,11
+datalabs (API-Football),2026,2026-09-23,Cobresal,Guillermo Pacheco,14,1277,1,2,6.85,3,21
+datalabs (API-Football),2026,2026-09-23,Cobresal,Aaron Astudillo,12,1217,0,1,6.68,3,25
+datalabs (API-Football),2026,2026-09-23,Cobresal,Julián Brea,13,1535,4,1,6.8,3,23
+datalabs (API-Football),2026,2026-09-23,Cobresal,Esteban Valencia,14,296,0,1,6.57,3,21
+datalabs (API-Football),2026,2026-09-23,Cobresal,Alejandro Santander,14,990,0,0,7.37,3,21
+datalabs (API-Football),2026,2026-09-23,Cobresal,Franco Bechtholdt,13,1395,0,0,6.67,3,23
+datalabs (API-Football),2026,2026-09-23,Cobresal,Juan Fuentes,11,676,0,0,6.72,1,9
+datalabs (API-Football),2026,2026-09-23,Cobresal,José Tiznado,11,1395,1,0,6.63,3,27
+datalabs (API-Football),2026,2026-09-23,Cobresal,Rodrigo Sandoval,12,838,0,0,6.47,3,25
+datalabs (API-Football),2026,2026-09-23,Cobresal,Agustin Nadruz,11,1214,2,0,6.95,3,27
+datalabs (API-Football),2026,2026-09-23,Cobresal,Steffan Pino,13,1471,9,0,7.07,3,23
+datalabs (API-Football),2026,2026-09-23,Cobresal,Benjamin Valenzuela,5,68,0,0,6.47,2,40
+datalabs (API-Football),2026,2026-09-23,Cobresal,Sergio Carrasco,1,10,0,0,6.5,1,100
+datalabs (API-Football),2026,2026-09-23,Cobresal,Benjamín Ramírez,7,235,0,0,6.43,1,14
+datalabs (API-Football),2026,2026-09-23,Cobresal,Jorge Pinos,11,720,0,0,6.69,2,18
+datalabs (API-Football),2026,2026-09-23,Cobresal,Christian Moreno,14,1013,0,0,6.77,3,21
+datalabs (API-Football),2026,2026-09-23,Cobresal,Renato Huerta,11,271,0,0,6.7,2,18
+datalabs (API-Football),2026,2026-09-23,Cobresal,Matias Sepulveda,6,78,0,0,6.45,2,33
+datalabs (API-Football),2026,2026-09-23,Cobresal,Benjamin Moreno,7,281,0,0,6.37,1,14
+datalabs (API-Football),2026,2026-09-23,Cobresal,Franco Frías,10,454,2,0,6.72,1,10
+datalabs (API-Football),2026,2026-09-23,Cobresal,Antonio Castillo,8,587,0,0,6.67,1,12
+datalabs (API-Football),2026,2026-09-23,Cobresal,Oliver Ramis,6,0,0,0,,2,33
+datalabs (API-Football),2026,2026-09-23,Cobresal,Vicente Belmar,2,0,0,0,,0,0
+datalabs (API-Football),2026,2026-09-23,Cobresal,Benjamín Villarroel,5,0,0,0,,2,40
+datalabs (API-Football),2026,2026-09-23,Cobresal,Milan Roki,6,0,0,0,,0,0
+datalabs (API-Football),2026,2026-09-23,Cobresal,Dennis Leyton,4,0,0,0,,1,25
+datalabs (API-Football),2026,2026-09-23,Cobresal,Renato González,3,0,0,0,,1,33
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Claudio Aquino,12,668,2,7,7.02,9,75
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Tomás Alarcón,13,1525,0,4,7,10,77
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Leandro Hernández,14,824,3,3,6.78,11,79
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Francisco Marchant,14,427,1,3,6.69,11,79
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Erick Wiemberg,14,265,0,2,6.98,11,79
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Jeyson Rojas,14,1465,0,2,6.69,11,79
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Diego Ulloa,14,1591,0,2,6.83,11,79
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Jonathan Villagra,14,1773,0,1,6.94,11,79
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Arturo Vidal,13,1328,2,1,7.26,10,77
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Víctor Felipe Méndez,14,1755,1,1,7.1,11,79
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Maximiliano Romero,13,1278,9,1,6.71,10,77
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Yastin Cuevas,14,220,1,1,6.43,11,79
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Javier Correa,11,901,18,1,7.55,9,82
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Lautaro Pastrán,11,652,3,1,6.82,9,82
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Fernando de Paul,9,790,0,0,6.81,6,67
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Matías Fernández,13,362,0,0,6.33,10,77
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Joaquín Sosa,14,1725,2,0,6.98,11,79
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Cristian Riquelme,3,15,0,0,6.7,2,67
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Gabriel Maureira,12,1010,0,0,7.09,9,75
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Álvaro Madrid,13,1302,2,0,6.79,11,85
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Javier Méndez,11,49,0,0,6.7,9,82
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Rodrigo Catalán,3,8,0,0,6.3,3,100
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Matías Moya,2,0,0,0,,1,50
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Jerall Astudillo,1,0,0,0,,0,0
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Eduardo Villanueva,7,0,0,0,,7,100
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Bruno Torres,1,0,0,0,,1,100
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Felipe Raipán,1,0,0,0,,1,100
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Cristian Diaz,1,0,0,0,,1,100
+datalabs (API-Football),2026,2026-09-23,Colo-Colo,Vicente Martínez,4,0,0,0,,3,75
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Juan Cornejo,11,1228,0,8,7.61,6,55
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Luis Riveros,13,895,1,5,6.68,6,46
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Martín Mundaca,12,613,1,3,6.67,7,58
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Alejandro Azócar,11,486,2,3,6.96,6,55
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Francisco Salinas,12,1221,0,2,7.04,5,42
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Benjamín Chandía,14,841,0,2,6.48,7,50
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Cristián Zavala,9,627,2,2,6.76,5,56
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Diego Sánchez,9,1170,0,0,6.82,4,44
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Elvis Hernández,10,851,0,0,6.59,4,40
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Benjamín Gazzolo,12,1258,0,0,7.08,7,58
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Alejandro Camargo,14,1147,3,0,7.03,7,50
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Sebastián Galani,11,1088,3,0,7.16,6,55
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Guido Vadalá,10,1008,7,0,6.89,4,40
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Nicolás Johansen,14,981,8,0,6.86,7,50
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Dylan Glaby,14,728,0,0,6.71,7,50
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Dylan Escobar,14,502,0,0,6.14,7,50
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Pablo Rodríguez,7,327,1,0,6.59,3,43
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Lucas Pratto,14,638,1,0,6.63,7,50
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Gonzalo Flores,13,360,0,0,6.43,7,54
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Sebastián Cabrera,11,484,0,0,6.81,5,45
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Lukas Soza,9,90,0,0,7,5,56
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Dixon Pereira,2,44,0,0,6.3,1,50
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Manuel Fernández,11,1191,1,0,6.79,5,45
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Salvador Cordero,11,579,0,0,6.63,6,55
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Rodrigo Holgado,3,92,0,0,6.23,1,33
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Vicente Villegas,3,9,0,0,6.9,2,67
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Diego Sanchez,2,180,0,0,7.4,1,50
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Guido Vadala,2,60,0,0,6.9,1,50
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Matías Zepeda,1,0,0,0,,1,100
+datalabs (API-Football),2026,2026-09-23,Coquimbo Unido,Cristóbal Dorador,1,0,0,0,,0,0
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Jeisson Vargas,15,1557,5,7,7.28,4,27
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Diego Rubio,14,1156,4,3,6.8,4,29
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Ángelo Henríquez,4,455,3,2,6.79,1,25
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Bruno Gutiérrez,15,1479,1,1,6.59,4,27
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Federico Lanzillota,11,934,0,0,6.58,3,27
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Joaquín Gutiérrez,14,986,0,0,6.42,4,29
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Andrés Zanini,11,698,0,0,6.64,1,9
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Lucas Alarcón,12,927,1,0,6.87,3,25
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Felipe Chamorro,15,1254,6,0,6.82,4,27
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Gonzalo Escalante,13,1347,2,0,7.06,3,23
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Sebastián Díaz,11,771,1,0,6.79,2,18
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Yahir Salazar,12,1318,0,0,6.38,4,33
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Matías Marín,15,489,1,0,6.59,4,27
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Daniel Cordero,3,36,0,0,5.9,0,0
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Fernando Dinamarca,13,220,0,0,6.23,4,31
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Matías Pinto,6,99,0,0,6.47,1,17
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Bastián Contreras,12,137,0,0,6.3,4,33
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Rafael Delgado,15,1246,0,0,6.85,4,27
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Eryin Sanhueza,14,56,0,0,7.7,4,29
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Milovan Velásquez,9,42,0,0,6.4,2,22
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Joan Orellana,15,256,0,0,6.16,4,27
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Francis Mac Allister,13,1146,0,0,6.88,4,31
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Bastian Sandoval,5,37,0,0,6.5,2,40
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Nicolás Stefanelli,10,486,3,0,6.75,4,40
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Cristóbal Sepúlveda,5,30,0,0,6.2,2,40
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Angelo Henriquez,3,17,0,0,6.3,1,33
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Federico Lanzillotta,3,540,0,0,6.78,1,33
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Fabricio Diaz,3,10,0,0,6.7,0,0
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,José Tapia,1,90,0,0,6.5,0,0
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Ángel Carvajal,2,0,0,0,,0,0
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Angel Carvajal,2,0,0,0,,2,100
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Bastián Sandoval,3,0,0,0,,0,0
+datalabs (API-Football),2026,2026-09-23,Deportes La Serena,Maximo Hernandez,1,0,0,0,,0,0
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Joaquín Larrivey,12,1222,5,1,6.56,2,17
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Leonardo Valencia,13,825,1,1,6.76,3,23
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,César Dutra,10,630,0,0,6.8,2,20
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Ariel Cáceres,10,800,0,0,6.63,3,30
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Cristián Suárez,13,530,0,0,6.71,2,15
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Fausto Grillo,10,856,1,0,6.79,1,10
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Javier Rojas,9,501,0,0,6.46,2,22
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Aldrix Jara,14,1044,0,0,6.52,3,21
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Mario Sandoval,14,453,1,0,6.88,3,21
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Mauricio Vera,2,162,0,0,6.75,0,0
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Ethan Espinoza,12,592,2,0,6.95,3,25
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Brayan Véjar,9,352,0,0,6.53,2,22
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Leenhan Romero,7,212,0,0,6.45,1,14
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Nelson Sepúlveda,11,733,0,0,7.02,2,18
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Ángel Gillard,12,265,0,0,6.45,2,17
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Ignacio Mesías,10,524,2,0,6.57,2,20
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Nicolás Araya,14,810,0,0,6.91,3,21
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Misael Dávila,11,844,0,0,6.63,2,18
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Carlos Escobar,10,118,0,0,6.46,2,20
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Diego Carrasco,10,690,0,0,6.38,1,10
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Norman Rodríguez,11,1137,0,0,6.67,3,27
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Matías Cavalleri,12,359,0,0,6.64,3,25
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Jorge Henríquez,11,835,1,0,7.18,3,27
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Yonathan Rodríguez,8,490,0,0,6.76,3,38
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Bastián Escobar,3,54,0,0,6.35,0,0
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Brayan Vejar,3,225,0,0,6.73,1,33
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Misael Davila,3,270,0,0,6.67,1,33
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Mateo González Peña,4,178,0,0,6.3,1,25
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Dilan Varas,4,180,0,0,7.17,2,50
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Sebastián Silva,1,0,0,0,,0,0
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Martín Ramírez,1,0,0,0,,0,0
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Nery Veloso,4,0,0,0,,1,25
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Franco Caceres,1,0,0,0,,0,0
+datalabs (API-Football),2026,2026-09-23,Deportes Concepción,Martin Ramirez,1,0,0,0,,1,100
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,Jean Meneses,14,1413,4,8,7.45,6,43
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,Daniel Castro,14,1404,8,5,7.33,6,43
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,Marcos Arturia,14,569,1,2,6.75,6,43
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,Augusto Aguirre,14,1440,0,1,6.73,6,43
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,Yerko González,13,1097,2,1,6.87,6,46
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,Joaquín Montecinos,13,613,1,1,6.88,6,46
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,Marcelo Flores,14,1396,0,1,6.55,6,43
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,Flavio Moya,13,196,1,1,6.51,6,46
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,Matías Bórquez,12,990,0,0,6.8,4,33
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,Alfonso Parot,10,1056,0,0,7,4,40
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,César Pinares,8,549,1,0,6.84,4,50
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,Ramón Martínez,11,972,1,0,6.97,6,55
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,Gonzalo Sosa,14,1035,4,0,6.74,6,43
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,Axel Alfonzo,9,411,0,0,6.7,4,44
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,Danilo Catalán,4,11,0,0,6.3,3,75
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,Misael Llantén,14,741,0,0,6.72,6,43
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,Claudio González,14,450,0,0,6.68,6,43
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,Facundo Marín,13,45,0,0,6.68,5,38
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,César Fuentes,12,488,0,0,6.68,5,42
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,Vicente Álvarez,14,398,3,0,6.62,6,43
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,Carlos Morales,12,418,0,0,7.02,4,33
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,Cesar Fuentes,2,90,1,0,7.45,1,50
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,Bejamín Molina,7,0,0,0,,4,57
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,Martins Smith,2,0,0,0,,2,100
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,Vicente Vargas,5,0,0,0,,1,20
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,Gonzalo Abán,1,0,0,0,,0,0
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,Franco Oyarzun,3,0,0,0,,0,0
+datalabs (API-Football),2026,2026-09-23,Deportes Limache,Benjamín Molina,2,0,0,0,,0,0
+datalabs (API-Football),2026,2026-09-23,Everton,Braian Martínez,13,821,2,4,6.9,5,38
+datalabs (API-Football),2026,2026-09-23,Everton,Emiliano Ramos,14,895,0,2,6.51,5,36
+datalabs (API-Football),2026,2026-09-23,Everton,Julián Alfaro,13,825,1,2,6.54,5,38
+datalabs (API-Football),2026,2026-09-23,Everton,Lucas Soto,11,909,3,2,7.05,5,45
+datalabs (API-Football),2026,2026-09-23,Everton,Nicolás Baeza,14,791,3,1,6.9,5,36
+datalabs (API-Football),2026,2026-09-23,Everton,Alan Medina,14,1586,5,1,7.37,5,36
+datalabs (API-Football),2026,2026-09-23,Everton,Vicente Fernández,10,888,0,1,6.83,4,40
+datalabs (API-Football),2026,2026-09-23,Everton,Ignacio González,13,1179,0,0,6.92,4,31
+datalabs (API-Football),2026,2026-09-23,Everton,Vicente Vega,9,302,0,0,6.67,3,33
+datalabs (API-Football),2026,2026-09-23,Everton,Diego Oyarzún,11,989,0,0,6.97,4,36
+datalabs (API-Football),2026,2026-09-23,Everton,Benjamín Berríos,10,1256,0,0,7,4,40
+datalabs (API-Football),2026,2026-09-23,Everton,Dieter Villalpando,8,517,0,0,6.99,3,38
+datalabs (API-Football),2026,2026-09-23,Everton,Byron Navarro,7,96,0,0,6.4,0,0
+datalabs (API-Football),2026,2026-09-23,Everton,Joaquín Moya,14,1570,0,0,7.26,5,36
+datalabs (API-Football),2026,2026-09-23,Everton,Amaro Leon,9,58,0,0,6.57,4,44
+datalabs (API-Football),2026,2026-09-23,Everton,Cristian Palacios,9,677,5,0,6.82,4,44
+datalabs (API-Football),2026,2026-09-23,Everton,Cristopher Barrera,11,191,0,0,6.33,5,45
+datalabs (API-Football),2026,2026-09-23,Everton,Esteban Kirkman,14,450,0,0,7.32,5,36
+datalabs (API-Football),2026,2026-09-23,Everton,Martín Guzmán,3,15,0,0,6.2,0,0
+datalabs (API-Football),2026,2026-09-23,Everton,Valentín Vidal,14,1119,0,0,6.77,5,36
+datalabs (API-Football),2026,2026-09-23,Everton,Ramiro González,12,487,0,0,6.84,4,33
+datalabs (API-Football),2026,2026-09-23,Everton,Martín Cárcamo,3,67,0,0,6.43,1,33
+datalabs (API-Football),2026,2026-09-23,Everton,Nicolas Montiel,2,21,0,0,6.6,1,50
+datalabs (API-Football),2026,2026-09-23,Everton,Santiago Londoño,8,309,2,0,6.6,3,38
+datalabs (API-Football),2026,2026-09-23,Everton,Nicolás Montiel,6,312,2,0,7.28,2,33
+datalabs (API-Football),2026,2026-09-23,Everton,Cristóbal Chadwick,3,9,0,0,6.5,1,33
+datalabs (API-Football),2026,2026-09-23,Everton,Felipe Villagrán,6,39,0,0,6.3,2,33
+datalabs (API-Football),2026,2026-09-23,Everton,Diego Oyarzun,3,450,0,0,7.26,1,33
+datalabs (API-Football),2026,2026-09-23,Everton,Óscar Opazo,3,408,0,0,6.66,2,67
+datalabs (API-Football),2026,2026-09-23,Everton,Hugo Magallanes,9,720,0,0,6.94,2,22
+datalabs (API-Football),2026,2026-09-23,Everton,Ricardo Rebolledo,3,38,0,0,6.7,0,0
+datalabs (API-Football),2026,2026-09-23,Everton,Isaac Esquenazi,1,0,0,0,,1,100
+datalabs (API-Football),2026,2026-09-23,Huachipato,Maximiliano Rodríguez,14,970,1,3,6.61,7,50
+datalabs (API-Football),2026,2026-09-23,Huachipato,Nicolás Vargas,10,1050,1,2,7.32,5,50
+datalabs (API-Football),2026,2026-09-23,Huachipato,Cris Martínez,12,948,3,2,6.6,5,42
+datalabs (API-Football),2026,2026-09-23,Huachipato,Mario Briceño,13,558,2,2,6.78,7,54
+datalabs (API-Football),2026,2026-09-23,Huachipato,Nelson Guillermo Guaiquil,7,678,2,2,7.17,4,57
+datalabs (API-Football),2026,2026-09-23,Huachipato,Maicol León,14,711,2,1,6.8,7,50
+datalabs (API-Football),2026,2026-09-23,Huachipato,Claudio Sepúlveda,10,791,1,1,7.17,4,40
+datalabs (API-Football),2026,2026-09-23,Huachipato,Lionel Altamirano,14,1185,6,1,6.88,7,50
+datalabs (API-Football),2026,2026-09-23,Huachipato,Ezequiel Cañete,14,669,0,1,6.81,7,50
+datalabs (API-Football),2026,2026-09-23,Huachipato,Rodrigo Odriozola,5,360,0,0,6.65,2,40
+datalabs (API-Football),2026,2026-09-23,Huachipato,Renzo Malanca,10,583,1,0,7.24,4,40
+datalabs (API-Football),2026,2026-09-23,Huachipato,Rafael Caroca,14,1449,0,0,6.91,7,50
+datalabs (API-Football),2026,2026-09-23,Huachipato,Lucas Velásquez,12,925,0,0,6.64,6,50
+datalabs (API-Football),2026,2026-09-23,Huachipato,Maximiliano Gutiérrez,3,259,3,0,8.43,2,67
+datalabs (API-Football),2026,2026-09-23,Huachipato,Santiago Silva,14,1339,1,0,6.87,7,50
+datalabs (API-Football),2026,2026-09-23,Huachipato,Cristian Toro,9,148,0,0,6.73,4,44
+datalabs (API-Football),2026,2026-09-23,Huachipato,Javier Nicolás Cárcamo,6,132,0,0,6.48,3,50
+datalabs (API-Football),2026,2026-09-23,Huachipato,Kevin Altez,11,254,0,0,6.41,5,45
+datalabs (API-Football),2026,2026-09-23,Huachipato,José Ignacio Castro,4,76,0,0,6.77,3,75
+datalabs (API-Football),2026,2026-09-23,Huachipato,Luciano Arriagada,6,47,0,0,6.4,1,17
+datalabs (API-Football),2026,2026-09-23,Huachipato,Sebastián Mella,6,279,0,0,6.87,3,50
+datalabs (API-Football),2026,2026-09-23,Huachipato,Claudio Torres,7,148,0,0,6.42,3,43
+datalabs (API-Football),2026,2026-09-23,Huachipato,Sebastián Melgarejo,6,91,0,0,6.2,2,33
+datalabs (API-Football),2026,2026-09-23,Huachipato,Christian Bravo,9,810,0,0,6.81,5,56
+datalabs (API-Football),2026,2026-09-23,Huachipato,Harold Antiñirre,8,175,0,0,6.55,4,50
+datalabs (API-Football),2026,2026-09-23,Huachipato,Juan Figueroa,7,415,0,0,6.6,4,57
+datalabs (API-Football),2026,2026-09-23,Huachipato,Martín Torrejón,3,4,0,0,,3,100
+datalabs (API-Football),2026,2026-09-23,Huachipato,Nicolas Vargas,3,270,0,0,7.33,2,67
+datalabs (API-Football),2026,2026-09-23,Huachipato,Claudio Sepulveda,3,226,0,0,6.83,2,67
+datalabs (API-Football),2026,2026-09-23,Huachipato,Alvaro Abarzua,3,261,0,0,6.02,1,33
+datalabs (API-Football),2026,2026-09-23,Huachipato,Maximiliano Osorio,3,180,0,0,6.3,1,33
+datalabs (API-Football),2026,2026-09-23,Huachipato,Benjamín Mellado,6,53,0,0,6.9,5,83
+datalabs (API-Football),2026,2026-09-23,Huachipato,Ignacio Cruzat,8,0,0,0,,4,50
+datalabs (API-Football),2026,2026-09-23,Huachipato,Benjamín Ampuero,2,0,0,0,,0,0
+datalabs (API-Football),2026,2026-09-23,Huachipato,Carlos Herrera,2,0,0,0,,2,100
+datalabs (API-Football),2026,2026-09-23,Huachipato,Pablo Bohle,1,0,0,0,,1,100
+datalabs (API-Football),2026,2026-09-23,Palestino,Ian Garguez,12,1137,1,4,6.91,5,42
+datalabs (API-Football),2026,2026-09-23,Palestino,Julián Fernández,11,805,1,3,6.99,4,36
+datalabs (API-Football),2026,2026-09-23,Palestino,Nelson Da Silva,13,1087,8,3,6.88,5,38
+datalabs (API-Football),2026,2026-09-23,Palestino,Nicolás Meza,14,913,0,3,6.89,6,43
+datalabs (API-Football),2026,2026-09-23,Palestino,Bryan Carrasco,14,751,3,2,6.73,6,43
+datalabs (API-Football),2026,2026-09-23,Palestino,Dilan Zúñiga,9,804,0,1,6.54,3,33
+datalabs (API-Football),2026,2026-09-23,Palestino,Sebastián Gallegos,12,1228,1,1,6.93,5,42
+datalabs (API-Football),2026,2026-09-23,Palestino,Joe Abrigo,1,45,0,1,6.9,0,0
+datalabs (API-Football),2026,2026-09-23,Palestino,Ronnie Fernández,10,498,1,1,6.43,4,40
+datalabs (API-Football),2026,2026-09-23,Palestino,Jason León,14,979,3,1,7.25,6,43
+datalabs (API-Football),2026,2026-09-23,Palestino,Ian Alegría,7,19,0,1,6.9,4,57
+datalabs (API-Football),2026,2026-09-23,Palestino,Martín Araya,10,453,1,1,6.58,6,60
+datalabs (API-Football),2026,2026-09-23,Palestino,Sebastián Pérez,14,1530,0,0,6.67,6,43
+datalabs (API-Football),2026,2026-09-23,Palestino,José Bizama,13,452,0,0,6.62,5,38
+datalabs (API-Football),2026,2026-09-23,Palestino,Fernando Meza,10,706,0,0,6.82,4,40
+datalabs (API-Football),2026,2026-09-23,Palestino,Jonathan Benítez,9,286,0,0,6.5,2,22
+datalabs (API-Football),2026,2026-09-23,Palestino,Gonzalo Tapia,14,606,4,0,7.09,6,43
+datalabs (API-Football),2026,2026-09-23,Palestino,Dilan Salgado,11,226,0,0,6.47,4,36
+datalabs (API-Football),2026,2026-09-23,Palestino,Vicente Espinoza,14,1350,1,0,6.65,6,43
+datalabs (API-Football),2026,2026-09-23,Palestino,Antonio Ceza,13,82,0,0,6.73,6,46
+datalabs (API-Football),2026,2026-09-23,Palestino,Francisco Montes,14,906,4,0,6.87,6,43
+datalabs (API-Football),2026,2026-09-23,Palestino,Enzo Roco,7,740,0,0,6.9,3,43
+datalabs (API-Football),2026,2026-09-23,Palestino,Albert Gómez,2,10,0,0,6.5,0,0
+datalabs (API-Football),2026,2026-09-23,Palestino,César Munder,10,970,4,0,7.03,6,60
+datalabs (API-Football),2026,2026-09-23,Palestino,Dilan Zuniga,1,90,1,0,7.6,1,100
+datalabs (API-Football),2026,2026-09-23,Palestino,Sebastian Gallegos,2,151,0,0,6.8,1,50
+datalabs (API-Football),2026,2026-09-23,Palestino,Julian Fernandez,2,14,0,0,6.7,1,50
+datalabs (API-Football),2026,2026-09-23,Palestino,Sebastián Salas,14,0,0,0,,6,43
+datalabs (API-Football),2026,2026-09-23,Palestino,Albert Gomez,3,0,0,0,,3,100
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Kevin Méndez,13,1388,5,5,7.28,5,38
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Nicolás Avellaneda,11,1260,0,2,6.74,3,27
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Christopher Díaz,13,1268,0,1,6.59,5,38
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Daniel Gutiérrez,13,1260,0,1,6.52,5,38
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Joaquín Soto,14,847,0,1,6.66,5,36
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Sebastián Sáez,14,1502,7,1,7.03,5,36
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Joan Cruz,8,105,0,1,6.7,3,38
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Rodrigo Caseres,11,990,2,0,6.84,5,45
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Nicolás Palma,13,1140,0,0,6.76,4,31
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Juan Manuel Requena,12,1329,0,0,7.03,5,42
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Bayron Oyarzo,14,1065,2,0,6.62,5,36
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Francisco Jose Pozzo,13,623,1,0,6.45,5,38
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Yerko Leiva,10,514,0,0,6.58,3,30
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Axel Encinas,14,248,0,0,6.51,5,36
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Matías Campos López,14,536,1,0,6.37,5,36
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Camilo Moya,13,453,0,0,6.45,5,38
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Alexander Pastene,6,90,0,0,5.9,3,50
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Michael Maturana,11,90,0,0,6.2,5,45
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Martín Hiriart,7,64,0,0,6.55,3,43
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Cristián Gutiérrez,13,819,0,0,6.52,4,31
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Javier Saldías,6,130,0,0,6.73,2,33
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Carlo Villanueva,7,450,0,0,6.42,1,14
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Benjamín Argandoña,2,1,0,0,,0,0
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Nicolas Avellaneda,3,270,0,0,7.3,2,67
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Maximiliano Fernandez,5,50,0,0,6.63,1,20
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Yonathan Andía,3,424,0,0,6.47,0,0
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Nelson Espinoza,14,0,0,0,,5,36
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Maximiliano Fernández,2,0,0,0,,1,50
+datalabs (API-Football),2026,2026-09-23,Unión La Calera,Benjamín Argandona,1,0,0,0,,0,0
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Clemente Montes,10,816,3,6,6.82,5,50
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Matías Palavecino,14,1014,2,5,7.35,7,50
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Cristián Cuevas,11,962,0,4,7.06,6,55
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Justo Giani,14,1397,7,2,6.88,7,50
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Fernando Zampedri,13,1143,13,1,7.37,6,46
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Daniel González,8,664,0,1,6.86,4,50
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Jimmy Martínez,14,891,1,1,6.97,7,50
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Diego Corral,11,272,1,1,6.59,6,55
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Martín Gómez,10,36,0,1,6.67,5,50
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Fernando Zuqui,7,504,0,1,6.97,4,57
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Vicente Bernedo,14,1440,0,0,6.87,7,50
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Bernardo Cerezo,11,308,0,0,6.65,6,55
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Branco Ampuero,14,1425,1,0,6.92,7,50
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Juan Ignacio Díaz,10,804,1,0,7.03,4,40
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Eugenio Mena,14,568,0,0,6.64,7,50
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Gary Medel,7,629,0,0,7.07,3,43
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Tomás Asta-Buruaga,6,409,0,0,6.88,3,50
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Juan Francisco Rossel,11,306,2,0,6.66,5,45
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Jhojan Valencia,12,759,0,0,7.13,5,42
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Agustín Farías,11,398,0,0,6.58,6,55
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Diego Valencia,8,88,0,0,6.4,4,50
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Nicolas LHuillier,4,98,0,0,6.6,3,75
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Vicente Cárcamo,7,67,0,0,6.83,4,57
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Nicolás L'Huiller,3,129,0,0,7.45,2,67
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Cristian Cuevas,2,140,0,0,6.45,1,50
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Alfred Canales,10,71,0,0,6.45,5,50
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Sebastián Arancibia,5,528,0,0,6.79,2,40
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Darío Melo,11,0,0,0,,6,55
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Bryan González,3,0,0,0,,2,67
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,Dario Melo,3,0,0,0,,1,33
+datalabs (API-Football),2026,2026-09-23,Universidad Católica,José Salas,2,0,0,0,,0,0
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Fabián Hormazábal,14,1320,1,2,6.95,6,43
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Israel Poblete,13,1069,0,2,6.76,5,38
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Felipe Salomoni,8,181,0,1,6.03,2,25
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Maximiliano Guerrero,14,1033,2,1,6.85,6,43
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Lucas Assadi,10,555,0,1,6.84,3,30
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Ignacio Vásquez,14,617,1,1,6.59,6,43
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Juan Martín Lucero,9,459,0,1,6.39,4,44
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Eduardo Vargas,12,889,4,1,6.62,5,42
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Marcelo Morales,10,704,0,1,6.98,6,60
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Agustín Arce,11,543,1,1,6.96,6,55
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Lucas Barrera,7,447,0,1,6.89,4,57
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Gabriel Castellón,14,1350,0,0,7.36,6,43
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Franco Calderón,12,909,0,0,7.07,5,42
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Lucas Romero,13,207,0,0,6.66,5,38
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Javier Altamirano,14,857,2,0,6.76,6,43
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Charles Aránguiz,9,701,0,0,7.21,3,33
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Octavio Rivero,2,92,0,0,6.25,0,0
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Nicolás Ramírez,12,955,1,0,7.07,5,42
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Bianneider Tamayo,10,360,1,0,8.1,4,40
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Nicolás Fernández,13,62,0,0,6.68,6,46
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Diego Vargas,9,358,0,0,6.84,3,33
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Martín Espinoza Pino,3,13,0,0,6.3,1,33
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Marcelo Díaz,7,58,0,0,6.95,4,57
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Jhon Cortes,1,26,0,0,6.5,1,100
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Elias Rojas,3,78,0,0,6.9,3,100
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Vicente Ramírez,5,28,0,0,6.6,3,60
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Marcelo Diaz,1,17,0,0,6.5,0,0
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Juan Martin Lucero,2,151,1,0,6.85,1,50
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Matías Zaldivia,10,900,1,0,7.43,3,30
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Cristopher Toselli,14,0,0,0,,6,43
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Matías Riquelme,3,0,0,0,,2,67
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Agustín Korn,1,0,0,0,,0,0
+datalabs (API-Football),2026,2026-09-23,Universidad de Chile,Andres Bolaño,1,0,0,0,,1,100
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Agustín Urzi,13,1181,1,5,6.82,4,31
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Yerco Oyanedel,14,1542,0,3,6.79,5,36
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Antonio Díaz,11,521,1,1,6.54,4,36
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Facundo Mater,14,1710,0,1,6.92,5,36
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Cecilio Waterman,11,1316,5,1,6.91,4,36
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Bryan Ogaz,14,937,0,1,6.93,5,36
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Pablo Parra,11,543,0,1,6.76,5,45
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Santiago Silva,11,720,0,0,7.08,4,36
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Moisés González,5,236,0,0,6.6,3,60
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Osvaldo González,13,1269,3,0,7.05,4,31
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Leonel González,9,746,0,0,6.8,3,33
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Cristhofer Mesías,13,846,1,0,6.98,5,38
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Jorge Espejo,13,1339,0,0,6.5,5,38
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Luis Rojas,3,191,3,0,7.5,1,33
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Jeison Fuentealba,14,1583,1,0,6.78,5,36
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Ariel Uribe,14,429,0,0,6.46,5,36
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Cristobal Zambrano,8,144,0,0,6.64,2,25
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,José Sanhueza,14,990,0,0,7.48,5,36
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,David Retamal,10,1185,0,0,6.77,4,40
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Bastián Ubal,7,426,0,0,6.49,2,29
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Martín Ramírez,8,18,0,0,6.4,3,38
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Francisco Herrera,7,66,0,0,6.4,1,14
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Harol Salgado,11,184,0,0,6.49,4,36
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Esteban Páez,6,201,1,0,6.78,1,17
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Benjamín Sáez,6,129,0,0,6.5,2,33
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Daniel Barrea,2,96,1,0,6.75,0,0
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Luca Kmet,4,63,0,0,6.3,3,75
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Osvaldo Gonzalez,1,90,0,0,6.9,1,100
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Leonel Gonzalez,1,90,0,0,7.3,1,100
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Diego Antonio Sabando Sanhueza,5,158,0,0,6.45,2,40
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Patricio Romero,4,0,0,0,,1,25
+datalabs (API-Football),2026,2026-09-23,Universidad de Concepción,Diego Matamala,3,0,0,0,,1,33
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Francisco González,14,1153,5,4,7.49,6,43
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Bryan Rabello,9,619,1,2,6.84,5,56
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Felipe Faúndez,13,1093,0,1,6.98,6,46
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Felipe Ogaz,14,1206,1,1,7.1,6,43
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Martín Sarrafiore,14,795,2,1,6.9,6,43
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Thiago Vecino,14,548,4,1,6.71,6,43
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Leandro Díaz,14,510,0,1,6.7,6,43
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Martín Maturana,9,303,1,1,6.62,4,44
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Omar Carabalí,14,1260,0,0,6.79,6,43
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Alan Robledo,8,619,0,0,6.46,2,25
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Miguel Brizuela,12,982,1,0,6.76,4,33
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Luis Pavez,7,525,0,0,6.75,4,57
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Juan Leiva,12,926,0,0,6.82,6,50
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Arnaldo Castillo,14,950,3,0,6.67,6,43
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Benjamin Schamine,11,293,0,0,6.6,5,45
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Bastián Yáñez,14,647,1,0,6.75,6,43
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Benjamín Rojas,12,303,0,0,6.82,5,42
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Rodrigo Godoy,9,97,0,0,6.34,3,33
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Jorge Peña,14,90,0,0,5.3,6,43
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Nicolas Garrido,7,360,0,0,6.73,4,57
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Gabriel Pinto,12,117,0,0,6.58,5,42
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Joaquín Tapia,10,342,0,0,6.61,4,40
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Cristian Morales,6,115,0,0,6.6,3,50
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Esteban Calderón,3,79,0,0,6.25,1,33
+datalabs (API-Football),2026,2026-09-23,O'Higgins,José Movillo,4,188,0,0,7.23,3,75
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Nicolás Garrido,6,461,0,0,6.93,2,33
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Luis Pavez Munoz,3,237,0,0,6.5,0,0
+datalabs (API-Football),2026,2026-09-23,O'Higgins,Luis Pavez Muñoz,1,90,0,0,6.3,0,0
+datalabs (API-Football),2026,2026-09-23,Ñublense,Gabriel Graciani,13,1079,1,3,6.74,5,38
+datalabs (API-Football),2026,2026-09-23,Ñublense,Matías Plaza,14,1036,2,2,7.01,5,36
+datalabs (API-Football),2026,2026-09-23,Ñublense,Nicola Pérez,13,1440,0,0,6.86,4,31
+datalabs (API-Football),2026,2026-09-23,Ñublense,Diego Sanhueza,14,630,3,0,6.6,5,36
+datalabs (API-Football),2026,2026-09-23,Ñublense,Pablo Calderón,10,372,0,0,6.73,3,30
+datalabs (API-Football),2026,2026-09-23,Ñublense,Jovany Campusano,13,1426,0,0,6.63,5,38
+datalabs (API-Football),2026,2026-09-23,Ñublense,Lorenzo Reyes,13,1350,2,0,7.14,4,31
+datalabs (API-Football),2026,2026-09-23,Ñublense,Manuel Rivera,14,1361,0,0,6.78,5,36
+datalabs (API-Football),2026,2026-09-23,Ñublense,Lucas Molina,12,182,1,0,6.6,5,42
+datalabs (API-Football),2026,2026-09-23,Ñublense,Ignacio Jeraldino,14,1110,5,0,6.75,5,36
+datalabs (API-Football),2026,2026-09-23,Ñublense,Franco Rami,14,514,2,0,6.61,5,36
+datalabs (API-Football),2026,2026-09-23,Ñublense,Ignacio Tapia,10,589,1,0,6.61,3,30
+datalabs (API-Football),2026,2026-09-23,Ñublense,Diego Céspedes,13,664,1,0,6.76,4,31
+datalabs (API-Football),2026,2026-09-23,Ñublense,Fernando Ovelar,14,419,0,0,6.73,5,36
+datalabs (API-Football),2026,2026-09-23,Ñublense,Daniel Saavedra,6,8,0,0,6.3,3,50
+datalabs (API-Football),2026,2026-09-23,Ñublense,Sebastián Valencia,13,1004,0,0,6.93,5,38
+datalabs (API-Football),2026,2026-09-23,Ñublense,Carlos Salomón,10,47,0,0,6.37,3,30
+datalabs (API-Football),2026,2026-09-23,Ñublense,Alex Valdés,14,291,0,0,6.74,5,36
+datalabs (API-Football),2026,2026-09-23,Ñublense,Felipe Campos,12,1046,0,0,6.78,5,42
+datalabs (API-Football),2026,2026-09-23,Ñublense,Giovanny Avalos,10,512,1,0,6.65,3,30
+datalabs (API-Football),2026,2026-09-23,Ñublense,Joaquín González,3,15,0,0,6.3,1,33
+datalabs (API-Football),2026,2026-09-23,Ñublense,Nicola Perez,1,90,0,0,6.9,1,100
+datalabs (API-Football),2026,2026-09-23,Ñublense,Christian Mansilla,2,130,0,0,6.65,1,50
+datalabs (API-Football),2026,2026-09-23,Ñublense,Osvaldo Bosso,14,1530,0,0,6.57,5,36
+datalabs (API-Football),2026,2026-09-23,Ñublense,Hernán Muñoz,14,0,0,0,,5,36
