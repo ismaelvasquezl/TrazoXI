@@ -126,3 +126,21 @@ regenera con cada tanda de CFDB.
 `jugadores_posiciones.csv`: todos los puestos que registra cada fuente para cada jugador (plantel CFDB,
 sitio, FBref, Wyscout, perfil de carrera), con `multiposicion` (2 o más puestos) y `multilinea`
 (2 o más líneas). Es un piso: ninguna fuente trae hoy la posición partido a partido de toda la liga.
+
+## Scouting TrazoXI v1 — `scouting_pro.py` → `scouting_pro.js` / `scouting_pro.html`
+
+Cinco herramientas sobre el universo (correr después de `explorador.py`):
+Potential Score (R × M × D × A × C), jugadores similares + comparador, radar por 7 roles tácticos,
+detector de infravalorados (`performance_index − market_index`) y alertas automáticas.
+Cada componente sin dato queda neutro (1,00) y baja la confianza; nunca se rellena.
+Salida tabular: `scouting_pro_jugadores.csv`. Supuestos editables al inicio del script (curva de edad, pesos).
+
+### `jugadores_mercado.csv` — plantilla a llenar (hoy vacía)
+| columna | significado |
+|---|---|
+| id_cfdb, equipo, jugador | llave (id_cfdb de `jugadores_universo.csv`) |
+| fecha_nacimiento | AAAA-MM-DD; habilita edad y margen de mejora |
+| valor_mercado_eur | valor de mercado en euros (p. ej. Transfermarkt); habilita market_index |
+| contrato_hasta | AAAA-MM-DD o AAAA-MM; habilita alerta de contrato por vencer |
+| salario_mensual_clp | opcional, aún no se usa en el índice |
+| fuente, fecha_consulta | de dónde y cuándo se tomó el dato |
