@@ -84,6 +84,20 @@ def calendario(equipo="Coquimbo Unido"):
     return [r for r in leer("partidos_calendario") if r["equipo"] == equipo]
 
 
+# ------------------------------------------------------------------ clubes
+ALIAS_EQUIPO = {  # alias usados en el sitio / otras fuentes -> nombre canónico (CFDB)
+    "D. Concepción": "Deportes Concepción", "Concepcion": "Deportes Concepción", "Concepción": "Deportes Concepción",
+    "D. Limache": "Deportes Limache", "U. La Calera": "Unión La Calera", "U. de Chile": "Universidad de Chile",
+    "U. Católica": "Universidad Católica", "U. Concepción": "Universidad de Concepción",
+    "U Concepción": "Universidad de Concepción", "La Serena": "Deportes La Serena", "Audax": "Audax Italiano",
+}
+
+
+def equipo_canonico(e):
+    """Nombre canónico del club (el de CFDB) a partir de los alias del sitio y otras fuentes."""
+    return ALIAS_EQUIPO.get(e, e)
+
+
 # ------------------------------------------------------------------ universo amplio (16 clubes)
 # Tablas generadas por extraer_jugadores.py. Los tipos salen de data/diccionario_metricas.csv:
 # toda columna que no sea de identidad ni cualitativa se convierte a número (vacío -> None).

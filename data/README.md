@@ -98,3 +98,19 @@ Mientras tanto, `estado = pendiente` en `jugadores_cfdb_2026.csv`.
 - `_udechile_roster.json` es un subconjunto de `rosters.js` y no se extrae aparte.
 - La nómina formativa (`formativo_roster.js`) no trae métricas y tiene fechas de nacimiento de menores:
   no entra al universo.
+
+## Modelos ideales por puesto — `modelos_puesto.py`
+
+13 perfiles (arquero, laterales, central izq. constructor, central der. de duelo, dos volantes de
+contención —recuperador y organizador—, creación, box to box, extremos por lado, centrodelantero y
+delantero de vocación defensiva). Cada perfil fija métricas y pesos, su zona en el modelo de 18 y su
+carril. El "ideal" es el percentil 80 de la liga en ese puesto; el índice de encaje (0-100) es el
+promedio ponderado de percentiles del jugador dentro de su puesto, por 90'.
+
+- `modelos_puesto_perfiles.csv`: perfil, métrica, peso, sentido, mediana de liga e ideal.
+- `modelos_puesto_ranking.csv`: índice, ranking, confianza, valores por 90' y percentiles de cada jugador.
+- `modelos_puesto.js` + `modelos_puesto.html`: la página con la cancha de 18 zonas y el top 10.
+
+Corre después de `extraer_jugadores.py`; a medida que se completa el barrido de CFDB, el pool por puesto
+crece solo. Como las avanzadas de CFDB están al corte de septiembre, los /90 usan los minutos de ese
+corte (exactos para los jugadores de `jugadores_temporada.csv`, estimados por club para el resto).

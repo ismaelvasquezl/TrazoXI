@@ -12,6 +12,7 @@ Regla de la casa: nada inventado. Un dato que la fuente no trae queda vacío (nu
 Uso:  python3 extraer_jugadores.py        (requiere node para leer los .js del sitio)
 """
 import csv, json, re, subprocess, unicodedata
+
 from difflib import SequenceMatcher
 from pathlib import Path
 
@@ -20,16 +21,7 @@ DATA = BASE / "data"
 CFDB = DATA / "fuentes" / "cfdb"
 
 # ---------------------------------------------------------------- utilidades
-EQUIPO = {  # alias usados en el sitio / otras fuentes -> nombre canónico (CFDB)
-    "D. Concepción": "Deportes Concepción", "Concepcion": "Deportes Concepción", "Concepción": "Deportes Concepción",
-    "D. Limache": "Deportes Limache", "U. La Calera": "Unión La Calera", "U. de Chile": "Universidad de Chile",
-    "U. Católica": "Universidad Católica", "U. Concepción": "Universidad de Concepción",
-    "U Concepción": "Universidad de Concepción", "La Serena": "Deportes La Serena", "Audax": "Audax Italiano",
-}
-
-
-def equipo(e):
-    return EQUIPO.get(e, e)
+from datos import equipo_canonico as equipo  # alias de clubes -> nombre canónico
 
 
 def norm(s):

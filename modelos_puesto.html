@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modelos ideales por puesto · Liga de Primera 2026 · por TrazoXI</title>
+<link rel="stylesheet" href="trazoxi_fx.css">
+<script src="trazoxi_guard.js"></script>
+<script src="modelos_puesto.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+  :root{--bg1:#0e1319;--panel:#151b22;--panel2:#1b222b;--gold:#ffd21f;--white:#f4f7fa;--txt:#dfe6ec;--mut:#aab8c4;
+    --teal:#3fd0c4;--green:#38d98a;--amber:#f5a623;--red:#ff5f5f;--line:rgba(255,255,255,.075);--line-gold:rgba(255,210,0,.22);
+    --r:14px;--f-display:'Barlow Condensed','Segoe UI',system-ui,sans-serif;--f-body:'Inter','Segoe UI',system-ui,Arial,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--f-body);color:var(--txt);line-height:1.5;background:radial-gradient(1200px 700px at 18% -8%,#14202c 0,#0d131a 52%,#090c10 100%) fixed}
+  h1,h2,h3,.brand{font-family:var(--f-display);letter-spacing:.3px}
+  header{position:sticky;top:0;z-index:40;background:rgba(8,11,15,.94);border-bottom:1px solid var(--line-gold)}
+  .hin{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+  .brand{font-weight:800;font-size:16px;color:var(--white)} .back{margin-left:auto;font-size:13px;color:var(--mut)}
+  a{color:var(--teal);text-decoration:none}
+  main{max-width:1180px;margin:0 auto;padding:16px 16px 80px}
+  h2{font-size:24px;margin:10px 0 2px} h3{font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:.7px;margin:4px 0 8px}
+  .sub{color:var(--mut);font-size:13.5px}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:12px}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .tab{background:var(--bg1);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+  .tab.on{background:var(--gold);color:#0a0d11;border-color:var(--gold);font-weight:700}
+  .grid{display:grid;gap:12px} @media(min-width:860px){.g2{grid-template-columns:300px 1fr}}
+  table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+  th{color:var(--mut);font-weight:600} td.n{text-align:right;font-variant-numeric:tabular-nums}
+  .bar{height:8px;border-radius:4px;background:var(--bg1);overflow:hidden;min-width:80px} .bar i{display:block;height:100%;background:var(--gold)}
+  .b{display:inline-block;font-size:11px;border-radius:6px;padding:1px 6px;margin-left:4px;border:1px solid}
+  .b-dato{color:var(--green);border-color:var(--green)} .b-inf{color:var(--amber);border-color:var(--amber)} .b-hip{color:var(--red);border-color:var(--red)}
+  .coq{background:rgba(255,210,31,.07)}
+  .foot{font-size:12px;color:var(--mut);margin-top:10px}
+</style>
+</head>
+<body>
+<header><div class="hin"><span class="brand">TrazoXI · Modelos ideales por puesto</span><a class="back" href="index.html">← Centro de análisis</a></div></header>
+<main>
+  <h2>El jugador ideal de cada puesto en la Liga de Primera 2026</h2>
+  <div class="sub" id="meta"></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Zonas y carril <span class="b b-inf">INFERENCIA</span></h3>
+      <svg id="cancha" viewBox="0 0 300 460" width="100%"></svg>
+      <div class="sub" id="rol"></div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>Modelo: qué mide y cuánto pesa <span class="b b-dato">DATO CFDB</span></h3>
+        <table id="metricas"></table>
+        <div class="foot">Ideal = percentil 80 de la liga en ese puesto (percentil 20 si menos es mejor). Por 90'.</div>
+      </div>
+      <div class="card">
+        <h3>Los más idóneos hoy</h3>
+        <table id="top"></table>
+        <div class="foot" id="coq"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card foot" id="limite"></div>
+</main>
+<script>
+(function(){
+  if(typeof MODELOS==='undefined'){document.getElementById('meta').textContent='Falta modelos_puesto.js';return;}
+  const M=MODELOS, $=id=>document.getElementById(id);
+  const c=M.meta.cobertura;
+  $('meta').innerHTML=`${c.con_avanzadas} jugadores con métricas avanzadas de ${c.equipos} clubes `+
+    `(universo: ${c.universo}; ${c.cfdb_pendientes} aún por consultar en CFDB). ${M.meta.metodo}`;
+  $('limite').innerHTML='<b>Fuente:</b> '+M.meta.fuente+'<br><b>Límites:</b> '+M.meta.limite;
+  const fmt=v=>v===''||v==null?'—':(+v).toFixed(2);
+
+  function cancha(p){
+    // 18 zonas: 6 bandas x 3 carriles, Z1-3 abajo (defensa propia), ataque hacia arriba
+    let s='<rect x="0" y="0" width="300" height="460" rx="8" fill="#0f2a1c" stroke="#2b5" stroke-opacity=".35"/>';
+    for(let z=1;z<=18;z++){
+      const band=Math.floor((z-1)/3), col=(z-1)%3, x=col*100, y=460-(band+1)*(460/6), h=460/6;
+      const on=p.zonas.includes(z), core=p.zonas[0]===z;
+      s+=`<rect x="${x+2}" y="${y+2}" width="96" height="${h-4}" rx="5" fill="${on?(core?'#ffd21f':'#ffd21f88'):'#ffffff08'}" stroke="#ffffff22"/>`+
+         `<text x="${x+50}" y="${y+h/2+5}" text-anchor="middle" font-size="14" fill="${on?'#0a0d11':'#9fb3c4'}" font-weight="${on?700:400}">Z${z}</text>`;
+    }
+    s+='<text x="150" y="12" text-anchor="middle" font-size="10" fill="#9fb3c4">ataque ↑ · izquierda | centro | derecha</text>';
+    $('cancha').innerHTML=s;
+    $('rol').innerHTML=`<b>${p.nombre}</b> · carril ${p.carril}<br>${p.rol}`;
+  }
+  function pinta(p){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.id===p.id));
+    cancha(p);
+    $('metricas').innerHTML='<tr><th>Métrica</th><th>Peso</th><th class="n">Mediana liga</th><th class="n">Ideal</th></tr>'+
+      p.metricas.map(m=>`<tr><td>${m.d}${m.sentido==='menor'?' (menos es mejor)':''}</td><td>${Math.round(m.peso*100)}%</td>`+
+      `<td class="n">${fmt(m.mediana)}</td><td class="n"><b>${fmt(m.ideal)}</b></td></tr>`).join('');
+    $('top').innerHTML='<tr><th>#</th><th>Jugador</th><th>Club</th><th>Índice</th><th></th><th>Confianza</th></tr>'+
+      p.top.map(r=>`<tr class="${r.equipo==='Coquimbo Unido'?'coq':''}"><td>${r.ranking}</td><td>${r.jugador}</td><td>${r.equipo}</td>`+
+      `<td class="n">${r.indice}</td><td><div class="bar"><i style="width:${r.indice}%"></i></div></td>`+
+      `<td>${r.confianza}${r.base_tipo==='estimada'?' <span class="b b-inf">min. estimados</span>':''}`+
+      `${r.wy_xg_90!=null&&r.wy_xg_90!==undefined?` <span class="b b-dato">Wyscout xG90 ${r.wy_xg_90} · xA90 ${r.wy_xa_90}</span>`:''}</td></tr>`).join('');
+    $('coq').innerHTML=`Muestra del puesto: ${p.n_pool} jugadores de ${p.n_equipos} clubes${p.n_pool<8?' <span class="b b-hip">muestra chica</span>':''}. `+
+      (p.coquimbo.length?'Coquimbo: '+p.coquimbo.map(r=>`${r.corto||r.jugador} #${r.ranking} (${r.indice})`).join(' · '):'Coquimbo: sin jugadores con minutos suficientes en este puesto.');
+  }
+  $('tabs').innerHTML=M.perfiles.map(p=>`<button class="tab" data-id="${p.id}">${p.nombre.split(' · ')[0].replace('Defensor central','Central').replace(' (constructor)','').replace(' (duelo y cobertura)','')}${p.id==='VC-R'?' · recup.':p.id==='VC-O'?' · organiz.':''}</button>`).join('');
+  document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>pinta(M.perfiles.find(p=>p.id===t.dataset.id)));
+  pinta(M.perfiles[0]);
+})();
+</script>
+</body>
+</html>
