@@ -109,6 +109,30 @@ jugadores_fbref_temporada,amarillas,disciplina,n,tarjetas amarillas
 jugadores_fbref_temporada,rojas,disciplina,n,tarjetas rojas
 jugadores_fbref_temporada,puntos_por_partido,global,pts,puntos por partido del equipo con el jugador (FBref)
 jugadores_fbref_temporada,mas_menos_90,global,por 90,"diferencia de gol del equipo con el jugador en cancha, cada 90' (FBref)"
+jugadores_metricas_90,id_cfdb,id,,id del jugador en CFDB: llave común del universo
+jugadores_metricas_90,equipo,id,,club (nombre canónico CFDB)
+jugadores_metricas_90,jugador,id,,nombre tal como lo trae la fuente
+jugadores_metricas_90,pos,id,,posición declarada por la fuente
+jugadores_metricas_90,base_tipo,id,,exacta = minutos al corte de las avanzadas CFDB; estimada = minutos actuales x factor del club
+jugadores_metricas_90,min_base,volumen,min,minutos usados para pasar las avanzadas CFDB a por 90'
+jugadores_metricas_90,min_actual,volumen,min,minutos actuales en CFDB (al día)
+jugadores_metricas_90,pases_clave_90,creacion,por 90,pases clave cada 90' (CFDB)
+jugadores_metricas_90,big_chances_90,creacion,por 90,ocasiones claras creadas cada 90' (CFDB)
+jugadores_metricas_90,regates_90,progresion,por 90,regates exitosos cada 90' (CFDB)
+jugadores_metricas_90,entradas_90,defensa,por 90,entradas cada 90' (CFDB)
+jugadores_metricas_90,intercepciones_90,defensa,por 90,intercepciones cada 90' (CFDB)
+jugadores_metricas_90,duelos_90,duelo,por 90,duelos ganados cada 90' (CFDB)
+jugadores_metricas_90,tiros_90,finalizacion,por 90,tiros cada 90' (CFDB)
+jugadores_metricas_90,tiros_arco_90,finalizacion,por 90,tiros al arco cada 90' (CFDB)
+jugadores_metricas_90,faltas_90,disciplina,por 90,faltas cometidas cada 90' (CFDB)
+jugadores_metricas_90,atajadas_90,arquero,por 90,atajadas cada 90' (CFDB)
+jugadores_metricas_90,goles_recibidos_90,arquero,por 90,goles recibidos con el jugador en cancha cada 90' (CFDB)
+jugadores_metricas_90,goles_90,finalizacion,por 90,goles cada 90'
+jugadores_metricas_90,asist_90,creacion,por 90,asistencias cada 90'
+jugadores_metricas_90,tarjetas_90,disciplina,por 90,"amarillas + rojas cada 90' (CFDB, minutos actuales)"
+jugadores_metricas_90,pct_atajadas,arquero,%,atajadas / (atajadas + goles recibidos) (CFDB)
+jugadores_metricas_90,pase_pct,pase,%,% de pases acertados
+jugadores_metricas_90,rating,global,0-10,nota del proveedor (CFDB / FBref por partido)
 jugadores_notas_wyscout,fuente,id,,origen del dato (proveedor y archivo)
 jugadores_notas_wyscout,equipo,id,,club (nombre canónico CFDB)
 jugadores_notas_wyscout,dorsal,id,,número de camiseta
@@ -116,6 +140,16 @@ jugadores_notas_wyscout,jugador,id,,nombre tal como lo trae la fuente
 jugadores_notas_wyscout,rol,cualitativo,,rol táctico descrito por el analista
 jugadores_notas_wyscout,perdidas_campo_propio,seguridad,n,pérdidas en campo propio (por partido en las notas)
 jugadores_notas_wyscout,lectura,cualitativo,,lectura del analista a partir de los informes
+jugadores_posiciones,id_cfdb,id,,id del jugador en CFDB: llave común del universo
+jugadores_posiciones,equipo,id,,club (nombre canónico CFDB)
+jugadores_posiciones,jugador,id,,nombre tal como lo trae la fuente
+jugadores_posiciones,puestos,id,,"puestos registrados entre todas las fuentes, separados por |"
+jugadores_posiciones,lineas,id,,líneas del campo (ARQ/DEF/MED/DEL) que suman esos puestos
+jugadores_posiciones,multiposicion,id,0/1,"1 si tiene 2 o más puestos registrados (piso, no total)"
+jugadores_posiciones,multilinea,id,0/1,1 si sus puestos cruzan 2 o más líneas del campo
+jugadores_posiciones,lado_central,id,,lado del central (LCB/RCB) cuando Wyscout lo informa
+jugadores_posiciones,codigos_fuente,id,,códigos de puesto tal como vienen en las fuentes
+jugadores_posiciones,detalle,id,,qué fuente respalda cada puesto
 jugadores_sin_cruce,fuente,id,,origen del dato (proveedor y archivo)
 jugadores_sin_cruce,equipo,id,,club (nombre canónico CFDB)
 jugadores_sin_cruce,jugador,id,,nombre tal como lo trae la fuente

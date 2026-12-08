@@ -1,19 +1,49 @@
 id_cfdb,equipo,jugador,pos,base_tipo,min_base,min_actual,pases_clave_90,big_chances_90,regates_90,entradas_90,intercepciones_90,duelos_90,tiros_90,tiros_arco_90,faltas_90,atajadas_90,goles_recibidos_90,goles_90,asist_90,tarjetas_90,pct_atajadas,pase_pct,rating
 2119,Audax Italiano,Ariel Alfonso Uribe Lepe,RW,exacta,510,510,1.765,0.0,1.412,0.706,0.176,3.706,2.824,0.882,1.059,,,0.0,0.0,0.0,,85.49,6.64
+2110,Audax Italiano,Bryan Andrés Soto Pereira,DM,estimada,302,302,0.298,0.0,0.0,1.49,1.788,3.874,0.0,0.0,0.894,,0.894,0.0,0.0,0.596,,85.47,6.55
 2118,Audax Italiano,César Ignacio Pinares Tamayo,AM,exacta,1223,1223,0.294,0.0,0.368,0.442,0.809,1.545,0.515,0.147,0.221,,,0.221,0.147,0.294,,83.33,6.76
+2699,Audax Italiano,Damián Pizarro,CF,estimada,101,101,0.0,0.0,0.0,0.0,0.0,1.782,0.891,0.891,0.0,,0.891,0.0,0.0,0.0,,33.33,6.37
+2113,Audax Italiano,Daniel Piña,CB,estimada,1630,1630,0.276,0.055,0.221,0.939,0.663,3.313,0.442,0.0,0.663,,1.215,0.0,0.0,0.331,,86.27,6.73
+2104,Audax Italiano,Diego Andrés Monreal Villablanca,CB,estimada,449,449,0.2,0.2,0.0,0.401,0.802,1.203,0.0,0.0,0.2,,0.601,0.0,0.0,0.2,,80.33,6.49
 2114,Audax Italiano,Diego Martín Coelho Díaz,CF,exacta,886,886,0.813,0.0,0.508,0.711,0.102,4.673,1.727,0.711,1.016,,,0.305,0.102,0.102,,60.0,6.69
 2101,Audax Italiano,Enzo Ferrario,CB,exacta,1791,1791,0.101,0.0,0.352,1.608,0.955,5.729,0.352,0.05,0.704,,,0.05,0.0,0.151,,85.23,6.94
 2107,Audax Italiano,Favian Loyola,AM,exacta,342,342,3.421,0.263,2.632,1.579,0.789,6.053,1.842,0.263,1.579,,,0.0,0.0,2.105,,78.77,6.53
+2106,Audax Italiano,Federico Joel Mateos,CM,estimada,1818,1818,0.941,0.099,1.188,2.079,0.644,4.703,1.436,0.446,1.139,,0.941,0.099,0.05,0.396,,72.8,6.96
 2043,Audax Italiano,Felipe Salomoni,LB,exacta,615,615,0.0,0.0,0.146,0.146,0.732,0.732,0.146,0.0,0.146,,,0.0,0.146,0.585,,70.0,6.51
 2111,Audax Italiano,Franco Troyansky,CF,exacta,1292,1292,0.557,0.0,0.766,0.488,0.348,3.762,2.508,0.975,1.393,,,0.279,0.0,0.279,,74.06,6.83
+2116,Audax Italiano,Giovani Chiaverano Meroi,RW,estimada,1778,1778,0.911,0.152,0.557,0.607,0.304,2.582,1.265,0.506,0.81,,0.861,0.304,0.202,0.253,,70.04,6.81
 2093,Audax Italiano,Marcelo Damián Ortiz,CB,exacta,1441,1441,0.187,0.062,0.25,0.749,0.937,2.061,0.375,0.187,0.375,,,0.0,0.062,0.187,,83.62,6.74
 2112,Audax Italiano,Marco Antonio Collao Ramos,CM,exacta,1230,1230,0.366,0.073,0.585,1.683,1.683,3.878,0.659,0.073,1.098,,,0.073,0.0,0.878,,79.29,6.69
 2092,Audax Italiano,Mario Eduardo Sandoval Molina,DM,exacta,466,466,0.193,0.0,0.386,2.318,1.738,6.18,0.579,0.0,1.352,,,0.0,0.0,0.579,,80.54,6.64
+2102,Audax Italiano,Martín Vicente Jiménez Salinas,RB,estimada,354,354,0.0,0.0,0.254,0.254,0.763,0.763,0.508,0.254,0.0,,0.254,0.0,0.0,0.254,,67.86,6.45
 2115,Audax Italiano,Michael Andrés Fuentes Vadulli,LW,exacta,971,971,1.02,0.093,1.02,2.132,0.742,6.21,1.946,0.463,0.742,,,0.278,0.0,0.278,,73.31,6.85
+2097,Audax Italiano,Nicolás Aedo Muñoz,AM,estimada,578,578,1.557,0.311,0.467,0.779,0.623,2.336,0.779,0.311,0.623,,1.401,0.0,0.311,0.156,,81.05,6.78
 2096,Audax Italiano,Oliver Jesús Rojas Múñoz,RB,exacta,461,461,0.39,0.0,0.39,1.562,0.976,4.295,0.39,0.0,0.39,,,0.0,0.0,0.195,,74.51,6.58
+2105,Audax Italiano,Paolo Guajardo,RW,estimada,1570,1570,0.631,0.229,0.573,0.975,0.688,2.809,0.401,0.057,0.516,,0.803,0.0,0.172,0.401,,72.94,6.58
+2117,Audax Italiano,Raimundo Rebolledo,RB,estimada,1760,1760,0.614,0.051,0.46,1.125,0.767,2.761,0.256,0.0,0.665,,0.767,0.0,0.0,0.307,,75.52,6.84
+2108,Audax Italiano,Tomás Alejandro Ahumada Oteíza,GK,estimada,2706,2706,0.033,0.0,0.0,0.033,0.0,0.299,0.0,0.0,0.033,1.863,0.865,0.0,0.033,0.1,68.293,73.33,6.83
 2098,Audax Italiano,Vicente Zenteno,DM,exacta,479,479,0.564,0.0,0.752,3.194,1.315,4.885,1.503,0.188,0.752,,,0.188,0.0,0.0,,84.19,6.9
+2302,Cobresal,Aaron Sebastián Astudillo Quiñones,RB,estimada,1387,1491,0.389,0.13,0.519,1.882,0.649,3.18,0.324,0.065,0.973,,1.752,0.0,0.06,0.241,,88.04,6.6
+2300,Cobresal,Alejandro Jesús Santander Caro,GK,estimada,1206,1296,0.075,0.0,0.0,0.075,0.0,0.597,0.0,0.0,0.0,2.463,1.194,0.0,0.0,0.278,67.347,62.55,7.08
+2299,Cobresal,Antonio Castillo,LB,estimada,1585,1704,0.738,0.0,0.397,1.306,1.136,2.498,0.341,0.114,0.454,,1.136,0.0,0.053,0.0,,81.95,6.76
+2293,Cobresal,Benjamín Ignacio Valenzuela González,CM,estimada,743,799,0.969,0.0,0.363,1.454,0.485,2.786,0.363,0.242,1.575,,2.059,0.225,0.113,0.338,,79.76,6.51
+2296,Cobresal,Benjamín Villarroel,CB,estimada,5,5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,,0.0,0.0,0.0,,,6.42
 2306,Cobresal,Bryan Andrés Carvallo Utreras,AM,exacta,1194,1194,3.241,0.226,1.281,1.281,0.678,5.05,1.583,0.452,1.131,,,0.075,0.377,0.075,,82.65,7.09
+2304,Cobresal,Christian Damián Moreno,CB,estimada,1867,2007,0.048,0.0,0.048,0.964,0.434,2.507,0.289,0.0,0.289,,1.205,0.045,0.0,0.314,,86.05,6.63
+2289,Cobresal,César Augusto Yanis Velasco,RW,estimada,1560,1677,1.096,0.115,0.75,0.519,0.577,1.962,1.038,0.346,0.173,,1.212,0.054,0.107,0.054,,82.17,6.84
+2308,Cobresal,Esteban Cristóbal Valencia,CM,estimada,298,320,1.208,0.0,0.302,1.51,1.208,2.718,0.302,0.0,1.208,,3.624,0.0,0.281,0.562,,82.48,6.54
+2314,Cobresal,Felipe Andrés Villagrán Rivera,CM,estimada,1122,1206,0.0,0.0,0.0,0.0,0.0,0.0,0.16,0.08,0.0,,,0.075,0.448,0.075,,70.59,6.47
 2310,Cobresal,Franco Bechtholdt Chervaz,CB,exacta,1381,1381,0.0,0.0,0.065,2.411,1.434,5.148,0.261,0.0,1.369,,,0.0,0.0,0.456,,84.24,6.69
+2305,Cobresal,Franco Ezequiel Frías,CF,estimada,591,635,0.914,0.0,0.457,0.609,0.0,2.589,3.046,1.371,0.609,,1.371,0.567,0.0,0.142,,86.81,6.81
+2301,Cobresal,José Tiznado,CB,estimada,2218,2384,0.162,0.0,0.243,0.771,1.501,2.394,0.203,0.081,0.446,,1.501,0.038,0.038,0.113,,83.33,6.79
+2309,Cobresal,Juan Eduardo Fuentes Jiménez,DM,estimada,1233,1325,0.511,0.0,0.146,1.533,0.584,3.066,0.365,0.0,1.752,,1.168,0.136,0.068,0.475,,86.18,6.74
+2298,Cobresal,Julián Brea,RW,estimada,2083,2239,1.296,0.13,1.21,0.562,0.432,3.716,2.333,0.951,0.432,,1.426,0.362,0.08,0.241,,79.95,7.13
+2312,Cobresal,Leroy Janpol Morales Napa,LW,estimada,830,892,0.651,0.108,0.867,0.867,0.542,2.494,1.084,0.542,0.651,,0.651,0.202,0.101,0.605,,84.27,7.02
+2287,Cobresal,Matias Alejandro Olguín Lucero,GK,estimada,804,864,0.112,0.0,0.0,0.0,0.0,0.112,0.0,0.0,0.0,1.903,0.784,0.0,0.104,0.0,70.833,63.38,7.16
+2292,Cobresal,Renato Huerta,RW,estimada,359,386,0.0,0.0,1.003,1.755,0.251,5.766,1.755,0.501,0.251,,1.253,0.233,0.0,0.233,,77.78,6.68
+2291,Cobresal,Rodrigo Sandoval,LB,estimada,676,727,0.133,0.0,0.932,2.263,1.997,3.595,0.533,0.133,0.932,,1.598,0.0,0.124,0.867,,75.26,6.49
+2311,Cobresal,Steffan Patricio Pino Briceño,CF,estimada,1986,2135,1.178,0.091,0.68,0.589,0.045,4.668,3.127,0.861,1.495,,1.677,0.379,0.084,0.295,,77.27,7.09
+631,Cobresal,Victor Campos,,estimada,351,377,0.769,0.0,0.0,0.769,0.0,1.538,1.026,0.0,0.769,,1.026,0.0,0.0,0.239,,84.38,6.29
 4392,Colo-Colo,Alonso Ignacio Olguín Ávila,CB,estimada,71,88,0.0,0.0,0.0,2.535,0.0,2.535,0.0,0.0,0.0,,,0.0,0.0,0.0,,93.75,6.54
 2226,Colo-Colo,Arturo Erasmo Vidal Pardo,CM,exacta,1753,2106,0.616,0.0,0.513,2.978,1.951,6.623,1.129,0.103,1.129,,,0.128,0.085,0.427,,87.53,7.28
 2213,Colo-Colo,Claudio Ezequiel Aquino,AM,estimada,494,615,3.097,0.911,2.186,1.275,0.364,5.648,3.097,1.275,0.911,,0.182,0.293,0.439,0.146,,78.95,6.99
@@ -63,7 +93,36 @@ id_cfdb,equipo,jugador,pos,base_tipo,min_base,min_actual,pases_clave_90,big_chan
 2244,Coquimbo Unido,Sebastian Cabrera Morgado,LB,exacta,646,907,1.115,0.418,0.279,1.115,0.697,2.508,0.279,0.0,0.697,,,0.0,0.099,0.595,,71.43,6.65
 2251,Coquimbo Unido,Sebastian Galani,DM,exacta,1469,2009,0.613,0.061,0.245,2.083,0.735,4.534,0.613,0.184,0.735,,,0.045,0.045,0.269,,83.24,6.86
 2252,Coquimbo Unido,Vicente Benjamin Villegas Talamilla,GK,estimada,7,9,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,25.714,,0.0,0.0,0.0,,66.67,6.85
+2167,Deportes Concepción,Aldrix Jara,RW,estimada,1103,1186,1.387,0.082,1.55,0.816,0.245,3.672,2.285,0.816,0.0,,1.387,0.228,0.0,0.076,,79.73,6.84
+2160,Deportes Concepción,Ariel Cáceres,RB,estimada,1687,1813,0.373,0.053,0.48,1.707,1.014,3.681,0.533,0.107,0.96,,0.747,0.099,0.0,0.298,,76.36,6.84
+2166,Deportes Concepción,Bryan Alfonso Vejar Utreras,LB,estimada,461,496,0.586,0.195,0.586,3.905,2.343,5.466,0.39,0.195,0.0,,1.757,0.0,0.0,0.0,,73.37,6.6
+2152,Deportes Concepción,Carlos Humberto Escobar Ortiz,CF,estimada,346,372,1.04,0.0,0.0,1.301,0.26,6.763,2.341,0.78,0.78,,0.26,0.0,0.0,0.0,,69.39,6.71
+2148,Deportes Concepción,Cristián Alonso Riquelme Piña,LB,estimada,741,797,0.364,0.0,0.243,0.364,0.121,0.85,0.0,0.0,0.607,,,0.0,0.113,0.678,,66.67,6.48
+2163,Deportes Concepción,Diego Andrés Carrasco Muñoz,CB,estimada,1050,1129,0.171,0.0,0.0,1.8,1.029,3.6,0.171,0.0,1.371,,1.114,0.0,0.0,0.638,,75.65,6.52
+2156,Deportes Concepción,Diego Emmanuel Acosta Curtido,CF,estimada,138,148,1.304,0.0,1.957,1.304,0.652,5.87,0.652,0.0,0.652,,0.652,0.0,0.0,0.0,,76.19,6.59
+345,Deportes Concepción,Dilan Alejandro Varas Araneda,LB,estimada,821,883,0.329,0.0,0.658,0.987,0.548,2.631,0.438,0.0,0.658,,0.329,0.0,0.0,0.0,,68.97,6.87
+2159,Deportes Concepción,Ethan Mauricio Espinoza Martínez,LW,estimada,1681,1807,0.91,0.0,1.231,1.124,0.482,4.23,1.553,0.482,0.482,,0.589,0.1,0.1,0.149,,88.73,6.91
+2169,Deportes Concepción,Fausto Grillo,CB,estimada,1775,1908,0.152,0.0,0.406,1.166,0.71,3.701,0.558,0.101,0.963,,0.761,0.094,0.0,0.66,,78.57,6.78
+2155,Deportes Concepción,Fernando Martínez Rojas,DM,estimada,245,263,0.0,0.0,0.0,0.0,0.0,0.367,0.0,0.0,0.735,,,0.0,0.0,0.342,,70.0,6.46
+2175,Deportes Concepción,Fernando Raúl Romero González,CF,estimada,184,198,1.467,0.0,0.0,0.978,0.978,2.935,2.935,0.489,0.489,,,0.0,0.0,0.0,,72.41,6.59
+2176,Deportes Concepción,Joaquín Alberto Montecinos Naranjo,RW,estimada,1088,1169,0.827,0.165,0.827,0.993,0.331,2.647,0.662,0.165,0.414,,0.827,0.154,0.154,0.077,,63.41,6.74
+2173,Deportes Concepción,Joaquín Oscar Larrivey,CF,estimada,1956,2103,0.644,0.092,0.184,0.506,0.046,3.083,1.472,0.598,0.644,,0.966,0.342,0.171,0.342,,69.15,6.96
+2157,Deportes Concepción,Jorge Alexis Henríquez Neira,AM,estimada,1534,1649,1.701,0.117,0.704,1.291,0.293,3.638,2.112,0.528,1.232,,0.469,0.273,0.164,0.218,,78.84,7.26
+2150,Deportes Concepción,Mario Anibal Sandoval Toro,CM,estimada,1515,1629,0.356,0.0,0.178,1.782,0.772,3.03,0.713,0.238,0.832,,0.653,0.11,0.0,0.331,,88.34,6.97
+2158,Deportes Concepción,Matias Cavalleri Lopetegui,RW,estimada,741,796,0.729,0.121,1.093,2.065,0.607,4.251,1.093,0.243,0.607,,0.729,0.0,0.226,0.113,,76.47,6.66
+2162,Deportes Concepción,Misael Aldair Dávila Carvajal,CM,estimada,1443,1551,0.624,0.125,0.249,1.247,0.499,2.245,0.624,0.187,0.624,,0.873,0.0,0.116,0.058,,76.73,6.8
+2174,Deportes Concepción,Nicolás Araya Bruna,GK,estimada,1926,2070,0.047,0.0,0.047,0.047,0.047,0.701,0.0,0.0,0.0,1.869,0.561,0.0,0.0,0.0,76.923,67.83,7.09
+2161,Deportes Concepción,Norman Exzequiel Rodríguez Olivera,CB,estimada,2062,2217,0.349,0.0,0.436,1.266,1.178,3.274,0.48,0.131,0.436,,0.829,0.122,0.041,0.162,,75.34,7.0
+2164,Deportes Concepción,Yonatan Alexis Rodríguez Benítez,DM,estimada,1262,1357,0.357,0.0,0.357,2.068,0.713,4.635,0.642,0.071,0.998,,0.856,0.0,0.0,0.597,,77.33,6.79
+2369,Deportes Concepción,Zambrano Zambrano,RW,estimada,117,126,2.308,0.0,3.077,0.769,0.0,5.385,2.308,0.769,1.538,,2.308,0.0,0.0,0.0,,82.35,6.63
+2074,Deportes La Serena,Alexander Antonio Oroz Huerta,LW,estimada,152,163,1.184,0.0,1.184,1.184,0.0,5.921,3.553,2.368,0.592,,2.368,0.0,0.552,1.656,,75.0,6.56
+2085,Deportes La Serena,Bruno Gutiérrez,RB,estimada,1782,1916,0.556,0.202,0.202,1.717,0.758,3.939,0.303,0.051,0.707,,1.414,0.047,0.094,0.517,,74.87,6.7
+2067,Deportes La Serena,Diego Iván Rubio Kostner,CF,estimada,1469,1579,0.858,0.123,0.429,1.532,0.368,5.453,1.593,0.551,1.348,,1.103,0.285,0.228,0.171,,70.86,6.97
+2088,Deportes La Serena,Federico Vicente Lanzillota,GK,estimada,1120,1204,0.08,0.0,0.0,0.0,0.0,0.482,0.0,0.0,0.0,3.054,1.929,0.075,0.0,0.224,61.29,67.76,6.63
+2075,Deportes La Serena,Felipe Chamorro,AM,estimada,1916,2060,0.846,0.141,1.033,0.986,0.752,5.637,1.55,0.892,1.832,,1.08,0.306,0.131,0.437,,70.59,7.01
+2079,Deportes La Serena,Fernando Elías Dinamarca Tapia,LB,estimada,861,925,0.209,0.0,0.209,2.091,1.045,2.927,0.0,0.0,1.254,,0.941,0.0,0.0,0.486,,58.93,6.41
 2081,Deportes La Serena,Francis Manuel Mac Allister,DM,exacta,1683,1683,0.107,0.0,0.267,2.353,1.337,4.706,0.428,0.0,0.695,,,0.0,0.0,0.535,,77.48,6.78
+2063,Deportes La Serena,Ángelo José Henríquez Iturra,CF,estimada,538,578,0.502,0.167,0.0,1.004,0.167,3.513,1.84,0.836,1.004,,1.338,0.467,0.156,0.156,,61.73,6.79
 2421,Deportes Limache,Alfonso Cristián Parot Rojas,CB,exacta,1678,1678,0.161,0.0,0.161,1.341,0.59,2.896,0.054,0.0,0.107,,,0.0,0.054,0.161,,81.77,6.78
 2415,Deportes Limache,Augusto Ezequiel Aguirre,CB,exacta,2070,2070,0.217,0.043,0.087,0.783,1.0,1.739,0.391,0.043,0.261,,,0.0,0.043,0.043,,80.71,6.67
 2411,Deportes Limache,César Nicolás Fuentes González,DM,exacta,539,539,0.501,0.0,0.0,1.837,1.336,4.007,0.835,0.334,0.835,,,0.167,0.0,0.0,,83.46,6.69

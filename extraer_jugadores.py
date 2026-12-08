@@ -415,6 +415,31 @@ DEF = {
     "pct_victorias": ("global", "%", "% de partidos ganados con el jugador en cancha"),
     "puntos_por_partido": ("global", "pts", "puntos por partido del equipo con el jugador (FBref)"),
     "mas_menos_90": ("global", "por 90", "diferencia de gol del equipo con el jugador en cancha, cada 90' (FBref)"),
+    # jugadores_metricas_90.csv (lo genera modelos_puesto.py)
+    "base_tipo": ("id", "", "exacta = minutos al corte de las avanzadas CFDB; estimada = minutos actuales x factor del club"),
+    "min_base": ("volumen", "min", "minutos usados para pasar las avanzadas CFDB a por 90'"),
+    "min_actual": ("volumen", "min", "minutos actuales en CFDB (al día)"),
+    "pases_clave_90": ("creacion", "por 90", "pases clave cada 90' (CFDB)"),
+    "big_chances_90": ("creacion", "por 90", "ocasiones claras creadas cada 90' (CFDB)"),
+    "regates_90": ("progresion", "por 90", "regates exitosos cada 90' (CFDB)"),
+    "entradas_90": ("defensa", "por 90", "entradas cada 90' (CFDB)"),
+    "intercepciones_90": ("defensa", "por 90", "intercepciones cada 90' (CFDB)"),
+    "duelos_90": ("duelo", "por 90", "duelos ganados cada 90' (CFDB)"),
+    "tiros_90": ("finalizacion", "por 90", "tiros cada 90' (CFDB)"),
+    "tiros_arco_90": ("finalizacion", "por 90", "tiros al arco cada 90' (CFDB)"),
+    "faltas_90": ("disciplina", "por 90", "faltas cometidas cada 90' (CFDB)"),
+    "atajadas_90": ("arquero", "por 90", "atajadas cada 90' (CFDB)"),
+    "goles_recibidos_90": ("arquero", "por 90", "goles recibidos con el jugador en cancha cada 90' (CFDB)"),
+    "tarjetas_90": ("disciplina", "por 90", "amarillas + rojas cada 90' (CFDB, minutos actuales)"),
+    "pct_atajadas": ("arquero", "%", "atajadas / (atajadas + goles recibidos) (CFDB)"),
+    # jugadores_posiciones.csv (lo genera explorador.py)
+    "puestos": ("id", "", "puestos registrados entre todas las fuentes, separados por |"),
+    "lineas": ("id", "", "líneas del campo (ARQ/DEF/MED/DEL) que suman esos puestos"),
+    "multiposicion": ("id", "0/1", "1 si tiene 2 o más puestos registrados (piso, no total)"),
+    "multilinea": ("id", "0/1", "1 si sus puestos cruzan 2 o más líneas del campo"),
+    "lado_central": ("id", "", "lado del central (LCB/RCB) cuando Wyscout lo informa"),
+    "codigos_fuente": ("id", "", "códigos de puesto tal como vienen en las fuentes"),
+    "detalle": ("id", "", "qué fuente respalda cada puesto"),
 }
 dic = []
 for f in sorted(DATA.glob("jugadores_*.csv")):
