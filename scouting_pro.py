@@ -563,8 +563,17 @@ AL.sort(key=lambda a: (ORDEN_AL.index(a["tipo"]), a["eq"], a["n"]))
 # Mismo proveedor y mismas métricas por 90' que Chile en modo API-Football, así que la similitud con jugadores
 # chilenos es comparable [INFERENCIA]. Sin valor de mercado (Transfermarkt solo baja Chile).
 LINEA_AF = {"goalkeeper": "ARQ", "defender": "DEF", "midfielder": "MED", "attacker": "DEL"}
-LIGAS_EXT = {"argentina": ("Argentina", "ARG"), "brasil": ("Brasil", "BRA"), "colombia": ("Colombia", "COL"),
-             "ecuador": ("Ecuador", "ECU"), "peru": ("Perú", "PER")}
+# nombre y sigla de las ligas conocidas; cualquier otra que aparezca en data/ entra con su nombre de archivo
+NOMBRES_EXT = {"argentina": ("Argentina", "ARG"), "brasil": ("Brasil", "BRA"), "colombia": ("Colombia", "COL"),
+               "ecuador": ("Ecuador", "ECU"), "peru": ("Perú", "PER"), "uruguay": ("Uruguay", "URU"),
+               "paraguay": ("Paraguay", "PAR"), "bolivia": ("Bolivia", "BOL"), "venezuela": ("Venezuela", "VEN"),
+               "libertadores": ("Libertadores", "LIB"), "sudamericana": ("Sudamericana", "SUD")}
+LIGAS_EXT = {}
+for f in sorted((BASE / "data").glob("mercado_apifootball_*_2026.csv")):
+    liga = f.name[len("mercado_apifootball_"):-len("_2026.csv")]
+    LIGAS_EXT[liga] = NOMBRES_EXT.get(liga, (liga.replace("_", " ").title(), liga[:3].upper()))
+# primero las ligas (alfabético), después las copas
+LIGAS_EXT = dict(sorted(LIGAS_EXT.items(), key=lambda kv: (kv[0] in ("libertadores", "sudamericana"), kv[1][0])))
 EXT = []
 for liga, (liga_nombre, liga_sigla) in LIGAS_EXT.items():
     filas = apifootball.leer_mercado(liga, 2026)
@@ -585,7 +594,7 @@ for liga, (liga_nombre, liga_sigla) in LIGAS_EXT.items():
             continue
         lin = LINEA_AF.get((r.get("games_position") or "").lower(), "")
         nac = fecha(r.get("nacimiento") or "")
-        x = dict(id=f"{liga[:2]}{r['apif_jugador_id']}-{r['apif_equipo_id']}", liga=liga_nombre, sigla=liga_sigla,
+        x = dict(id=f"{liga_sigla.lower()}{r['apif_jugador_id']}-{r['apif_equipo_id']}", liga=liga_nombre, sigla=liga_sigla,
                  n=" ".join(t for t in (r.get("nombre"), r.get("apellido")) if t) or r["jugador"], corto=r["jugador"],
                  eq=r["equipo"], pos=lin, linea=lin, min=mi, pj=num(r.get("games_appearences")),
                  edad=(HOY.year - nac.year - ((HOY.month, HOY.day) < (nac.month, nac.day))) if nac else None,
