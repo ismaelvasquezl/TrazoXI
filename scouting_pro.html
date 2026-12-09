@@ -91,7 +91,10 @@
     <div class="card">
       <h3>Jugador de referencia</h3>
       <div class="row">
-        <input id="simq" list="dlj" placeholder="Escribe un jugador…" style="min-width:300px"><datalist id="dlj"></datalist>
+        <select id="simclub" title="Club"></select>
+        <select id="simlinf" title="Línea"><option value="">Todas las líneas</option><option value="ARQ">Arqueros</option><option value="DEF">Defensas</option><option value="MED">Mediocampistas</option><option value="DEL">Delanteros</option></select>
+        <select id="simjug" title="Jugador" style="min-width:260px"></select>
+        <input id="simq" list="dlj" placeholder="…o busca por nombre" style="min-width:200px"><datalist id="dlj"></datalist>
         <label class="chip on" id="cLinea">Misma línea</label>
         <label class="chip" id="cPuesto">Mismo puesto</label>
         <label class="chip" id="cOtroClub">Excluir su club</label>
@@ -222,7 +225,25 @@
     return n<3?null:Math.sqrt(s/n);}
   function pctl(lin,k,v){const z=zstats(lin)[k];if(!z||v==null)return null;let lo=0,eq=0;z.vals.forEach(x=>{if(x<v)lo++;else if(x===v)eq++;});
     const p=100*(lo+eq/2)/z.vals.length;return k==='faltas_90'||k==='goles_recibidos_90'?100-p:p;}
-  $('simq').oninput=()=>{const v=$('simq').value;const j=conVec.find(j=>`${NOM(j)} · ${j.eq}`===v);if(j){st.ref=j.id;st.cmp=null;renderSim();}};
+  // selector del jugador de referencia: club (Coquimbo Unido primero) -> línea -> jugador (por minutos)
+  const NUESTRO='Coquimbo Unido',ORD_L={ARQ:0,DEF:1,MED:2,DEL:3},NOM_L={ARQ:'Arqueros',DEF:'Defensas',MED:'Mediocampistas',DEL:'Delanteros'};
+  const clubes=[...new Set(conVec.map(j=>j.eq))].sort((a,b)=>a.localeCompare(b,'es'));
+  $('simclub').innerHTML=(clubes.includes(NUESTRO)?`<optgroup label="Nuestro plantel"><option value="${esc(NUESTRO)}">${esc(NUESTRO)}</option></optgroup>`:'')
+    +`<optgroup label="Liga chilena"><option value="*">Todos los clubes</option>${clubes.filter(c=>c!==NUESTRO).map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</optgroup>`;
+  function llenarJug(){const c=$('simclub').value,l=$('simlinf').value;
+    const L=conVec.filter(j=>(c==='*'||j.eq===c)&&(!l||j.linea===l))
+      .sort((a,b)=>(ORD_L[a.linea]??9)-(ORD_L[b.linea]??9)||(b.min_base||0)-(a.min_base||0));
+    let h='',g=null;L.forEach(j=>{if(j.linea!==g){if(g!==null)h+='</optgroup>';g=j.linea;h+=`<optgroup label="${NOM_L[g]||g||'Sin línea'}">`;}
+      h+=`<option value="${j.id}">${esc(NOM(j))} · ${j.pos}${c==='*'?' · '+esc(j.eq):''} · ${j.min_base||0}'</option>`;});
+    $('simjug').innerHTML=(h?h+'</optgroup>':'<option value="">Sin jugadores con datos</option>');
+    if(L.some(j=>j.id===st.ref))$('simjug').value=st.ref;}
+  function fijarRef(id){const j=BYID[id];if(!j)return;st.ref=id;
+    if($('simclub').value!=='*'&&$('simclub').value!==j.eq)$('simclub').value=j.eq;
+    if($('simlinf').value&&$('simlinf').value!==j.linea)$('simlinf').value='';
+    llenarJug();$('simq').value='';}
+  $('simclub').oninput=$('simlinf').oninput=()=>{llenarJug();const v=$('simjug').value;if(v&&v!==st.ref){st.ref=v;st.cmp=null;renderSim();}};
+  $('simjug').oninput=()=>{st.ref=$('simjug').value;st.cmp=null;renderSim();};
+  $('simq').oninput=()=>{const v=$('simq').value;const j=conVec.find(j=>`${NOM(j)} · ${j.eq}`===v);if(j){fijarRef(j.id);st.cmp=null;renderSim();}};
   function renderSim(){
     const r=BYID[st.ref];if(!r){$('tsim').innerHTML='';return;}
     const mn=+$('simmin').value||0;
@@ -267,7 +288,7 @@
     $('tcmp').innerHTML=h;
   }
   const coq=conVec.filter(j=>j.eq==='Coquimbo Unido'&&j.pot!=null).sort((a,b)=>b.pot-a.pot)[0]||conVec[0];
-  if(coq){$('simq').value=`${NOM(coq)} · ${coq.eq}`;st.ref=coq.id;renderSim();}
+  if(coq){fijarRef(coq.id);renderSim();}
 
   /* ---------- 6. Mercado externo ---------- */
   if(X.length){
@@ -298,7 +319,7 @@
           <td>${p?`${esc(NOM(p.j))} <span class="sub">(${esc(p.j.eq)}, ${Math.round(100*Math.exp(-p.d*p.d/4))})</span>`:'—'}</td></tr>`;});
       $('text').innerHTML=h;
       $('text').querySelectorAll('tr.j').forEach(tr=>tr.onclick=()=>{const j=BYID[tr.dataset.id],p=parecido(j);if(!p)return;
-        st.ref=p.j.id;st.cmp=j.id;if(!st.ext){st.ext=true;$('cExt').classList.add('on');}$('simq').value=`${NOM(p.j)} · ${p.j.eq}`;
+        st.ref=p.j.id;st.cmp=j.id;if(!st.ext){st.ext=true;$('cExt').classList.add('on');}fijarRef(p.j.id);
         document.querySelector('.tab[data-t="sim"]').click();renderSim();});
       $('fext').textContent=`${L.length} jugadores${L.length>300?' (se muestran los 300 primeros)':''}. Clic en una fila para compararlo con su parecido en Chile.`;
     }
