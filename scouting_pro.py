@@ -563,7 +563,8 @@ AL.sort(key=lambda a: (ORDEN_AL.index(a["tipo"]), a["eq"], a["n"]))
 # Mismo proveedor y mismas métricas por 90' que Chile en modo API-Football, así que la similitud con jugadores
 # chilenos es comparable [INFERENCIA]. Sin valor de mercado (Transfermarkt solo baja Chile).
 LINEA_AF = {"goalkeeper": "ARQ", "defender": "DEF", "midfielder": "MED", "attacker": "DEL"}
-LIGAS_EXT = {"argentina": ("Argentina", "ARG"), "peru": ("Perú", "PER")}
+LIGAS_EXT = {"argentina": ("Argentina", "ARG"), "brasil": ("Brasil", "BRA"), "colombia": ("Colombia", "COL"),
+             "ecuador": ("Ecuador", "ECU"), "peru": ("Perú", "PER")}
 EXT = []
 for liga, (liga_nombre, liga_sigla) in LIGAS_EXT.items():
     filas = apifootball.leer_mercado(liga, 2026)
