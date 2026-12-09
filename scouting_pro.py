@@ -563,8 +563,9 @@ AL.sort(key=lambda a: (ORDEN_AL.index(a["tipo"]), a["eq"], a["n"]))
 # Mismo proveedor y mismas métricas por 90' que Chile en modo API-Football, así que la similitud con jugadores
 # chilenos es comparable [INFERENCIA]. Sin valor de mercado (Transfermarkt solo baja Chile).
 LINEA_AF = {"goalkeeper": "ARQ", "defender": "DEF", "midfielder": "MED", "attacker": "DEL"}
+LIGAS_EXT = {"argentina": ("Argentina", "ARG"), "peru": ("Perú", "PER")}
 EXT = []
-for liga in ("argentina",):
+for liga, (liga_nombre, liga_sigla) in LIGAS_EXT.items():
     filas = apifootball.leer_mercado(liga, 2026)
     if not filas:
         continue
@@ -583,7 +584,7 @@ for liga in ("argentina",):
             continue
         lin = LINEA_AF.get((r.get("games_position") or "").lower(), "")
         nac = fecha(r.get("nacimiento") or "")
-        x = dict(id=f"{liga[:2]}{r['apif_jugador_id']}-{r['apif_equipo_id']}", liga=liga.capitalize(),
+        x = dict(id=f"{liga[:2]}{r['apif_jugador_id']}-{r['apif_equipo_id']}", liga=liga_nombre, sigla=liga_sigla,
                  n=" ".join(t for t in (r.get("nombre"), r.get("apellido")) if t) or r["jugador"], corto=r["jugador"],
                  eq=r["equipo"], pos=lin, linea=lin, min=mi, pj=num(r.get("games_appearences")),
                  edad=(HOY.year - nac.year - ((HOY.month, HOY.day) < (nac.month, nac.day))) if nac else None,

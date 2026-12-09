@@ -65,7 +65,7 @@
     <span class="tab" data-t="rol">Radar por rol táctico</span>
     <span class="tab" data-t="inf">Infravalorados</span>
     <span class="tab" data-t="al">Alertas</span>
-    <span class="tab" data-t="ext" id="tabext" style="display:none">Mercado Argentina</span>
+    <span class="tab" data-t="ext" id="tabext" style="display:none">Mercado exterior</span>
   </div>
 
   <!-- 1. POTENCIAL -->
@@ -95,7 +95,7 @@
         <label class="chip on" id="cLinea">Misma línea</label>
         <label class="chip" id="cPuesto">Mismo puesto</label>
         <label class="chip" id="cOtroClub">Excluir su club</label>
-        <label class="chip" id="cExt" style="display:none">Incluir Argentina</label>
+        <label class="chip" id="cExt" style="display:none">Incluir otras ligas</label>
         <label class="sub">Mín. minutos base <input id="simmin" type="number" value="450" step="90" style="width:80px"></label>
       </div>
       <div class="sub" style="margin-top:6px">Similitud = distancia entre perfiles por 90' (12 métricas <span id="simfuente">CFDB</span>, estandarizadas en la línea; arqueros con 4 métricas propias). 100 = idéntico; 50 ≈ el par típico de jugadores de la misma línea.
@@ -140,12 +140,13 @@
   <!-- 6. MERCADO EXTERNO -->
   <section class="pane" id="p-ext">
     <div class="card">
-      <h3 id="extt">Mercado Argentina</h3>
+      <h3 id="extt">Mercado exterior</h3>
       <div class="sub">Misma fuente (API-Football) y mismas métricas por 90' que Chile, así que se pueden comparar.
-        <b>Rendimiento</b> = performance_index (0-100) dentro de la liga argentina y la línea, con los mismos pesos que en Chile [INFERENCIA].
+        <b>Rendimiento</b> = performance_index (0-100) dentro de su propia liga y línea (un 90 en Perú no equivale a un 90 en Argentina), con los mismos pesos que en Chile [INFERENCIA].
         <b>Parecido en Chile</b> = el jugador chileno con el perfil por 90' más cercano (escala de la línea en Chile).
         Sin valor de mercado: Transfermarkt hoy solo baja Chile. Tendencia = G+A/90 2025 → 2026 (mín. 450' cada año).</div>
       <div class="row" style="margin-top:8px">
+        <select id="extliga"></select>
         <input id="extq" placeholder="Buscar jugador…">
         <select id="extclub"><option value="">Todos los clubes</option></select>
         <select id="extlin"><option value="">Todas las líneas</option><option>DEL</option><option>MED</option><option>DEF</option><option>ARQ</option></select>
@@ -233,7 +234,7 @@
       if(j.pot!=null&&r.pot!=null&&j.pot>r.pot)sg.push('<span class="b b-a">más proyección</span>');
       if(j.valor!=null&&r.valor!=null&&j.valor<r.valor)sg.push('<span class="b b-t">más barato</span>');
       if(j.edad!=null&&r.edad!=null&&j.edad<r.edad)sg.push('<span class="b">más joven</span>');
-      h+=`<tr class="j ${st.cmp===j.id?'sel':''}" data-id="${j.id}"><td>${esc(NOM(j))}</td><td>${esc(j.eq)}${j.liga?' <span class="b b-t">ARG</span>':''}</td><td>${j.pos}</td><td class="n">${j.edad??'—'}</td>
+      h+=`<tr class="j ${st.cmp===j.id?'sel':''}" data-id="${j.id}"><td>${esc(NOM(j))}</td><td>${esc(j.eq)}${j.liga?` <span class="b b-t">${j.sigla||j.liga}</span>`:''}</td><td>${j.pos}</td><td class="n">${j.edad??'—'}</td>
         <td class="n">${bar(sim)}</td><td class="n">${f1(j.pot)}</td><td class="n">${f1(j.perf)}</td><td>${sg.join('')}</td></tr>`;});
     $('tsim').innerHTML=h;
     $('tsim').querySelectorAll('tr.j').forEach(tr=>tr.onclick=()=>{st.cmp=tr.dataset.id;renderSim();});
@@ -270,8 +271,12 @@
 
   /* ---------- 6. Mercado externo ---------- */
   if(X.length){
-    $('extt').textContent=`Mercado ${X[0].liga} · ${X.length} jugadores con minutos (API-Football 2026)`;
-    [...new Set(X.map(j=>j.eq))].sort().forEach(c=>$('extclub').insertAdjacentHTML('beforeend',`<option>${esc(c)}</option>`));
+    const LIGAS=[...new Set(X.map(j=>j.liga))];
+    $('extliga').innerHTML=LIGAS.map(l=>`<option>${esc(l)}</option>`).join('');
+    function clubesExt(){const l=$('extliga').value;
+      $('extclub').innerHTML='<option value="">Todos los clubes</option>'+[...new Set(X.filter(j=>j.liga===l).map(j=>j.eq))].sort().map(c=>`<option>${esc(c)}</option>`).join('');
+      $('extt').textContent=`Mercado ${l} · ${X.filter(j=>j.liga===l).length} jugadores con minutos (API-Football 2026)`;}
+    clubesExt();
     const par={};
     const parecido=x=>{if(x.id in par)return par[x.id];let best=null;
       conVec.forEach(j=>{if(j.linea!==x.linea)return;const d=dist(j,x);if(d!=null&&(!best||d<best.d))best={j,d};});
@@ -279,7 +284,8 @@
     let extAbierto=null;
     function renderExt(){
       const q=$('extq').value.toLowerCase(),club=$('extclub').value,lin=$('extlin').value,ed=+$('extedad').value||0,mn=+$('extmin').value||0;
-      const L=X.filter(j=>(!club||j.eq===club)&&(!lin||j.linea===lin)&&(!ed||(j.edad!=null&&j.edad<=ed))&&j.min>=mn
+      const liga=$('extliga').value;
+      const L=X.filter(j=>j.liga===liga&&(!club||j.eq===club)&&(!lin||j.linea===lin)&&(!ed||(j.edad!=null&&j.edad<=ed))&&j.min>=mn
         &&(!q||(j.n+' '+j.corto).toLowerCase().includes(q))).sort((a,b)=>(b.perf??-1)-(a.perf??-1));
       const V=(j,k)=>f2(j.vec[k]);
       let h=`<tr><th>#</th><th>Jugador</th><th>Club</th><th>Línea</th><th class="n">Edad</th><th class="n">Min</th><th>Rendimiento</th><th class="n">G+A/90</th><th class="n">Tendencia</th>`+
@@ -296,7 +302,8 @@
         document.querySelector('.tab[data-t="sim"]').click();renderSim();});
       $('fext').textContent=`${L.length} jugadores${L.length>300?' (se muestran los 300 primeros)':''}. Clic en una fila para compararlo con su parecido en Chile.`;
     }
-    ['extq','extclub','extlin','extedad','extmin'].forEach(id=>$(id).oninput=renderExt);renderExt();
+    ['extq','extclub','extlin','extedad','extmin'].forEach(id=>$(id).oninput=renderExt);
+    $('extliga').oninput=()=>{clubesExt();renderExt();};renderExt();
   }
 
   /* ---------- 4. Roles ---------- */
