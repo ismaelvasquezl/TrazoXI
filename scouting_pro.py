@@ -19,7 +19,10 @@ Regla de la casa: nada inventado. Cada componente dice de dónde sale y qué cob
 
 LÍMITES CONOCIDOS (dic 2026):
   - Avanzadas CFDB por 90' solo para ~132 jugadores (corte 16-21/09, ver modelos_puesto.py).
-  - Edad: solo Wyscout temporada (Coquimbo) o data/jugadores_mercado.csv (fecha_nacimiento).
+    Si están data/jugadores_apifootball_2026.csv (y _2025) —privados, los copia la Action "Scouting -> página"
+    de trazoxi-datos— TODAS las métricas por 90', minutos, amarillas y la tendencia 2025->2026 pasan a
+    API-Football (temporada completa, ~460 jugadores). Sin "ocasiones claras" (no las trae). Ver herramientas/apifootball.py.
+  - Edad: data/jugadores_mercado.csv (Transfermarkt), Wyscout temporada (Coquimbo) o API-Football.
   - Historial: líderes de asistencias 2025 (datalabs, 50 jugadores) para la tendencia 2025 -> 2026.
   - Consistencia: Wyscout por partido solo Coquimbo y Ñublense.
   - Lesiones, valor de mercado y contrato: se activan con herramientas/transfermarkt_a_csv.py (corre en un
@@ -34,6 +37,9 @@ from datetime import date
 from pathlib import Path
 
 import datos
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent / "herramientas"))
+import apifootball  # noqa: E402  (métricas por 90' de API-Football, si sus CSV privados están presentes)
 
 BASE = Path(__file__).resolve().parent
 HOY = date(2026, 12, 7)
@@ -167,6 +173,22 @@ for r in leer_csv("jugadores_lesiones"):
     lesiones.setdefault(r["id_cfdb"], []).append(r)
 HAY_LESIONES = bool(lesiones) or (BASE / "data" / "jugadores_lesiones.csv").exists()
 
+# API-Football (temporada completa, 16 clubes). Si está, reemplaza a CFDB como fuente ÚNICA de las métricas
+# por 90' para que todos los percentiles comparen lo mismo [DATO API-Football + INFERENCIA del cruce]
+AF26_FILAS = apifootball.leer(2026)
+MODO_AF = bool(AF26_FILAS)
+af26 = {}
+if MODO_AF:
+    af26 = apifootball.cruzar([(str(p["id"]), p["n"], p["eq"], num(p["v"].get("min"))) for p in EXP["jugadores"]],
+                              AF26_FILAS)
+af25 = {}  # apif_jugador_id -> totales 2025 (sumando clubes si cambió de equipo)
+for r in apifootball.leer(2025):
+    t = af25.setdefault(r["apif_jugador_id"], dict(min=0.0, goles=0.0, asist=0.0))
+    t["min"] += num(r.get("games_minutes")) or 0
+    t["goles"] += num(r.get("goals_total")) or 0
+    t["asist"] += num(r.get("goals_assists")) or 0
+FUENTE_90 = "API-Football (temporada completa)" if MODO_AF else "CFDB (corte 16-21/09)"
+
 
 def fecha(s):
     try:
@@ -259,11 +281,25 @@ for p in EXP["jugadores"]:
     mm = m90.get(j["id"])
     j["min_base"] = num(mm["min_base"]) if mm else None
     j["con_avanzadas"] = mm is not None
+    a = af26.get(j["id"])
+    j["af"] = a if a and (num(a.get("games_minutes")) or 0) > 0 else None
+    if MODO_AF:
+        # una sola fuente por 90' para todos: el que no cruzó con API-Football queda fuera de los percentiles
+        if j["af"]:
+            j["v"].update(apifootball.metricas_90(j["af"]))
+            j["min_base"] = num(j["af"]["games_minutes"])
+            j["con_avanzadas"] = True
+        else:
+            j["con_avanzadas"] = False
     # minutos y cuota de minutos: CFDB al día si ya se consultó; si no, datalabs al 23-09
     c = cfdb.get(j["id"]) or {}
     d = datalabs_de(u)
     j["dl"] = d
-    if c.get("estado") in ("ok", "sin_avanzadas") and num(c.get("min")) is not None:
+    if j["af"]:
+        j["min"], j["pj"] = num(j["af"]["games_minutes"]), num(j["af"].get("games_appearences"))
+        j["cuota"] = j["min"] / (PJ_TEMPORADA * 90)
+        j["cuota_fuente"] = "API-Football temporada completa / 30 fechas"
+    elif c.get("estado") in ("ok", "sin_avanzadas") and num(c.get("min")) is not None:
         j["min"], j["pj"] = num(c["min"]), num(c["pj"])
         j["cuota"] = j["min"] / (PJ_TEMPORADA * 90)
         j["cuota_fuente"] = "CFDB al día / 30 fechas"
@@ -277,17 +313,31 @@ for p in EXP["jugadores"]:
     if j["cuota"] is not None:
         j["cuota"] = min(1.0, j["cuota"])
     j["edad"], j["edad_fuente"] = edad_de(u)
+    nac = fecha((j["af"] or {}).get("nacimiento") or "")
+    if j["edad"] is None and nac:  # fecha de nacimiento de API-Football [DATO]
+        j["edad"] = HOY.year - nac.year - ((HOY.month, HOY.day) < (nac.month, nac.day))
+        j["edad_fuente"] = "fecha de nacimiento (API-Football)"
     j["cv"], j["n_partidos_wy"] = consistencia_de(u)
     # tendencia 2025 -> 2026 en G+A/90 (datalabs creadores 2025, mismo proveedor) [DATO + INFERENCIA]
     j["ga90_25"] = j["ga90_26"] = None
-    for n in nombres(u, "nombre_datalabs") + [u["jugador"]]:
+    j["ga_fuente"] = ""
+    t25 = af25.get(j["af"]["apif_jugador_id"]) if j["af"] else None
+    if t25 and t25["min"] >= MIN_BASE and j["min"] and j["min"] >= MIN_BASE:
+        # mismo proveedor los dos años: API-Football 2025 -> 2026 [DATO]
+        j["ga90_25"] = (t25["goles"] + t25["asist"]) * 90 / t25["min"]
+        j["ga90_26"] = ((num(j["af"].get("goals_total")) or 0) + (num(j["af"].get("goals_assists")) or 0)) * 90 / j["min"]
+        j["ga_fuente"] = "API-Football 2025 → 2026"
+    for n in ([] if j["ga90_25"] is not None else nombres(u, "nombre_datalabs") + [u["jugador"]]):
         r25 = cre25.get(norm(n))
         if r25 and len(r25) == 1 and (num(r25[0]["min"]) or 0) >= MIN_BASE:
             r25 = r25[0]
             j["ga90_25"] = (num(r25["goles"]) + num(r25["asist"])) * 90 / num(r25["min"])
             break
-    if j["ga90_25"] is not None:
-        if c.get("estado") in ("ok", "sin_avanzadas") and (num(c.get("min")) or 0) >= MIN_BASE:
+    if j["ga90_25"] is not None and not j["ga_fuente"]:
+        j["ga_fuente"] = "datalabs creadores 2025 → 2026"
+        if j["af"] and (j["min"] or 0) >= MIN_BASE:
+            j["ga90_26"] = ((num(j["af"].get("goals_total")) or 0) + (num(j["af"].get("goals_assists")) or 0)) * 90 / j["min"]
+        elif c.get("estado") in ("ok", "sin_avanzadas") and (num(c.get("min")) or 0) >= MIN_BASE:
             j["ga90_26"] = ((num(c["goles"]) or 0) + (num(c["asist"]) or 0)) * 90 / num(c["min"])
         elif d and (num(d["min"]) or 0) >= MIN_BASE:
             j["ga90_26"] = ((num(d["goles"]) or 0) + (num(d["asist"]) or 0)) * 90 / num(d["min"])
@@ -379,7 +429,8 @@ for j in J:
     if j.get("roles"):
         rid, r = max(j["roles"].items(), key=lambda kv: kv[1]["s"])
         comp["R"] = r["s"]
-        cob["R"] = f"mejor rol táctico ({rid}), percentil por 90' en la liga" + ("" if r["muestra"] else " · muestra < 450'")
+        cob["R"] = (f"mejor rol táctico ({rid}), percentil por 90' en la liga ({FUENTE_90})"
+                    + ("" if r["muestra"] else " · muestra < 450'"))
         j["rol_top"] = rid
     elif j["v"].get("rating_api") is not None and j["dl"] and num(j["dl"]["min"]) and num(j["dl"]["min"]) >= MIN_BASE:
         pool = [x["v"]["rating_api"] for x in J if x["linea"] == j["linea"] and x["v"].get("rating_api") is not None
@@ -398,7 +449,7 @@ for j in J:
     if j["ga90_25"] is not None and j["ga90_26"] is not None:
         t = clip((j["ga90_26"] - j["ga90_25"]) / max(j["ga90_25"], 0.1), -1, 1)
         M *= 1 + TENDENCIA_PESO * t
-        cob["M"] += f" · tendencia G+A/90 {j['ga90_25']:.2f} (2025) → {j['ga90_26']:.2f} (2026)"
+        cob["M"] += f" · tendencia G+A/90 {j['ga90_25']:.2f} (2025) → {j['ga90_26']:.2f} (2026, {j['ga_fuente']})"
     comp["M"] = round(clip(M, *MARGEN_RANGO), 3)
     # D: disponibilidad
     if j["cuota"] is not None:
@@ -460,16 +511,17 @@ for j in J:
     # b) caída de minutos después del 23-09 (datalabs) vs hoy (CFDB)
     c = cfdb.get(j["id"]) or {}
     d = j["dl"]
-    if d and c.get("estado") in ("ok", "sin_avanzadas") and pj_club_dl.get(d["equipo"]):
+    min_hoy = num(j["af"]["games_minutes"]) if j["af"] else (num(c.get("min")) if c.get("estado") in ("ok", "sin_avanzadas") else None)
+    if d and min_hoy is not None and pj_club_dl.get(d["equipo"]):
         pj_antes = pj_club_dl[d["equipo"]]
         cuota_antes = min(1.0, (num(d["min"]) or 0) / (pj_antes * 90))
         pj_desp = PJ_TEMPORADA - pj_antes
         if pj_desp > 0:
-            cuota_desp = min(1.0, max(0, (num(c["min"]) or 0) - (num(d["min"]) or 0)) / (pj_desp * 90))
+            cuota_desp = min(1.0, max(0, min_hoy - (num(d["min"]) or 0)) / (pj_desp * 90))
             if cuota_antes >= 0.5 and cuota_desp <= 0.6 * cuota_antes:
                 per90 = ""
                 if j["v"].get("goles_90") is not None:
-                    per90 = f" Su producción por 90' al corte de sept.: {j['v']['goles_90']:.2f} goles, {j['v'].get('tiros_arco_90') or 0:.2f} remates al arco."
+                    per90 = f" Su producción por 90' {'(temporada completa)' if j['af'] else 'al corte de sept.'}: {j['v']['goles_90']:.2f} goles, {j['v'].get('tiros_arco_90') or 0:.2f} remates al arco."
                 alerta(j, "minutos", f"Caída de minutos: {cuota_antes:.0%} de los posibles hasta el 23-09 → {cuota_desp:.0%} después.{per90}",
                        "INFERENCIA")
     # c) rendimiento alto con pocos minutos
@@ -485,7 +537,7 @@ for j in J:
             alerta(j, "juvenil", f"{j['edad']} años y percentil {r['s']:.0f} como {next(x['nombre'] for x in ROLES if x['id'] == rid)}.",
                    "INFERENCIA")
     # e) riesgo de suspensión por amarillas (reemplaza riesgo de lesión, que no tiene fuente)
-    am = num(c.get("amarillas")) if c.get("estado") in ("ok", "sin_avanzadas") else None
+    am = num(j["af"].get("cards_yellow")) if j["af"] else (num(c.get("amarillas")) if c.get("estado") in ("ok", "sin_avanzadas") else None)
     if am is not None and am >= 4:
         alerta(j, "disciplina", f"{int(am)} amarillas en el torneo (4 = riesgo de suspensión, 5 = suspensión).", "DATO")
     # e2) riesgo de lesión: historial de los últimos 12 meses (Transfermarkt) [DATO + HIPÓTESIS del umbral]
@@ -518,6 +570,7 @@ for j in J:
         id=j["id"], n=j["n"], corto=j["corto"], eq=j["eq"], pos=j["pos"], linea=j["linea"], puestos=j["puestos"],
         edad=j["edad"], edad_f=j["edad_fuente"], min=j["min"], pj=j["pj"],
         cuota=None if j["cuota"] is None else round(j["cuota"], 3), min_base=j["min_base"],
+        f90="API-Football" if j["af"] else ("CFDB" if j["con_avanzadas"] else ""),
         roles=j.get("roles", {}), rol_top=j.get("rol_top"), perf=j.get("perf"), perf_det=j.get("perf_det"),
         market=j.get("market"), underv=j.get("underv"), perf_proj=j.get("perf_proj"),
         valor=num(j["mkt"]["valor_mercado_eur"]) if j["mkt"] and j["mkt"].get("valor_mercado_eur") else None,
@@ -532,6 +585,8 @@ for j in J:
 meta = dict(
     generado=HOY.isoformat(), jugadores=len(out_j), universo=len(J),
     con_avanzadas=sum(1 for j in J if j["con_avanzadas"]),
+    fuente_90=FUENTE_90, con_apifootball=sum(1 for j in J if j["af"]),
+    con_apifootball_2025=sum(1 for j in J if j["ga_fuente"].startswith("API")),
     con_potencial=sum(1 for j in J if j.get("pot") is not None),
     con_edad=sum(1 for j in J if j["edad"] is not None),
     con_consistencia=sum(1 for j in J if j["cv"] is not None),

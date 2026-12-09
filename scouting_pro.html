@@ -96,7 +96,7 @@
         <label class="chip" id="cOtroClub">Excluir su club</label>
         <label class="sub">Mín. minutos base <input id="simmin" type="number" value="450" step="90" style="width:80px"></label>
       </div>
-      <div class="sub" style="margin-top:6px">Similitud = distancia entre perfiles por 90' (12 métricas CFDB, estandarizadas en la línea; arqueros con 4 métricas propias). 100 = idéntico; 50 ≈ el par típico de jugadores de la misma línea.
+      <div class="sub" style="margin-top:6px">Similitud = distancia entre perfiles por 90' (12 métricas <span id="simfuente">CFDB</span>, estandarizadas en la línea; arqueros con 4 métricas propias). 100 = idéntico; 50 ≈ el par típico de jugadores de la misma línea.
         "Más proyección" = Potential mayor que la referencia. "Más barato" requiere valor de mercado (aún sin fuente).</div>
     </div>
     <div class="grid2">
@@ -151,9 +151,10 @@
   const NOM=j=>j.corto||j.n, f1=v=>v==null?'—':(+v).toFixed(1), f2=v=>v==null?'—':(+v).toFixed(2), pc=v=>v==null?'—':Math.round(v*100)+'%';
   const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const COL=['#ffd21f','#3fd0c4','#ff5f5f','#38d98a'];
-  $('meta').innerHTML=`${M.jugadores} jugadores evaluables de ${M.universo} · ${M.con_avanzadas} con métricas avanzadas CFDB · `+
+  $('meta').innerHTML=`${M.jugadores} jugadores evaluables de ${M.universo} · ${M.con_avanzadas} con métricas por 90' de ${M.con_apifootball?'API-Football (temporada completa)':'CFDB (corte sept.)'} · `+
     `edad conocida: <b>${M.con_edad}</b> · tendencia 2025→2026: <b>${M.con_tendencia}</b> · consistencia Wyscout: <b>${M.con_consistencia}</b> · valor de mercado: <b>${M.con_mercado}</b>. `+
     (M.con_lesiones?`lesiones: <b>${M.con_lesiones}</b>.`:`Lesiones y contrato: pendientes de Transfermarkt.`);
+  if(M.con_apifootball)$('simfuente').textContent='API-Football';
   const clubs=[...new Set(J.map(j=>j.eq))].sort();
   ['potclub','infclub','alclub'].forEach(id=>clubs.forEach(c=>$(id).insertAdjacentHTML('beforeend',`<option>${esc(c)}</option>`)));
   document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
@@ -178,7 +179,7 @@
     });
     $('tpot').innerHTML=h;
     $('tpot').querySelectorAll('tr.j').forEach(tr=>tr.onclick=()=>{potAbierto=potAbierto===tr.dataset.id?null:tr.dataset.id;renderPot();});
-    $('fpot').textContent=`${L.length} jugadores. Confianza alta = con avanzadas CFDB y edad; media = con avanzadas sin edad; baja = solo rating API-Football. `+
+    $('fpot').textContent=`${L.length} jugadores. Confianza alta = con métricas por 90' y edad; media = con avanzadas sin edad; baja = solo rating API-Football. `+
       `Supuestos editables en scouting_pro.py: edad pico ${JSON.stringify(M.supuestos.edad_pico)}, ±${M.supuestos.margen_por_anio*100}% por año, contexto ±${M.supuestos.contexto_peso*100}% (tabla CFDB ${M.corte_tabla}).`;
   }
   ['potq','potclub','potlin','potconf','potedad'].forEach(id=>$(id).oninput=renderPot);renderPot();
@@ -299,7 +300,7 @@
   $('alclub').oninput=renderAl;
   $('alnota').innerHTML=(M.con_mercado?'':'Sin datos de mercado aún: <b>contrato por vencer</b> y <b>central joven barato</b> necesitan <code>jugadores_mercado.csv</code>. ')+
     (M.con_lesiones?'':'<b>Riesgo de lesión</b> necesita <code>jugadores_lesiones.csv</code> (transfermarkt_a_csv.py --lesiones). ')+
-    'La caída de minutos compara la cuota hasta el 23-09 (datalabs) con la posterior (CFDB al día), solo para jugadores ya consultados en CFDB.';
+    (M.con_apifootball?'La caída de minutos compara la cuota hasta el 23-09 (datalabs) con la posterior (API-Football, temporada completa).':'La caída de minutos compara la cuota hasta el 23-09 (datalabs) con la posterior (CFDB al día), solo para jugadores ya consultados en CFDB.');
   function renderAl(){const club=$('alclub').value;
     const L=S.alertas.filter(a=>alOn.has(a.tipo)&&(!club||a.eq===club));
     $('allist').innerHTML=L.length?L.map(a=>`<div class="al ${a.tipo}"><b>${esc(a.n)}</b> · ${esc(a.eq)} · ${a.pos} <span class="b">${TIP[a.tipo]}</span><span class="b">${a.e}</span><div>${esc(a.t)}</div></div>`).join('')

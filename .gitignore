@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# datos privados de API-Football: solo existen durante la Action de trazoxi-datos
+data/jugadores_apifootball_*.csv
