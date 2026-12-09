@@ -1,0 +1,241 @@
+fuente,equipo,dorsal,jugador,fecha,rival,local_visita,resultado,min,goles,xg,asist,xa,tiros,tiros_arco,pases,pases_ok,regates_int,regates_ok,duelos_int,duelos_ok,perdidas,recuperaciones,toques_area,centros,centros_ok,perdidas_campo_propio,recuperaciones_campo_rival,duelos_def_int,duelos_def_ok,duelos_of_int,duelos_of_ok,aereos_int,aereos_ok,intercepciones,despejes,faltas,faltas_recibidas,pases_prog,pases_prog_ok,pases_ult_tercio,pases_ult_tercio_ok,amarillas,rojas
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,4,O. Bosso,2026-08-30,Concepción,,,100,0,0,0,0,0,0,51,49,1,1,13,7,6,11,1,0,0,2,6,8,4,1,1,3,2,4,2,4,0,5,4,6,6,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,4,O. Bosso,2026-09-03,Deportes Limache,,,100,0,0,0,0,0,0,58,47,0,0,11,5,14,24,1,1,0,10,4,4,1,0,0,6,3,9,7,1,1,16,9,3,2,1,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,4,O. Bosso,2026-09-06,La Serena,,,101,0,0,0,0,0,0,36,29,0,0,14,8,9,16,0,0,0,4,2,3,2,1,0,6,4,6,1,1,0,10,7,6,4,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,4,O. Bosso,2026-09-12,Everton,,,94,0,0,0,0,0,0,42,34,0,0,17,10,11,17,0,0,0,6,4,6,4,2,0,3,2,4,2,1,0,8,6,4,2,0,1
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,6,P. Calderón,2026-08-30,Concepción,,,100,0,0.12,0,0,1,1,41,35,0,0,17,9,10,16,2,0,0,3,2,6,4,1,1,7,2,6,4,2,1,6,3,4,2,1,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,6,P. Calderón,2026-09-03,Deportes Limache,,,73,0,0.19,0,0,1,0,30,24,0,0,17,11,10,21,1,0,0,6,2,10,7,3,1,4,3,6,8,1,1,5,2,2,1,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,6,P. Calderón,2026-09-06,La Serena,,,101,0,0.21,0,0,1,1,35,26,0,0,18,10,10,21,1,1,1,1,7,7,3,7,4,3,2,8,3,2,3,10,8,8,4,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,6,P. Calderón,2026-09-12,Everton,,,101,0,0,0,0,0,0,42,38,0,0,10,4,7,18,0,0,0,3,8,8,2,0,0,1,1,5,6,2,1,7,5,5,3,1,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,14,J. Campusano,2026-08-30,Concepción,,,100,0,0.08,0,0,1,0,33,28,1,0,13,7,10,7,1,0,0,2,3,11,7,1,0,1,0,7,2,2,0,13,12,8,7,1,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,14,J. Campusano,2026-09-03,Deportes Limache,,,100,0,0,0,0,0,0,48,33,0,0,21,17,15,12,0,0,0,4,4,7,7,9,7,3,2,4,5,1,2,11,5,4,3,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,14,J. Campusano,2026-09-06,La Serena,,,74,0,0,0,0,0,0,19,13,0,0,11,6,12,8,1,1,0,8,1,4,2,1,1,3,2,7,1,1,1,3,2,1,1,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,14,J. Campusano,2026-09-12,Everton,,,101,0,0,0,0.03,0,0,45,37,0,0,13,5,15,8,2,3,0,0,2,7,3,1,0,1,1,1,2,1,1,12,12,7,7,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,16,D. Sanhueza,2026-08-30,Concepción,,,63,0,0.29,0,0,1,0,17,14,2,1,15,8,13,4,2,1,0,3,3,6,3,8,4,1,1,6,3,2,2,5,5,3,2,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,16,D. Sanhueza,2026-09-03,Deportes Limache,,,100,0,0,0,0.01,0,0,38,27,1,0,21,11,13,11,1,4,2,2,5,7,5,6,0,3,2,4,1,1,0,8,6,5,3,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,16,D. Sanhueza,2026-09-06,La Serena,,,101,0,0.01,0,0,1,1,31,25,1,1,21,11,14,9,1,2,0,2,2,8,7,6,2,5,1,0,1,2,0,3,2,5,4,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,16,D. Sanhueza,2026-09-12,Everton,,,52,0,0,0,0,0,0,29,20,1,0,8,5,10,4,2,4,1,1,1,4,4,1,0,2,1,2,1,0,0,4,4,3,2,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,21,L. Reyes,2026-08-30,Concepción,,,100,0,0.01,0,0.08,1,0,52,40,1,1,13,8,15,5,2,2,0,4,5,4,1,2,2,3,2,1,3,0,1,13,12,12,9,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,21,L. Reyes,2026-09-03,Deportes Limache,,,100,0,0,0,0,0,0,46,40,0,0,14,10,11,12,0,0,0,2,4,5,4,2,0,4,3,4,0,1,0,4,4,6,5,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,21,L. Reyes,2026-09-12,Everton,,,101,0,0.08,0,0,1,0,56,48,0,0,13,8,7,10,0,1,0,0,8,8,5,1,1,1,1,1,1,1,1,7,7,8,7,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,7,F. Ovelar,2026-08-30,Concepción,,,52,0,0.02,0,0.07,1,0,13,8,11,4,19,7,10,3,0,2,0,1,3,0,0,17,5,2,2,0,0,0,2,2,1,1,0,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,7,F. Ovelar,2026-09-03,Deportes Limache,,,65,0,0,0,0.09,1,0,13,5,3,3,14,8,16,5,1,2,0,1,4,2,0,9,6,2,1,1,0,0,2,1,1,2,1,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,7,F. Ovelar,2026-09-06,La Serena,,,32,0,0,0,0,0,0,5,3,1,0,10,3,8,1,1,1,0,1,1,2,1,1,0,6,2,1,1,0,0,0,0,0,0,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,7,F. Ovelar,2026-09-12,Everton,,,101,1,0.37,0,0.22,3,1,44,29,6,2,25,13,23,3,8,4,2,0,3,3,2,17,9,2,0,5,0,1,4,11,11,4,3,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,28,M. Rivera,2026-08-30,Concepción,,,48,0,0,0,0,0,0,24,17,0,0,4,1,11,4,0,1,1,1,2,2,1,2,0,0,0,2,1,0,0,3,3,1,0,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,28,M. Rivera,2026-09-03,Deportes Limache,,,79,0,0.06,0,0,4,1,44,33,0,0,12,6,13,5,1,1,0,4,3,6,2,2,2,4,2,1,1,1,2,8,6,9,6,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,28,M. Rivera,2026-09-06,La Serena,,,61,0,0.02,0,0,2,0,25,19,0,0,13,7,11,7,0,0,0,5,2,9,6,2,0,1,0,3,3,1,0,1,1,6,2,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,28,M. Rivera,2026-09-12,Everton,,,49,0,0,0,0,1,0,25,22,0,0,10,6,7,9,0,2,1,1,7,3,3,4,2,2,1,5,0,1,2,4,3,1,1,1,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,5,F. Campos,2026-08-30,Concepción,,,52,0,0,0,0.48,0,0,25,22,3,1,7,2,4,3,1,5,3,1,2,3,1,3,1,1,0,1,2,2,0,12,11,8,7,1,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,5,F. Campos,2026-09-03,Deportes Limache,,,100,0,0,0,0,0,0,33,25,0,0,7,4,8,8,0,1,0,3,0,3,2,0,0,2,1,1,3,0,0,10,6,8,5,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,5,F. Campos,2026-09-12,Everton,,,77,0,0,0,0,0,0,28,26,0,0,8,7,5,13,0,1,1,3,4,5,4,0,0,2,2,2,6,0,0,8,7,6,5,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,11,L. Molina,2026-08-30,Concepción,,,95,0,0.72,0,0,4,1,33,23,6,3,19,7,21,7,4,3,0,1,5,2,2,14,3,3,2,3,0,0,0,2,2,6,5,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,11,L. Molina,2026-09-03,Deportes Limache,,,65,0,0.08,0,0.17,1,0,17,14,1,0,10,1,5,3,2,2,1,2,2,1,0,7,1,0,0,0,0,0,0,3,1,0,0,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,11,L. Molina,2026-09-12,Everton,,,52,0,0.05,1,0.27,2,0,18,13,3,2,10,2,5,0,1,3,2,2,0,2,0,6,2,0,0,1,0,0,0,4,2,3,2,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,20,I. Jeraldino,2026-08-30,Concepción,,,37,0,0,0,0,0,0,10,5,0,0,11,5,8,3,1,3,0,0,2,2,2,0,0,6,2,0,0,0,1,1,1,2,1,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,20,I. Jeraldino,2026-09-03,Deportes Limache,,,65,0,0.17,0,0,1,1,12,7,1,1,17,7,13,0,1,1,0,1,0,0,0,6,1,9,5,0,0,0,0,0,0,1,0,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,20,I. Jeraldino,2026-09-06,La Serena,,,40,0,0,0,0,0,0,7,5,0,0,18,11,12,3,0,0,0,1,2,0,0,3,2,12,7,1,0,1,4,1,1,2,1,1,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,20,I. Jeraldino,2026-09-12,Everton,,,63,0,0.15,0,0.08,2,0,16,13,1,0,22,10,16,4,5,1,0,1,4,2,2,3,0,11,5,2,0,1,0,1,1,1,1,1,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,15,S. Valencia,2026-08-30,Concepción,,,100,0,0.02,0,0.57,1,0,56,46,1,1,13,10,18,17,1,4,2,11,1,9,6,1,1,3,3,12,7,0,0,14,10,11,8,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,15,S. Valencia,2026-09-06,La Serena,,,101,0,0,0,0,0,0,47,35,0,0,17,8,16,16,0,0,0,9,2,3,2,3,0,7,2,8,7,1,0,15,9,9,7,1,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,10,M. Plaza,2026-08-30,Concepción,,,48,0,0,0,0.05,0,0,23,19,2,1,10,7,8,9,1,0,0,0,6,7,5,3,2,0,0,2,1,0,0,1,1,2,1,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,10,M. Plaza,2026-09-03,Deportes Limache,,,35,0,0,0,0.02,0,0,27,19,0,0,7,3,9,1,0,1,0,0,1,3,2,2,0,2,1,0,0,0,0,4,4,6,4,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,10,M. Plaza,2026-09-06,La Serena,,,74,0,0,1,0.51,0,0,30,22,0,0,12,4,16,1,2,4,1,1,1,0,0,6,1,5,2,0,0,0,1,4,4,3,3,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,10,M. Plaza,2026-09-12,Everton,,,38,0,0,0,0.02,0,0,34,31,0,0,6,3,5,5,0,0,0,2,2,2,1,3,2,0,0,1,0,0,0,9,8,11,10,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,19,I. Tapia,2026-09-03,Deportes Limache,,,35,0,0,0,0,1,0,11,6,0,0,9,3,9,2,0,1,1,1,1,4,2,3,0,0,0,0,0,1,0,1,1,1,0,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,19,I. Tapia,2026-09-06,La Serena,,,69,1,0.04,0,0,1,1,17,14,0,0,18,7,12,3,1,0,0,6,2,2,1,12,3,2,1,0,0,1,1,5,4,0,0,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,19,I. Tapia,2026-09-12,Everton,,,63,0,0,0,0.12,0,0,24,14,1,0,16,6,14,5,4,4,1,2,4,6,3,5,2,0,0,4,1,1,0,2,2,2,2,1,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,9,F. Rami,2026-09-03,Deportes Limache,,,27,0,0,0,0,0,0,7,3,0,0,8,1,7,1,2,0,0,1,0,1,0,2,0,5,1,0,0,1,0,1,0,2,0,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,9,F. Rami,2026-09-06,La Serena,,,61,0,0.25,0,0,2,0,16,6,0,0,21,12,18,0,4,1,0,5,0,5,4,5,1,11,7,0,1,1,1,1,0,2,0,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,9,F. Rami,2026-09-12,Everton,,,38,0,0.55,0,0,2,2,5,5,0,0,4,1,1,0,2,0,0,0,0,0,0,0,0,2,1,0,0,0,0,1,1,0,0,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,35,C. Mansilla,2026-09-03,Deportes Limache,,,21,0,0,0,0,0,0,12,11,0,0,5,2,2,3,0,0,0,1,0,5,2,0,0,0,0,1,1,2,0,2,2,0,0,1,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,35,C. Mansilla,2026-09-06,La Serena,,,101,0,0,0,0,0,0,30,24,0,0,13,6,7,11,0,0,0,4,5,6,4,3,1,3,1,2,5,2,1,7,5,8,5,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,26,E. Calderon,2026-08-30,Concepción,,,52,0,0.4,0,0,3,0,9,7,0,0,12,7,5,1,3,0,0,1,0,3,1,1,0,8,6,1,0,2,0,0,0,1,0,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,26,E. Calderon,2026-09-03,Deportes Limache,,,35,0,0.02,0,0.02,2,1,13,9,1,0,10,4,6,3,4,1,0,1,3,1,0,2,0,6,3,1,0,1,0,2,1,0,0,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,26,E. Calderon,2026-09-12,Everton,,,24,0,0.11,0,0.44,1,0,4,2,0,0,5,1,5,0,2,1,1,1,0,2,1,1,0,2,0,0,0,0,0,1,1,1,1,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,27,V. Guzmán Quintana,2026-09-06,La Serena,,,27,0,0.01,0,0,1,0,5,1,0,0,7,3,6,3,0,1,0,4,1,3,3,2,0,1,0,1,1,1,0,3,1,2,0,1,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,27,V. Guzmán Quintana,2026-09-12,Everton,,,49,0,0,0,0,0,0,19,8,0,0,8,3,11,4,1,1,0,2,2,5,2,0,0,3,1,3,3,2,0,6,3,10,2,1,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,8,G. Graciani,2026-08-30,Concepción,,,48,0,0.05,0,0,1,0,11,6,0,0,12,1,8,0,4,1,0,0,0,2,0,7,0,2,0,1,0,0,0,1,0,1,0,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,18,D. Céspedes,2026-09-06,La Serena,,,40,0,0,0,0,0,0,7,5,0,0,3,1,3,2,0,0,0,1,1,0,0,0,0,3,1,3,2,0,0,0,0,2,1,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,22,A. Valdés,2026-09-06,La Serena,,,27,0,0,0,0.01,0,0,3,0,0,0,3,2,3,0,0,2,0,0,0,0,0,1,0,2,2,0,0,0,0,0,0,1,0,0,0
+Hudl Wyscout (wyscout_acumulado.js),Ñublense,3,C. Salomón,2026-08-30,Concepción,,,5,0,0,0,0,0,0,2,2,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,2,Benjamín Gazzolo,2026-08-08,La Serena,L,D,108,0,0,0,0,0,0,32,27,0,0,10,7,9,17,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,2,Benjamín Gazzolo,2026-08-23,Concepción,V,D,99,0,0,0,0,0,0,21,15,0,0,15,10,9,10,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,2,Benjamín Gazzolo,2026-08-27,U. Católica,L,L,100,0,0,0,0,0,0,44,41,0,0,11,7,7,14,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,2,Benjamín Gazzolo,2026-09-03,U. Concepción,L,W,101,0,0,0,0,0,0,38,35,1,1,12,4,6,7,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,2,Benjamín Gazzolo,2026-09-06,U. de Chile,V,L,49,0,0,0,0,0,0,17,14,0,0,3,1,2,5,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,2,Benjamín Gazzolo,2026-10-11,Colo-Colo,L,W,99,0,0,0,0,0,0,17,13,0,0,15,13,8,12,0,0,0,6,0,7,6,0,0,4,4,5,9,2,2,3,1,2,1,0,0
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,2,Benjamín Gazzolo,2026-10-25,Ñublense,V,L,102,0,0.18,0,0,1,1,41,33,0,0,18,14,19,13,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,2,Benjamín Gazzolo,2026-10-30,U. La Calera,L,W,100,0,0,0,0,0,0,30,29,0,0,14,9,3,14,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,2,Benjamín Gazzolo,2026-11-08,Audax Italiano,V,W,99,0,0,0,0,0,0,26,21,0,0,12,4,20,9,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,2,Benjamín Gazzolo,2026-11-14,O'Higgins,N,W,98,0,0,0,0,0,0,19,15,0,0,22,16,18,21,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,2,Benjamín Gazzolo,2026-11-29,D. Limache,L,W,99,0,0,0,0,0,0,27,22,0,0,10,7,21,15,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,3,Manuel Fernández,2026-08-08,La Serena,L,D,92,0,0,0,0,0,0,31,24,0,0,18,10,8,10,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,3,Manuel Fernández,2026-10-11,Colo-Colo,L,W,78,0,0,0,0,0,0,16,11,0,0,8,5,7,9,0,0,0,5,0,6,4,0,0,2,1,8,0,0,0,3,0,0,0,0,0
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,3,Manuel Fernández,2026-10-25,Ñublense,V,L,102,0,0,0,0,0,0,36,31,0,0,19,10,10,17,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,3,Manuel Fernández,2026-10-30,U. La Calera,L,W,100,0,0,0,0,0,0,27,25,0,0,11,7,12,16,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,3,Manuel Fernández,2026-11-08,Audax Italiano,V,W,99,0,0,0,0,0,0,23,19,0,0,14,9,18,15,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,3,Manuel Fernández,2026-11-14,O'Higgins,N,W,98,0,0.14,0,0,1,1,21,12,0,0,14,6,13,11,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,4,Elvis Hernández,2026-08-23,Concepción,V,D,99,0,0,0,0,0,0,14,9,0,0,8,5,10,7,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,4,Elvis Hernández,2026-08-27,U. Católica,L,L,100,0,0,0,0,0,0,47,45,0,0,13,8,6,14,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,4,Elvis Hernández,2026-09-03,U. Concepción,L,W,5,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,4,Elvis Hernández,2026-10-30,U. La Calera,L,W,20,0,0,0,0,0,0,1,1,0,0,1,1,2,1,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,4,Elvis Hernández,2026-11-08,Audax Italiano,V,W,17,0,0,0,0,0,0,5,2,0,0,6,2,6,3,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,4,Elvis Hernández,2026-11-21,Everton,L,W,101,0,0,0,0,0,0,44,36,0,0,16,8,25,13,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,7,Sebastián Galani,2026-08-08,La Serena,L,D,108,0,0,0,0,0,0,56,40,0,0,24,13,21,17,4,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,7,Sebastián Galani,2026-08-27,U. Católica,L,L,100,0,0,0,0,0,0,55,47,1,1,27,15,12,10,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,7,Sebastián Galani,2026-09-03,U. Concepción,L,W,101,0,0,0,0,0,0,66,61,1,0,19,8,9,10,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,7,Sebastián Galani,2026-09-06,U. de Chile,V,L,100,0,0.01,0,0,1,0,32,23,0,0,17,8,12,13,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,7,Sebastián Galani,2026-10-11,Colo-Colo,L,W,99,0,0,0,0,0,0,25,21,0,0,14,8,10,16,1,0,0,4,6,8,3,2,1,1,1,8,2,0,1,5,5,4,3,0,0
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,7,Sebastián Galani,2026-10-25,Ñublense,V,L,102,0,0,0,0,0,0,31,27,0,0,17,11,6,10,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,7,Sebastián Galani,2026-10-30,U. La Calera,L,W,100,0,0.31,0,0.24,1,1,33,19,0,0,31,14,28,10,5,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,7,Sebastián Galani,2026-11-08,Audax Italiano,V,W,99,0,0,1,0.25,0,0,24,17,0,0,12,6,12,10,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,7,Sebastián Galani,2026-11-14,O'Higgins,N,W,98,0,0,0,0,2,0,29,18,2,2,22,13,17,10,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,7,Sebastián Galani,2026-11-21,Everton,L,W,101,0,0,0,0,0,0,44,35,0,0,12,6,16,15,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,7,Sebastián Galani,2026-11-29,D. Limache,L,W,99,0,0,0,0,0,0,56,43,0,0,16,10,25,17,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,8,Alejandro Camargo,2026-08-08,La Serena,L,D,83,0,0.26,0,0,2,0,43,36,0,0,15,11,11,24,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,8,Alejandro Camargo,2026-08-23,Concepción,V,D,99,1,0.07,0,0,1,1,39,32,0,0,12,8,7,17,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,8,Alejandro Camargo,2026-08-27,U. Católica,L,L,81,0,0.26,0,0,1,0,29,26,1,0,18,7,10,15,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,8,Alejandro Camargo,2026-09-03,U. Concepción,L,W,101,0,0.14,0,0,1,1,67,61,1,1,15,8,8,16,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,8,Alejandro Camargo,2026-09-06,U. de Chile,V,L,67,0,0.11,0,0,1,1,40,29,0,0,8,7,13,14,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,8,Alejandro Camargo,2026-10-11,Colo-Colo,L,W,70,0,0,0,0,0,0,15,9,0,0,10,6,11,6,1,0,0,8,0,4,3,3,1,2,1,6,5,2,1,7,3,5,3,0,0
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,8,Alejandro Camargo,2026-10-25,Ñublense,V,L,63,0,0,0,0,0,0,24,17,1,0,16,8,9,5,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,8,Alejandro Camargo,2026-10-30,U. La Calera,L,W,20,0,0.03,0,0,1,0,10,9,0,0,4,3,2,7,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,8,Alejandro Camargo,2026-11-14,O'Higgins,N,W,84,0,0.03,0,0,1,1,27,20,0,0,18,11,15,11,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,9,Nicolás Johansen,2026-08-08,La Serena,L,D,73,0,0.19,0,0.01,1,0,14,8,0,0,14,2,14,2,6,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,9,Nicolás Johansen,2026-08-23,Concepción,V,D,40,0,0,0,0,0,0,10,7,1,1,10,5,13,3,3,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,9,Nicolás Johansen,2026-08-27,U. Católica,L,L,81,1,0.53,0,0,2,1,15,8,1,0,19,10,13,2,4,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,9,Nicolás Johansen,2026-09-03,U. Concepción,L,W,101,0,0.26,0,0.19,5,2,24,15,2,1,25,13,18,4,10,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,9,Nicolás Johansen,2026-09-06,U. de Chile,V,L,78,0,0.14,0,0.05,1,0,21,13,0,0,13,5,15,2,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,9,Nicolás Johansen,2026-10-11,Colo-Colo,L,W,48,2,0.29,0,0,2,2,11,8,3,3,13,8,8,1,2,0,0,3,0,0,0,5,4,2,1,2,0,0,0,1,1,1,1,0,0
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,9,Nicolás Johansen,2026-11-14,O'Higgins,N,W,33,0,0,0,0.16,0,0,9,5,1,1,12,4,10,4,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,10,Guido Vadalá,2026-08-08,La Serena,L,D,65,0,0,0,0,0,0,5,5,1,0,10,1,4,0,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,10,Guido Vadalá,2026-08-23,Concepción,V,D,40,0,0,0,0,0,0,7,5,0,0,8,4,7,2,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,10,Guido Vadalá,2026-09-06,U. de Chile,V,L,23,0,0.27,0,0,1,1,7,4,0,0,1,0,3,0,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,10,Guido Vadalá,2026-10-11,Colo-Colo,L,W,99,1,1.33,1,0.59,4,2,21,18,6,4,13,8,6,3,6,2,1,0,1,3,2,9,5,1,1,2,0,0,1,5,5,4,3,0,0
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,10,Guido Vadalá,2026-10-25,Ñublense,V,L,87,0,0.13,0,0,1,0,25,18,0,0,14,6,13,1,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,10,Guido Vadalá,2026-10-30,U. La Calera,L,W,81,0,0.2,0,0.31,2,1,15,10,3,2,24,11,14,5,5,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,10,Guido Vadalá,2026-11-08,Audax Italiano,V,W,82,1,0.36,0,0.1,4,2,8,6,3,3,17,6,11,2,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,10,Guido Vadalá,2026-11-14,O'Higgins,N,W,84,1,0.88,0,0.15,3,2,22,12,2,2,14,6,12,8,6,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,10,Guido Vadalá,2026-11-21,Everton,L,W,69,0,0.14,0,0.09,2,1,18,10,2,2,9,4,10,1,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,10,Guido Vadalá,2026-11-29,D. Limache,L,W,81,1,1.01,1,1.28,3,2,29,24,1,1,6,5,7,6,4,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,11,Alejandro Azócar,2026-08-08,La Serena,L,D,73,0,0.05,0,0.11,1,1,16,12,1,0,18,5,9,5,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,11,Alejandro Azócar,2026-08-23,Concepción,V,D,29,0,0,0,0,0,0,4,3,0,0,2,2,1,0,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,11,Alejandro Azócar,2026-10-25,Ñublense,V,L,15,0,0,0,0,0,0,12,10,0,0,3,1,5,1,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,12,Lucas Pratto,2026-10-11,Colo-Colo,L,W,29,1,0.31,0,0,1,1,7,5,0,0,7,3,5,3,1,0,0,2,0,2,2,2,0,3,1,3,1,0,0,2,2,1,0,0,0
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,12,Lucas Pratto,2026-10-25,Ñublense,V,L,15,0,0,0,0,0,0,3,3,0,0,2,1,0,0,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,12,Lucas Pratto,2026-11-08,Audax Italiano,V,W,17,0,0.02,0,0,1,0,3,2,1,1,7,3,9,4,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,12,Lucas Pratto,2026-11-14,O'Higgins,N,W,14,0,0.16,0,0,1,1,5,3,0,0,3,0,4,2,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,12,Lucas Pratto,2026-11-21,Everton,L,W,25,1,0.76,0,0,2,1,4,3,0,0,8,2,4,4,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,12,Lucas Pratto,2026-11-29,D. Limache,L,W,25,0,0,0,0,0,0,6,6,1,1,2,1,2,5,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,13,Diego Sánchez,2026-08-08,La Serena,L,D,108,,,,,,,18,16,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,13,Diego Sánchez,2026-08-23,Concepción,V,D,99,,,,,,,36,24,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,13,Diego Sánchez,2026-08-27,U. Católica,L,L,100,,,,,,,33,26,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,13,Diego Sánchez,2026-09-03,U. Concepción,L,W,101,,,,,,,37,34,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,13,Diego Sánchez,2026-09-06,U. de Chile,V,L,100,,,,,,,35,28,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,13,Diego Sánchez,2026-10-30,U. La Calera,L,W,100,0,0,0,0,0,0,23,19,0,0,1,1,0,2,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,13,Diego Sánchez,2026-11-08,Audax Italiano,V,W,99,0,0,0,0,0,0,22,19,0,0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,13,Diego Sánchez,2026-11-14,O'Higgins,N,W,98,0,0,0,0,0,0,13,10,0,0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,13,Diego Sánchez,2026-11-21,Everton,L,W,101,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,13,Diego Sánchez,2026-11-29,D. Limache,L,W,99,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,14,Salvador Cordero,2026-08-08,La Serena,L,D,25,0,0,0,0,0,0,15,13,0,0,4,4,3,4,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,14,Salvador Cordero,2026-08-23,Concepción,V,D,99,0,0.08,0,0.07,1,0,32,26,0,0,13,4,17,12,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,14,Salvador Cordero,2026-08-27,U. Católica,L,L,28,0,0.28,0,0,3,1,10,9,0,0,2,2,2,1,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,14,Salvador Cordero,2026-09-06,U. de Chile,V,L,33,0,0,0,0,0,0,17,12,0,0,2,1,6,1,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,14,Salvador Cordero,2026-10-11,Colo-Colo,L,W,29,0,0,0,0,0,0,7,6,0,0,4,0,3,3,0,0,0,1,1,2,0,0,0,1,0,1,0,1,0,2,2,1,1,0,0
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,14,Salvador Cordero,2026-10-25,Ñublense,V,L,39,0,0,0,0,0,0,16,11,1,1,3,3,5,0,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,14,Salvador Cordero,2026-10-30,U. La Calera,L,W,89,0,0,0,0,0,0,23,18,1,1,8,5,9,10,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,14,Salvador Cordero,2026-11-08,Audax Italiano,V,W,82,0,0.98,0,0,2,0,22,19,0,0,8,2,7,14,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,14,Salvador Cordero,2026-11-14,O'Higgins,N,W,24,0,0,0,0.14,0,0,8,8,0,0,1,0,0,3,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,14,Salvador Cordero,2026-11-21,Everton,L,W,25,0,0,0,0,0,0,6,5,0,0,4,2,4,2,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,14,Salvador Cordero,2026-11-29,D. Limache,L,W,25,0,0,0,0,0,0,7,7,0,0,6,5,0,2,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,15,Cristián Zavala,2026-08-08,La Serena,L,D,108,0,0.23,0,0.16,4,1,45,25,6,3,23,10,24,4,8,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,15,Cristián Zavala,2026-08-23,Concepción,V,D,70,0,0,0,0.08,0,0,26,16,2,1,12,5,12,4,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,15,Cristián Zavala,2026-08-27,U. Católica,L,L,100,0,0,0,0.82,0,0,39,22,8,3,15,6,20,6,4,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,15,Cristián Zavala,2026-09-03,U. Concepción,L,W,96,0,0.09,1,0.69,1,1,37,25,2,2,12,4,14,2,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,15,Cristián Zavala,2026-10-11,Colo-Colo,L,W,63,0,0.19,1,0.1,2,1,17,10,1,0,10,3,10,1,2,3,2,2,0,7,3,1,0,2,0,1,0,2,0,6,5,4,3,1,0
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,15,Cristián Zavala,2026-10-25,Ñublense,V,L,81,0,0,0,0.03,0,0,14,9,1,0,9,2,11,1,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,15,Cristián Zavala,2026-10-30,U. La Calera,L,W,81,0,0.09,0,0,1,0,17,13,1,1,7,3,9,3,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,15,Cristián Zavala,2026-11-14,O'Higgins,N,W,75,0,0.05,0,0.26,1,0,16,9,4,4,14,7,15,3,4,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,15,Cristián Zavala,2026-11-21,Everton,L,W,84,0,0.18,1,0.26,2,0,25,19,0,0,6,4,12,2,4,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,15,Cristián Zavala,2026-11-29,D. Limache,L,W,40,0,0,0,1.16,0,0,21,18,1,1,6,4,6,2,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,16,Juan Cornejo,2026-08-08,La Serena,L,D,108,0,0,0,0.67,0,0,56,33,0,0,22,13,30,21,3,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,16,Juan Cornejo,2026-08-23,Concepción,V,D,99,0,0,0,0,1,0,31,20,0,0,17,11,16,14,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,16,Juan Cornejo,2026-08-27,U. Católica,L,L,100,0,0,0,0.23,0,0,49,39,1,1,18,10,11,11,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,16,Juan Cornejo,2026-09-03,U. Concepción,L,W,5,0,0,0,0,0,0,1,1,0,0,1,1,1,1,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,16,Juan Cornejo,2026-09-06,U. de Chile,V,L,100,0,0,0,0,0,0,39,24,0,0,24,16,17,12,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,16,Juan Cornejo,2026-10-11,Colo-Colo,L,W,99,0,0,0,0.09,0,0,17,13,0,0,10,5,8,8,0,1,1,5,0,6,1,1,1,2,2,8,4,1,1,6,5,2,2,0,0
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,16,Juan Cornejo,2026-10-25,Ñublense,V,L,87,0,0,1,0.39,0,0,25,20,0,0,21,12,8,11,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,16,Juan Cornejo,2026-10-30,U. La Calera,L,W,100,0,0,0,0.23,0,0,37,27,0,0,10,4,19,10,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,16,Juan Cornejo,2026-11-08,Audax Italiano,V,W,99,0,0,0,0,0,0,26,23,0,0,16,8,14,9,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,16,Juan Cornejo,2026-11-14,O'Higgins,N,W,98,0,0,0,0.01,0,0,35,22,0,0,15,8,23,17,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,16,Juan Cornejo,2026-11-21,Everton,L,W,101,0,0,0,0,1,0,52,43,0,0,16,10,22,11,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,17,Francisco Salinas,2026-08-08,La Serena,L,D,108,0,0.26,0,0,2,2,54,42,3,0,22,10,14,12,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,17,Francisco Salinas,2026-08-27,U. Católica,L,L,100,0,0,0,0.38,0,0,70,50,3,2,27,12,23,16,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,17,Francisco Salinas,2026-09-03,U. Concepción,L,W,101,0,0,0,0.15,0,0,79,61,3,1,17,8,19,9,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,17,Francisco Salinas,2026-09-06,U. de Chile,V,L,100,0,0,0,0.27,0,0,40,24,3,1,20,9,18,6,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,17,Francisco Salinas,2026-10-11,Colo-Colo,L,W,99,0,0.04,0,0.07,2,1,23,16,0,0,14,3,14,9,3,2,0,6,1,6,0,1,0,7,3,10,6,0,0,8,5,5,3,0,0
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,17,Francisco Salinas,2026-10-25,Ñublense,V,L,102,0,0.2,0,0,2,0,38,32,0,0,25,10,14,13,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,17,Francisco Salinas,2026-10-30,U. La Calera,L,W,100,0,0.17,1,0.25,2,1,39,32,2,0,23,9,16,11,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,17,Francisco Salinas,2026-11-08,Audax Italiano,V,W,99,0,0.1,0,0.1,1,0,27,20,0,0,17,10,23,14,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,17,Francisco Salinas,2026-11-14,O'Higgins,N,W,98,0,0,0,0,1,0,16,10,0,0,16,7,22,5,3,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,17,Francisco Salinas,2026-11-21,Everton,L,W,101,0,0,0,0.13,0,0,48,40,0,0,19,14,17,14,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,17,Francisco Salinas,2026-11-29,D. Limache,L,W,99,0,0.15,0,0.53,2,2,50,42,0,0,19,11,16,10,3,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,18,Pablo Rodríguez,2026-08-08,La Serena,L,D,44,1,0.81,0,0,1,1,20,15,0,0,6,2,7,4,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,18,Pablo Rodríguez,2026-08-23,Concepción,V,D,59,0,0,0,0,0,0,19,14,1,1,13,6,15,3,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,18,Pablo Rodríguez,2026-08-27,U. Católica,L,L,71,0,0.12,0,0,1,0,27,20,3,1,18,8,11,2,3,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,18,Pablo Rodríguez,2026-09-03,U. Concepción,L,W,91,0,0.29,0,0,2,0,35,28,2,1,16,6,12,10,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,18,Pablo Rodríguez,2026-09-06,U. de Chile,V,L,78,0,0,1,0.16,0,0,26,17,2,1,17,6,16,2,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,18,Pablo Rodríguez,2026-10-25,Ñublense,V,L,21,0,0,0,0,0,0,1,0,1,0,3,0,3,0,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,18,Pablo Rodríguez,2026-11-08,Audax Italiano,V,W,31,0,0,0,0,0,0,4,2,0,0,7,1,7,3,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,18,Pablo Rodríguez,2026-11-14,O'Higgins,N,W,14,0,0,0,0,0,0,3,2,1,0,5,2,2,3,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,18,Pablo Rodríguez,2026-11-21,Everton,L,W,33,0,0,0,0,0,0,14,10,1,0,12,2,9,4,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,19,Joshua Arancibia,2026-09-06,U. de Chile,V,L,52,0,0,0,0,0,0,19,13,0,0,9,5,10,8,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,19,Joshua Arancibia,2026-11-29,D. Limache,L,W,99,0,0.39,0,0,1,1,27,22,0,0,14,10,25,17,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,23,Matías Zepeda,2026-11-21,Everton,L,W,76,0,0.01,0,0,1,0,25,21,1,1,12,8,7,12,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,23,Matías Zepeda,2026-11-29,D. Limache,L,W,74,0,0.17,0,0,2,0,25,21,0,0,13,5,12,9,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,26,Lukas Soza,2026-08-23,Concepción,V,D,99,0,0.07,0,0,1,1,23,15,0,0,29,16,23,13,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,26,Lukas Soza,2026-09-03,U. Concepción,L,W,97,0,0.12,0,0,1,0,49,47,2,1,23,12,7,17,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,26,Lukas Soza,2026-09-06,U. de Chile,V,L,100,0,0,0,0,0,0,31,21,1,0,10,6,11,15,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,26,Lukas Soza,2026-10-11,Colo-Colo,L,W,21,0,0,0,0,0,0,2,1,0,0,3,1,1,2,0,0,0,1,0,2,0,0,0,0,0,1,1,0,0,2,1,0,0,0,0
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,26,Lukas Soza,2026-11-21,Everton,L,W,101,0,0,0,0,0,0,45,44,0,0,8,6,8,17,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,27,Luis Riveros,2026-08-27,U. Católica,L,L,88,0,0.18,0,0,1,0,28,19,5,2,21,10,11,5,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,27,Luis Riveros,2026-09-03,U. Concepción,L,W,101,1,0.95,0,0.25,5,1,36,26,2,2,20,11,17,3,9,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,27,Luis Riveros,2026-09-06,U. de Chile,V,L,67,0,0.12,0,0,1,0,19,7,0,0,11,5,14,3,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,27,Luis Riveros,2026-10-11,Colo-Colo,L,W,51,0,0.24,0,0.11,1,1,16,8,2,0,13,4,8,1,3,0,0,1,0,1,0,9,3,0,0,2,1,0,1,3,2,2,1,0,0
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,27,Luis Riveros,2026-10-25,Ñublense,V,L,102,1,0.11,0,0.01,3,2,28,19,1,1,23,10,19,4,6,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,27,Luis Riveros,2026-10-30,U. La Calera,L,W,100,1,0.25,0,0.03,2,1,38,25,2,2,31,16,18,15,6,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,27,Luis Riveros,2026-11-08,Audax Italiano,V,W,82,0,0.31,0,0,2,1,24,17,0,0,14,6,12,2,5,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,27,Luis Riveros,2026-11-14,O'Higgins,N,W,75,2,0.55,0,0,2,2,23,21,1,1,15,7,8,8,5,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,27,Luis Riveros,2026-11-21,Everton,L,W,76,1,0.34,0,0,3,2,24,15,2,1,21,8,18,3,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,27,Luis Riveros,2026-11-29,D. Limache,L,W,74,1,0.85,1,0.2,3,2,28,23,0,0,18,5,15,7,9,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,28,Sebastián Cabrera,2026-08-23,Concepción,V,D,21,0,0,0,0,0,0,5,2,0,0,3,1,3,0,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,28,Sebastián Cabrera,2026-09-03,U. Concepción,L,W,101,0,0,0,0.11,1,0,67,57,1,1,6,3,17,9,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,28,Sebastián Cabrera,2026-09-06,U. de Chile,V,L,100,0,0.12,0,0.24,2,1,26,20,2,1,16,7,13,7,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,28,Sebastián Cabrera,2026-10-11,Colo-Colo,L,W,36,0,0.02,0,0,1,0,5,3,0,0,4,0,4,1,1,0,0,2,0,0,0,1,0,1,0,0,0,0,0,3,2,1,1,0,0
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,28,Sebastián Cabrera,2026-10-25,Ñublense,V,L,39,0,0.01,0,0.06,1,0,14,11,0,0,3,2,4,3,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,28,Sebastián Cabrera,2026-10-30,U. La Calera,L,W,18,0,0,0,0,0,0,6,5,0,0,4,2,1,1,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,28,Sebastián Cabrera,2026-11-29,D. Limache,L,W,99,0,0,0,0.17,0,0,28,20,1,1,13,11,15,14,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,29,F. Pons,2026-08-08,La Serena,L,D,35,0,0.44,0,0,2,1,2,1,0,0,4,1,4,0,3,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,29,F. Pons,2026-08-23,Concepción,V,D,59,0,0.08,0,0,1,0,18,9,0,0,17,8,17,4,4,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,29,F. Pons,2026-08-27,U. Católica,L,L,19,0,0.08,0,0,1,0,1,0,0,0,4,1,4,1,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,29,F. Pons,2026-09-06,U. de Chile,V,L,23,0,0,0,0,0,0,10,5,0,0,6,3,4,4,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,29,F. Pons,2026-11-29,D. Limache,L,W,18,0,1.12,0,0,3,1,4,3,0,0,2,1,6,0,4,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,30,Benjamín Chandía,2026-08-08,La Serena,L,D,35,0,0,0,0.39,0,0,13,8,1,1,7,1,4,0,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,30,Benjamín Chandía,2026-08-23,Concepción,V,D,79,0,0,0,0,0,0,23,15,1,1,8,4,11,1,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,30,Benjamín Chandía,2026-08-27,U. Católica,L,L,19,0,0,0,0,0,0,9,8,0,0,2,2,0,2,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,30,Benjamín Chandía,2026-09-03,U. Concepción,L,W,10,0,0.19,0,0,1,1,3,1,0,0,1,1,2,2,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,30,Benjamín Chandía,2026-09-06,U. de Chile,V,L,33,1,0.16,0,0,1,1,9,4,2,1,9,1,7,2,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,30,Benjamín Chandía,2026-10-11,Colo-Colo,L,W,70,1,0.81,1,0,3,1,19,14,4,1,14,4,11,5,3,2,0,3,3,5,2,8,2,1,0,2,1,1,0,2,1,3,3,0,0
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,30,Benjamín Chandía,2026-10-25,Ñublense,V,L,63,0,0,0,0.13,0,0,11,7,1,1,6,2,7,1,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,30,Benjamín Chandía,2026-11-08,Audax Italiano,V,W,68,0,0.06,0,0,2,1,27,17,3,3,17,11,13,10,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,30,Benjamín Chandía,2026-11-14,O'Higgins,N,W,24,0,0.14,0,0,1,1,9,8,0,0,3,1,2,0,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,30,Benjamín Chandía,2026-11-21,Everton,L,W,69,0,0.1,0,0.17,1,0,19,15,1,1,2,1,3,6,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,30,Benjamín Chandía,2026-11-29,D. Limache,L,W,81,1,0.69,0,0.29,4,2,31,24,2,2,4,2,11,4,7,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,31,D. Pereira,2026-08-27,U. Católica,L,L,12,0,0,0,0,0,0,8,7,0,0,5,2,1,0,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,31,D. Pereira,2026-11-08,Audax Italiano,V,W,63,0,0.18,0,0,2,0,11,7,1,1,18,10,11,6,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,31,D. Pereira,2026-11-14,O'Higgins,N,W,66,0,0.25,0,0,1,1,17,12,1,1,14,5,8,1,2,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,31,D. Pereira,2026-11-21,Everton,L,W,33,0,0.13,0,0,1,0,8,7,0,0,11,5,6,4,1,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,31,D. Pereira,2026-11-29,D. Limache,L,W,18,0,0,0,0,0,0,5,3,0,0,9,3,3,7,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,35,Gino Alexander,2026-11-29,D. Limache,L,W,59,0,0.01,0,0,1,0,21,17,1,1,12,4,15,4,0,,,,,,,,,,,,,,,,,,,,
+Hudl Wyscout (nosotros_partidos.js),Coquimbo Unido,39,B. Ythans Emilio,2026-11-21,Everton,L,W,17,0,0,0,0,0,0,6,4,1,0,8,4,3,1,0,,,,,,,,,,,,,,,,,,,,
