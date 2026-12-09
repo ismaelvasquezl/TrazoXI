@@ -65,6 +65,7 @@
     <span class="tab" data-t="rol">Radar por rol táctico</span>
     <span class="tab" data-t="inf">Infravalorados</span>
     <span class="tab" data-t="al">Alertas</span>
+    <span class="tab" data-t="ext" id="tabext" style="display:none">Mercado Argentina</span>
   </div>
 
   <!-- 1. POTENCIAL -->
@@ -94,6 +95,7 @@
         <label class="chip on" id="cLinea">Misma línea</label>
         <label class="chip" id="cPuesto">Mismo puesto</label>
         <label class="chip" id="cOtroClub">Excluir su club</label>
+        <label class="chip" id="cExt" style="display:none">Incluir Argentina</label>
         <label class="sub">Mín. minutos base <input id="simmin" type="number" value="450" step="90" style="width:80px"></label>
       </div>
       <div class="sub" style="margin-top:6px">Similitud = distancia entre perfiles por 90' (12 métricas <span id="simfuente">CFDB</span>, estandarizadas en la línea; arqueros con 4 métricas propias). 100 = idéntico; 50 ≈ el par típico de jugadores de la misma línea.
@@ -135,6 +137,25 @@
     <div class="card"><div class="tw"><table id="tinf"></table></div></div>
   </section>
 
+  <!-- 6. MERCADO EXTERNO -->
+  <section class="pane" id="p-ext">
+    <div class="card">
+      <h3 id="extt">Mercado Argentina</h3>
+      <div class="sub">Misma fuente (API-Football) y mismas métricas por 90' que Chile, así que se pueden comparar.
+        <b>Rendimiento</b> = performance_index (0-100) dentro de la liga argentina y la línea, con los mismos pesos que en Chile [INFERENCIA].
+        <b>Parecido en Chile</b> = el jugador chileno con el perfil por 90' más cercano (escala de la línea en Chile).
+        Sin valor de mercado: Transfermarkt hoy solo baja Chile. Tendencia = G+A/90 2025 → 2026 (mín. 450' cada año).</div>
+      <div class="row" style="margin-top:8px">
+        <input id="extq" placeholder="Buscar jugador…">
+        <select id="extclub"><option value="">Todos los clubes</option></select>
+        <select id="extlin"><option value="">Todas las líneas</option><option>DEL</option><option>MED</option><option>DEF</option><option>ARQ</option></select>
+        <label class="sub">Edad ≤ <input id="extedad" type="number" style="width:60px"></label>
+        <label class="sub">Mín. minutos <input id="extmin" type="number" value="900" step="90" style="width:80px"></label>
+      </div>
+    </div>
+    <div class="card"><div class="tw"><table id="text"></table></div><div class="sub" id="fext"></div></div>
+  </section>
+
   <!-- 5. ALERTAS -->
   <section class="pane" id="p-al">
     <div class="card"><div class="row" id="altipos"></div><div class="row" style="margin-top:8px"><select id="alclub"><option value="">Todos los clubes</option></select></div>
@@ -147,7 +168,7 @@
   const $=id=>document.getElementById(id);
   if(typeof SCOUTING_PRO==='undefined'){$('meta').textContent='Falta scouting_pro.js (correr python3 scouting_pro.py)';return;}
   const S=SCOUTING_PRO,J=S.jugadores,M=S.meta,BYID={},ROL={},MET={};
-  J.forEach(j=>BYID[j.id]=j);S.roles.forEach(r=>ROL[r.id]=r);S.metricas.forEach(m=>MET[m.k]=m.l);
+  J.forEach(j=>BYID[j.id]=j);const X=S.ext||[];X.forEach(j=>BYID[j.id]=j);S.roles.forEach(r=>ROL[r.id]=r);S.metricas.forEach(m=>MET[m.k]=m.l);
   const NOM=j=>j.corto||j.n, f1=v=>v==null?'—':(+v).toFixed(1), f2=v=>v==null?'—':(+v).toFixed(2), pc=v=>v==null?'—':Math.round(v*100)+'%';
   const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const COL=['#ffd21f','#3fd0c4','#ff5f5f','#38d98a'];
@@ -187,8 +208,10 @@
   /* ---------- 3. Similares ---------- */
   const conVec=J.filter(j=>Object.keys(j.vec).length>=3);
   $('dlj').innerHTML=conVec.map(j=>`<option value="${esc(NOM(j))} · ${esc(j.eq)}">`).join('');
-  const st={linea:true,puesto:false,otro:false,ref:null,cmp:null};
-  [['cLinea','linea'],['cPuesto','puesto'],['cOtroClub','otro']].forEach(([id,k])=>$(id).onclick=()=>{st[k]=!st[k];$(id).classList.toggle('on',st[k]);renderSim();});
+  const st={linea:true,puesto:false,otro:false,ext:false,ref:null,cmp:null};
+  const extVec=X.filter(j=>Object.keys(j.vec).length>=3);
+  if(X.length){$('cExt').style.display='';$('tabext').style.display='';}
+  [['cLinea','linea'],['cPuesto','puesto'],['cOtroClub','otro'],['cExt','ext']].forEach(([id,k])=>$(id).onclick=()=>{st[k]=!st[k];$(id).classList.toggle('on',st[k]);renderSim();});
   const stats={};
   function zstats(lin){if(stats[lin])return stats[lin];const P=conVec.filter(j=>j.linea===lin),o={};
     P.forEach(j=>Object.keys(j.vec).forEach(k=>(o[k]=o[k]||[]).push(j.vec[k])));
@@ -202,7 +225,7 @@
   function renderSim(){
     const r=BYID[st.ref];if(!r){$('tsim').innerHTML='';return;}
     const mn=+$('simmin').value||0;
-    const L=conVec.filter(j=>j.id!==r.id&&(j.linea===r.linea||(!st.linea&&r.linea!=='ARQ'&&j.linea!=='ARQ'))&&(!st.puesto||j.pos===r.pos)
+    const L=conVec.concat(st.ext?extVec:[]).filter(j=>j.id!==r.id&&(j.linea===r.linea||(!st.linea&&r.linea!=='ARQ'&&j.linea!=='ARQ'))&&(!st.puesto||j.pos===r.pos||j.liga)
       &&(!st.otro||j.eq!==r.eq)&&((j.min_base||0)>=mn)).map(j=>({j,d:dist(r,j)})).filter(x=>x.d!=null).sort((a,b)=>a.d-b.d).slice(0,25);
     $('simt').textContent=`Perfiles parecidos a ${NOM(r)} (${r.eq}, ${r.pos})`;
     let h=`<tr><th>Jugador</th><th>Club</th><th>Pos</th><th class="n">Edad</th><th class="n">Similitud</th><th class="n">Potential</th><th class="n">Perf.</th><th>Señales</th></tr>`;
@@ -210,7 +233,7 @@
       if(j.pot!=null&&r.pot!=null&&j.pot>r.pot)sg.push('<span class="b b-a">más proyección</span>');
       if(j.valor!=null&&r.valor!=null&&j.valor<r.valor)sg.push('<span class="b b-t">más barato</span>');
       if(j.edad!=null&&r.edad!=null&&j.edad<r.edad)sg.push('<span class="b">más joven</span>');
-      h+=`<tr class="j ${st.cmp===j.id?'sel':''}" data-id="${j.id}"><td>${esc(NOM(j))}</td><td>${esc(j.eq)}</td><td>${j.pos}</td><td class="n">${j.edad??'—'}</td>
+      h+=`<tr class="j ${st.cmp===j.id?'sel':''}" data-id="${j.id}"><td>${esc(NOM(j))}</td><td>${esc(j.eq)}${j.liga?' <span class="b b-t">ARG</span>':''}</td><td>${j.pos}</td><td class="n">${j.edad??'—'}</td>
         <td class="n">${bar(sim)}</td><td class="n">${f1(j.pot)}</td><td class="n">${f1(j.perf)}</td><td>${sg.join('')}</td></tr>`;});
     $('tsim').innerHTML=h;
     $('tsim').querySelectorAll('tr.j').forEach(tr=>tr.onclick=()=>{st.cmp=tr.dataset.id;renderSim();});
@@ -244,6 +267,37 @@
   }
   const coq=conVec.filter(j=>j.eq==='Coquimbo Unido'&&j.pot!=null).sort((a,b)=>b.pot-a.pot)[0]||conVec[0];
   if(coq){$('simq').value=`${NOM(coq)} · ${coq.eq}`;st.ref=coq.id;renderSim();}
+
+  /* ---------- 6. Mercado externo ---------- */
+  if(X.length){
+    $('extt').textContent=`Mercado ${X[0].liga} · ${X.length} jugadores con minutos (API-Football 2026)`;
+    [...new Set(X.map(j=>j.eq))].sort().forEach(c=>$('extclub').insertAdjacentHTML('beforeend',`<option>${esc(c)}</option>`));
+    const par={};
+    const parecido=x=>{if(x.id in par)return par[x.id];let best=null;
+      conVec.forEach(j=>{if(j.linea!==x.linea)return;const d=dist(j,x);if(d!=null&&(!best||d<best.d))best={j,d};});
+      return par[x.id]=best;};
+    let extAbierto=null;
+    function renderExt(){
+      const q=$('extq').value.toLowerCase(),club=$('extclub').value,lin=$('extlin').value,ed=+$('extedad').value||0,mn=+$('extmin').value||0;
+      const L=X.filter(j=>(!club||j.eq===club)&&(!lin||j.linea===lin)&&(!ed||(j.edad!=null&&j.edad<=ed))&&j.min>=mn
+        &&(!q||(j.n+' '+j.corto).toLowerCase().includes(q))).sort((a,b)=>(b.perf??-1)-(a.perf??-1));
+      const V=(j,k)=>f2(j.vec[k]);
+      let h=`<tr><th>#</th><th>Jugador</th><th>Club</th><th>Línea</th><th class="n">Edad</th><th class="n">Min</th><th>Rendimiento</th><th class="n">G+A/90</th><th class="n">Tendencia</th>`+
+        `<th class="n">Pases clave/90</th><th class="n">Regates/90</th><th class="n">Duelos gan./90</th><th class="n">Intercep./90</th><th class="n">% pase</th><th>Parecido en Chile</th></tr>`;
+      L.slice(0,300).forEach((j,i)=>{const p=parecido(j);
+        const tend=j.ga25!=null&&j.ga90!=null?`${f2(j.ga25)} → <b style="color:${j.ga90>=j.ga25?'var(--green)':'var(--red)'}">${f2(j.ga90)}</b>`:'—';
+        h+=`<tr class="j" data-id="${j.id}"><td>${i+1}</td><td>${esc(j.n)}</td><td>${esc(j.eq)}</td><td>${j.linea}</td><td class="n">${j.edad??'—'}</td><td class="n">${j.min}</td>
+          <td>${bar(j.perf)}</td><td class="n">${f2(j.ga90)}</td><td class="n">${tend}</td><td class="n">${V(j,'pases_clave_90')}</td><td class="n">${V(j,'regates_90')}</td>
+          <td class="n">${V(j,'duelos_90')}</td><td class="n">${V(j,'intercepciones_90')}</td><td class="n">${f1(j.vec.pase_pct)}</td>
+          <td>${p?`${esc(NOM(p.j))} <span class="sub">(${esc(p.j.eq)}, ${Math.round(100*Math.exp(-p.d*p.d/4))})</span>`:'—'}</td></tr>`;});
+      $('text').innerHTML=h;
+      $('text').querySelectorAll('tr.j').forEach(tr=>tr.onclick=()=>{const j=BYID[tr.dataset.id],p=parecido(j);if(!p)return;
+        st.ref=p.j.id;st.cmp=j.id;if(!st.ext){st.ext=true;$('cExt').classList.add('on');}$('simq').value=`${NOM(p.j)} · ${p.j.eq}`;
+        document.querySelector('.tab[data-t="sim"]').click();renderSim();});
+      $('fext').textContent=`${L.length} jugadores${L.length>300?' (se muestran los 300 primeros)':''}. Clic en una fila para compararlo con su parecido en Chile.`;
+    }
+    ['extq','extclub','extlin','extedad','extmin'].forEach(id=>$(id).oninput=renderExt);renderExt();
+  }
 
   /* ---------- 4. Roles ---------- */
   let rolSel=S.roles[0].id,rolPick=[],rolChart=null;

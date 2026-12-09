@@ -558,6 +558,66 @@ for j in J:
 ORDEN_AL = ["ascenso", "oportunidad", "juvenil", "minutos", "contrato", "valor", "descenso", "lesion", "disciplina"]
 AL.sort(key=lambda a: (ORDEN_AL.index(a["tipo"]), a["eq"], a["n"]))
 
+# ------------------------------------------------------------------ 6b. mercado externo (API-Football, otras ligas)
+# Solo si están los CSV privados data/mercado_apifootball_<liga>_<año>.csv (los copia la Action de trazoxi-datos).
+# Mismo proveedor y mismas métricas por 90' que Chile en modo API-Football, así que la similitud con jugadores
+# chilenos es comparable [INFERENCIA]. Sin valor de mercado (Transfermarkt solo baja Chile).
+LINEA_AF = {"goalkeeper": "ARQ", "defender": "DEF", "midfielder": "MED", "attacker": "DEL"}
+EXT = []
+for liga in ("argentina",):
+    filas = apifootball.leer_mercado(liga, 2026)
+    if not filas:
+        continue
+    prev = {}
+    for r in apifootball.leer_mercado(liga, 2025):
+        t = prev.setdefault(r["apif_jugador_id"], dict(min=0.0, ga=0.0))
+        t["min"] += num(r.get("games_minutes")) or 0
+        t["ga"] += (num(r.get("goals_total")) or 0) + (num(r.get("goals_assists")) or 0)
+    max_eq = {}
+    for r in filas:
+        max_eq[r["equipo"]] = max(max_eq.get(r["equipo"], 0), num(r.get("games_minutes")) or 0)
+    E = []
+    for r in filas:
+        mi = num(r.get("games_minutes")) or 0
+        if mi <= 0:
+            continue
+        lin = LINEA_AF.get((r.get("games_position") or "").lower(), "")
+        nac = fecha(r.get("nacimiento") or "")
+        x = dict(id=f"{liga[:2]}{r['apif_jugador_id']}-{r['apif_equipo_id']}", liga=liga.capitalize(),
+                 n=" ".join(t for t in (r.get("nombre"), r.get("apellido")) if t) or r["jugador"], corto=r["jugador"],
+                 eq=r["equipo"], pos=lin, linea=lin, min=mi, pj=num(r.get("games_appearences")),
+                 edad=(HOY.year - nac.year - ((HOY.month, HOY.day) < (nac.month, nac.day))) if nac else None,
+                 nac=r.get("nacionalidad") or None, rating=num(r.get("games_rating")),
+                 cuota=round(min(1.0, mi / max_eq[r["equipo"]]), 3) if max_eq.get(r["equipo"]) else None,
+                 v=apifootball.metricas_90(r))
+        x["ga90"] = None if mi < MIN_BASE else round(((num(r.get("goals_total")) or 0) + (num(r.get("goals_assists")) or 0)) * 90 / mi, 3)
+        t25 = prev.get(r["apif_jugador_id"])
+        x["ga25"] = round(t25["ga"] * 90 / t25["min"], 3) if t25 and t25["min"] >= MIN_BASE else None
+        E.append(x)
+    # performance_index dentro de la liga y la línea, mismos componentes y pesos que Chile [INFERENCIA]
+    for linea, pesos in PESO_PERF.items():
+        pool = [x for x in E if x["linea"] == linea and x["min"] >= MIN_BASE]
+        dist = {k: [COMP[k](x) for x in pool if COMP[k](x) is not None] for k in pesos}
+        for x in pool:
+            tot = w = 0
+            for k, peso in pesos.items():
+                val_k = COMP[k](x)
+                if val_k is None:
+                    continue
+                tot += peso * pct_rank(val_k, dist[k])
+                w += peso
+            if w >= 0.75:
+                x["perf"] = round(tot / w, 1)
+    for x in E:
+        vec = {k: x["v"].get(k) for k in (SIM_GK if x["linea"] == "ARQ" else SIM_METRICAS) if x["v"].get(k) is not None}
+        x["vec"] = {k: round(val_k, 3) for k, val_k in vec.items()}
+        x["min_base"] = x["min"]
+        del x["v"]
+        x.setdefault("perf", None)
+        x["wy"] = {}
+    EXT += E
+print("mercado externo:", len(EXT), "jugadores")
+
 # ------------------------------------------------------------------ 7. salida
 NOMBRE_M = {m["k"]: m["l"] for m in EXP["metricas"]}
 NOMBRE_M["disciplina"] = "Disciplina (menos faltas y tarjetas /90)"
@@ -604,7 +664,8 @@ metricas = [dict(k=k, l=NOMBRE_M.get(k, k)) for k in SIM_METRICAS + SIM_GK]
 
 (BASE / "scouting_pro.js").write_text(
     "// Scouting TrazoXI v1 — scouting_pro.py. NO editar a mano.\nconst SCOUTING_PRO="
-    + json.dumps(dict(meta=meta, roles=roles_out, metricas=metricas, jugadores=out_j, alertas=AL),
+    + json.dumps(dict(meta=meta, roles=roles_out, metricas=metricas, jugadores=out_j, alertas=AL,
+                      **({"ext": EXT} if EXT else {})),
                  ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
 
 cols = ["id_cfdb", "equipo", "jugador", "pos", "edad", "min", "cuota_min", "potential", "pot_conf", "R", "M", "D", "A", "C",

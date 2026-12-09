@@ -72,6 +72,15 @@ def leer(anio):
         return list(csv.DictReader(f))
 
 
+def leer_mercado(liga, anio):
+    """Otras ligas para la pestaña de mercado: data/mercado_apifootball_<liga>_<año>.csv (privado)."""
+    p = DATA / f"mercado_apifootball_{liga}_{anio}.csv"
+    if not p.exists():
+        return []
+    with open(p, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
 def _puntaje(nombre_cfdb, a):
     pt = tokens(nombre_cfdb)
     if not pt:
