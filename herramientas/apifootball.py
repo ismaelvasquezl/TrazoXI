@@ -147,3 +147,31 @@ def metricas_90(a):
         v["goles_recibidos_90"] = p90(a, "goals_conceded", mins)
         v["pct_atajadas"] = round(100 * sv / (sv + gc), 1) if sv is not None and gc is not None and sv + gc > 0 else None
     return v
+
+def _ratio(a, num_k, den_k, minimo, escala=100):
+    n, d = num(a.get(num_k)), num(a.get(den_k))
+    if n is None or d is None or d < minimo:
+        return None
+    return round(escala * n / d, 1)
+
+
+def metricas_extra(a):
+    """Métricas de estilo y eficiencia que no entran a la similitud (para Buscador y Armador).
+    Tasas solo con muestra mínima (5 remates, 20 duelos, 5 regates intentados): con menos, None (no se inventa)."""
+    mins = num(a.get("games_minutes")) or 0
+    if mins <= 0:
+        return {}
+    pj, tit = num(a.get("games_appearences")), num(a.get("games_lineups"))
+    ex = dict(
+        pases_90=p90(a, "passes_total", mins),
+        pct_duelos=_ratio(a, "duels_won", "duels_total", 20),
+        pct_regate=_ratio(a, "dribbles_success", "dribbles_attempts", 5),
+        precision_remate=_ratio(a, "shots_on", "shots_total", 5),
+        conversion=_ratio(a, "goals_total", "shots_total", 5),
+        faltas_recibidas_90=p90(a, "fouls_drawn", mins),
+        regateado_90=p90(a, "dribbles_past", mins),
+        bloqueos_90=p90(a, "tackles_blocks", mins),
+        titular_pct=round(100 * tit / pj, 1) if pj and tit is not None else None,
+        rating=num(a.get("games_rating")),
+    )
+    return {k: (round(v, 3) if isinstance(v, float) else v) for k, v in ex.items() if v is not None}

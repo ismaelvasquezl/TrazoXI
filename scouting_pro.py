@@ -568,19 +568,33 @@ NOMBRES_EXT = {"argentina": ("Argentina", "ARG"), "brasil": ("Brasil", "BRA"), "
                "ecuador": ("Ecuador", "ECU"), "peru": ("Perú", "PER"), "uruguay": ("Uruguay", "URU"),
                "paraguay": ("Paraguay", "PAR"), "bolivia": ("Bolivia", "BOL"), "venezuela": ("Venezuela", "VEN"),
                "libertadores": ("Libertadores", "LIB"), "sudamericana": ("Sudamericana", "SUD")}
-LIGAS_EXT = {}
-for f in sorted((BASE / "data").glob("mercado_apifootball_*_2026.csv")):
-    liga = f.name[len("mercado_apifootball_"):-len("_2026.csv")]
-    LIGAS_EXT[liga] = NOMBRES_EXT.get(liga, (liga.replace("_", " ").title(), liga[:3].upper()))
+def _con_minutos(liga, anio):
+    return [r for r in apifootball.leer_mercado(liga, anio) if (num(r.get("games_minutes")) or 0) > 0]
+
+
+# temporada por liga: 2026 si trae jugadores con minutos; si no, 2025 (y se rotula con el año). Sin ninguna, no entra.
+LIGAS_EXT, ANIO_EXT = {}, {}
+for f in sorted((BASE / "data").glob("mercado_apifootball_*_20*.csv")):
+    liga = f.stem[len("mercado_apifootball_"):].rsplit("_", 1)[0]
+    if liga in LIGAS_EXT:
+        continue
+    anio = next((y for y in (2026, 2025) if _con_minutos(liga, y)), None)
+    if anio is None:
+        print(f"mercado externo: {liga} sin jugadores con minutos (API-Football no trae estadísticas de jugador)")
+        continue
+    nombre, sigla = NOMBRES_EXT.get(liga, (liga.replace("_", " ").title(), liga[:3].upper()))
+    LIGAS_EXT[liga] = (nombre if anio == 2026 else f"{nombre} {anio}", sigla)
+    ANIO_EXT[liga] = anio
 # primero las ligas (alfabético), después las copas
 LIGAS_EXT = dict(sorted(LIGAS_EXT.items(), key=lambda kv: (kv[0] in ("libertadores", "sudamericana"), kv[1][0])))
 EXT = []
+MIN_EXT = 90   # menos de un partido completo no sirve para comparar por 90' (y aliviana la página)
 for liga, (liga_nombre, liga_sigla) in LIGAS_EXT.items():
-    filas = apifootball.leer_mercado(liga, 2026)
+    filas = apifootball.leer_mercado(liga, ANIO_EXT[liga])
     if not filas:
         continue
     prev = {}
-    for r in apifootball.leer_mercado(liga, 2025):
+    for r in apifootball.leer_mercado(liga, ANIO_EXT[liga] - 1):
         t = prev.setdefault(r["apif_jugador_id"], dict(min=0.0, ga=0.0))
         t["min"] += num(r.get("games_minutes")) or 0
         t["ga"] += (num(r.get("goals_total")) or 0) + (num(r.get("goals_assists")) or 0)
@@ -590,7 +604,7 @@ for liga, (liga_nombre, liga_sigla) in LIGAS_EXT.items():
     E = []
     for r in filas:
         mi = num(r.get("games_minutes")) or 0
-        if mi <= 0:
+        if mi < MIN_EXT:
             continue
         lin = LINEA_AF.get((r.get("games_position") or "").lower(), "")
         nac = fecha(r.get("nacimiento") or "")
@@ -600,7 +614,7 @@ for liga, (liga_nombre, liga_sigla) in LIGAS_EXT.items():
                  edad=(HOY.year - nac.year - ((HOY.month, HOY.day) < (nac.month, nac.day))) if nac else None,
                  nac=r.get("nacionalidad") or None, rating=num(r.get("games_rating")),
                  cuota=round(min(1.0, mi / max_eq[r["equipo"]]), 3) if max_eq.get(r["equipo"]) else None,
-                 v=apifootball.metricas_90(r))
+                 v=apifootball.metricas_90(r), ex=apifootball.metricas_extra(r), temporada=ANIO_EXT[liga])
         x["ga90"] = None if mi < MIN_BASE else round(((num(r.get("goals_total")) or 0) + (num(r.get("goals_assists")) or 0)) * 90 / mi, 3)
         t25 = prev.get(r["apif_jugador_id"])
         x["ga25"] = round(t25["ga"] * 90 / t25["min"], 3) if t25 and t25["min"] >= MIN_BASE else None
@@ -621,11 +635,11 @@ for liga, (liga_nombre, liga_sigla) in LIGAS_EXT.items():
                 x["perf"] = round(tot / w, 1)
     for x in E:
         vec = {k: x["v"].get(k) for k in (SIM_GK if x["linea"] == "ARQ" else SIM_METRICAS) if x["v"].get(k) is not None}
-        x["vec"] = {k: round(val_k, 3) for k, val_k in vec.items()}
+        x["vec"] = {k: round(val_k, 2) for k, val_k in vec.items()}
+        x["ex"] = {k: round(v, 2) for k, v in x["ex"].items()}
         x["min_base"] = x["min"]
         del x["v"]
         x.setdefault("perf", None)
-        x["wy"] = {}
     EXT += E
 print("mercado externo:", len(EXT), "jugadores")
 
@@ -650,6 +664,7 @@ for j in J:
         ga25=None if j["ga90_25"] is None else round(j["ga90_25"], 3),
         ga26=None if j["ga90_26"] is None else round(j["ga90_26"], 3),
         vec={k: round(x, 3) for k, x in vec.items()},
+        **({"ex": apifootball.metricas_extra(j["af"])} if j["af"] else {}),
         wy={k: j["v"][k] for k in ("wy_xg_90", "wy_xa_90", "wy_prog_90", "wy_recuperaciones_90") if j["v"].get(k) is not None},
     ))
 
