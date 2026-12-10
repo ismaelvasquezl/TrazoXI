@@ -105,6 +105,28 @@
   .fbar{display:grid;grid-template-columns:120px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:12px}
   .fbar .tr{height:7px;border-radius:4px;background:rgba(255,255,255,.06);overflow:hidden} .fbar .tr i{display:block;height:100%}
   .empty{padding:26px;text-align:center;color:var(--mut)}
+  /* armador */
+  .xi{display:grid;grid-template-columns:300px minmax(0,1fr) 330px;gap:14px;align-items:start}
+  .xi>*{min-width:0}
+  .pitch{position:relative;aspect-ratio:68/100;max-height:78vh;margin:0 auto;border-radius:14px;overflow:hidden;
+    background:repeating-linear-gradient(180deg,#123222 0 10%,#143826 10% 20%);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 0 60px rgba(0,0,0,.45)}
+  .pitch svg.lines{position:absolute;inset:0;width:100%;height:100%}
+  .slot{position:absolute;transform:translate(-50%,-50%);width:92px;text-align:center;cursor:pointer;transition:transform .18s ease}
+  .slot:hover{transform:translate(-50%,-50%) scale(1.06)}
+  .slot .dot{width:42px;height:42px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:15px;
+    background:#0e1319;border:2px dashed rgba(255,255,255,.35);color:var(--mut);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+  .slot.full .dot{border:2px solid var(--lc,var(--gold));background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.18),transparent 60%),#0e1319;color:var(--white)}
+  .slot.on .dot{box-shadow:0 0 0 4px rgba(255,210,31,.45),0 4px 14px rgba(0,0,0,.4)}
+  .slot.lock .dot::after{content:"";position:absolute;margin:-30px 0 0 30px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+  .slot .nm{margin-top:3px;font-size:11.5px;font-weight:700;color:var(--white);text-shadow:0 1px 3px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .slot .rl{font-size:10px;color:#cfe;opacity:.8;text-transform:uppercase;letter-spacing:.5px}
+  .slot .sc2{display:inline-block;font-size:10px;font-weight:800;border-radius:5px;padding:0 4px;background:var(--lc,var(--gold));color:#0a0d11;margin-top:1px}
+  .cand{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:7px 8px;border:1px solid var(--line);border-radius:9px;margin:5px 0;cursor:pointer;transition:border-color .15s,background .15s}
+  .cand:hover{border-color:var(--gold);background:rgba(255,210,31,.05)} .cand.in{border-color:var(--teal)}
+  .cand b{font-size:13px;color:var(--white)} .cand .sub{font-size:11.5px}
+  .prof{display:grid;gap:6px;margin-top:6px}
+  @media(max-width:1200px){.xi{grid-template-columns:minmax(0,1fr) 320px}.xi .xcfg{grid-column:1/-1}}
+  @media(max-width:900px){.xi{grid-template-columns:1fr}.slot{width:70px}.slot .dot{width:34px;height:34px;font-size:13px}.slot .nm{font-size:10.5px}}
   @media(max-width:1100px){.hero{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media(max-width:900px){.grid2,.bus{grid-template-columns:1fr}.bus .side{position:static;max-height:none}h1{font-size:30px}
     .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hin a:not(:last-of-type){display:none}.hin{padding:10px 14px}main{padding:14px 12px 80px}.tabs{top:45px}.fs{grid-template-columns:110px minmax(0,1fr) 46px}}
@@ -123,7 +145,8 @@
 
   <div class="tabs" id="tabs">
     <span class="tab on" data-t="pot" tabindex="0">Potential Score</span>
-    <span class="tab" data-t="bus" tabindex="0">Buscador<span class="nw">nuevo</span></span>
+    <span class="tab" data-t="bus" tabindex="0">Buscador</span>
+    <span class="tab" data-t="xi" tabindex="0">Armador de equipo<span class="nw">nuevo</span></span>
     <span class="tab" data-t="sim" tabindex="0">Jugadores similares</span>
     <span class="tab" data-t="rol" tabindex="0">Radar por rol táctico</span>
     <span class="tab" data-t="inf" tabindex="0">Infravalorados</span>
@@ -257,6 +280,32 @@
     </div>
   </section>
 
+  <!-- 8. ARMADOR -->
+  <section class="pane" id="p-xi">
+    <div class="xi">
+      <aside class="card xcfg">
+        <h3>Idea de juego</h3>
+        <div class="fg"><h4>Formación</h4><div class="row" id="xForm"></div></div>
+        <div class="fg"><h4>Estrategia</h4><div class="row" id="xEst"></div><div class="foot" id="xEstD"></div></div>
+        <div class="fg"><h4>De dónde salen los jugadores <a id="xLigAll">Todas</a></h4><div class="row" id="xLig"></div></div>
+        <div class="fg"><h4>Condiciones</h4>
+          <div class="rng"><label for="xEdad">Edad máxima</label><output id="oxEdad"></output><input type="range" id="xEdad" min="17" max="40" value="40"></div>
+          <div class="rng"><label for="xMin">Minutos mínimos</label><output id="oxMin"></output><input type="range" id="xMin" min="270" max="2700" step="90" value="900"></div>
+          <div class="row" style="margin-top:6px"><span class="chip" id="xCoq">Base: plantel de Coquimbo</span><span class="chip" id="xNoCoq">Solo refuerzos (sin Coquimbo)</span></div></div>
+        <div class="row" style="margin-top:12px"><button class="pri" id="xSug">Sugerir XI</button><button class="gh" id="xVac">Vaciar</button><button class="gh" id="xGuar">Guardar</button></div>
+        <div class="foot" id="xMsg">Clic en un puesto de la cancha para ver candidatos. Clic en un candidato para ponerlo. Doble clic en un jugador de la cancha lo fija (no se cambia al volver a sugerir).</div>
+      </aside>
+      <div class="card" style="padding:12px"><div class="pitch" id="xPitch"></div></div>
+      <aside>
+        <div class="card" id="xCand"><h3 id="xCandT">Candidatos</h3><div class="sub">Elige un puesto en la cancha.</div></div>
+        <div class="card"><h3>Perfil del equipo</h3><div class="prof" id="xProf"></div><div class="foot" id="xRes"></div></div>
+      </aside>
+    </div>
+    <div class="card"><div class="sub"><b>Cómo se elige</b>: cada puesto tiene un perfil de métricas (por ejemplo, el lateral pesa entradas, intercepciones, pases clave y veces regateado). La estrategia sube o baja el peso de grupos de métricas
+      (posesión sube % de pase y pases /90; presión alta sube entradas, intercepciones y duelos). Nota de encaje = promedio ponderado de los percentiles del jugador en su competición y línea [INFERENCIA].
+      Los percentiles de ligas distintas no son de la misma vara: un 80 en Paraguay no equivale a un 80 en Brasil.</div></div>
+  </section>
+
   <!-- 5. ALERTAS -->
   <section class="pane" id="p-al">
     <div class="card"><div class="row" id="altipos"></div><div class="row" style="margin-top:8px"><select id="alclub"><option value="">Todos los clubes</option></select></div>
@@ -388,7 +437,7 @@
     h+=fila('Edad',a.edad,b.edad,v=>v??'—',-1)+fila('Minutos',a.min,b.min,v=>v??'—')+fila('Cuota de minutos',a.cuota,b.cuota,pc)
       +fila('Potential',a.pot,b.pot,f1)+fila('performance_index',a.perf,b.perf,f1)+fila('Valor de mercado (€)',a.valor,b.valor,v=>v==null?'sin dato':v.toLocaleString('es-CL'),-1);
     ks.forEach(k=>h+=fila(MET[k]||k,a.vec[k],b.vec[k],f2,(k==='faltas_90'||k==='goles_recibidos_90')?-1:1));
-    ['wy_xg_90','wy_xa_90','wy_prog_90'].forEach(k=>{if(a.wy[k]!=null||b.wy[k]!=null)h+=fila(k.replace('wy_','Wyscout ').replace('_90','/90'),a.wy[k],b.wy[k]);});
+    ['wy_xg_90','wy_xa_90','wy_prog_90'].forEach(k=>{if((a.wy||{})[k]!=null||(b.wy||{})[k]!=null)h+=fila(k.replace("wy_","Wyscout ").replace("_90","/90"),(a.wy||{})[k],(b.wy||{})[k]);});
     $('tcmp').innerHTML=h;
   }
   const coq=conVec.filter(j=>j.eq==='Coquimbo Unido'&&j.pot!=null).sort((a,b)=>b.pot-a.pot)[0]||conVec[0];
@@ -477,21 +526,30 @@
   }
   ['infclub','inflin','infedad','infpres'].forEach(id=>$(id).oninput=renderInf);renderInf();
 
+  /* ---------- percentiles compartidos (Buscador y Armador) ---------- */
+  Object.assign(MET,{pases_90:'Pases /90',pct_duelos:'% duelos ganados',pct_regate:'% regates exitosos',precision_remate:'% remates al arco',
+    conversion:'% conversión (goles/remates)',faltas_recibidas_90:'Faltas recibidas /90',regateado_90:'Veces regateado /90',bloqueos_90:'Bloqueos /90',
+    titular_pct:'% partidos de titular',rating:'Rating API-Football'});
+  const COPA=j=>/Libertadores|Sudamericana/.test(LIGA(j));
+  const MINS=j=>j.min_base??j.min??0;
+  const GRUPOS=[['Ataque',['goles_90','tiros_90','tiros_arco_90','conversion','precision_remate']],
+    ['Creación',['asist_90','pases_clave_90','regates_90','pct_regate','faltas_recibidas_90']],
+    ['Posesión',['pase_pct','pases_90']],
+    ['Defensa',['entradas_90','intercepciones_90','bloqueos_90','duelos_90','pct_duelos','regateado_90','faltas_90']],
+    ['Arquero',['atajadas_90','pct_atajadas','goles_recibidos_90']],['Regularidad',['titular_pct','rating']]];
+  const INV=new Set(['faltas_90','goles_recibidos_90','regateado_90']);
+  const KS=GRUPOS.flatMap(g=>g[1]);
+  const VAL=(j,k)=>j.vec[k]??(j.ex||{})[k];
+  const P=conVec.concat(extVec);
+  // percentiles dentro de competición + línea (pool: >=450', copas >=270')
+  {const grp={};P.forEach(j=>{(grp[LIGA(j)+'|'+j.linea]=grp[LIGA(j)+'|'+j.linea]||[]).push(j);});
+   Object.values(grp).forEach(G=>{const base=G.filter(j=>MINS(j)>=(COPA(j)?270:450));
+     KS.forEach(k=>{const v=base.map(j=>VAL(j,k)).filter(x=>x!=null).sort((a,b)=>a-b);if(v.length<5)return;
+       G.forEach(j=>{const x=VAL(j,k);if(x==null)return;let lo=0,eq=0;for(const y of v){if(y<x)lo++;else if(y===x)eq++;else break;}
+         let pc=100*(lo+eq/2)/v.length;if(INV.has(k))pc=100-pc;(j._p=j._p||{})[k]=Math.round(pc);});});});}
+
   /* ---------- 7. Buscador avanzado ---------- */
   (function(){
-    const COPA=j=>/Libertadores|Sudamericana/.test(LIGA(j));
-    const MINS=j=>j.min_base??j.min??0;
-    const GRUPOS=[['Ataque',['goles_90','tiros_90','tiros_arco_90']],['Creación',['asist_90','pases_clave_90','regates_90','pase_pct']],
-      ['Defensa',['entradas_90','intercepciones_90','duelos_90','faltas_90']],['Arquero',['atajadas_90','pct_atajadas','goles_recibidos_90']]];
-    const INV=new Set(['faltas_90','goles_recibidos_90']);
-    const KS=GRUPOS.flatMap(g=>g[1]);
-    const P=conVec.concat(extVec);
-    // percentiles dentro de competición + línea (pool: >=450', copas >=270')
-    const grp={};P.forEach(j=>{(grp[LIGA(j)+'|'+j.linea]=grp[LIGA(j)+'|'+j.linea]||[]).push(j);});
-    Object.values(grp).forEach(G=>{const base=G.filter(j=>MINS(j)>=(COPA(j)?270:450));
-      KS.forEach(k=>{const v=base.map(j=>j.vec[k]).filter(x=>x!=null).sort((a,b)=>a-b);if(v.length<5)return;
-        G.forEach(j=>{const x=j.vec[k];if(x==null)return;let lo=0,eq=0;for(const y of v){if(y<x)lo++;else if(y===x)eq++;else break;}
-          let pc=100*(lo+eq/2)/v.length;if(INV.has(k))pc=100-pc;(j._p=j._p||{})[k]=Math.round(pc);});});});
     const LIGS=['Chile',...ligasExt];
     const st2={lig:new Set(LIGS),lin:new Set(['ARQ','DEF','MED','DEL']),thr:{},noCoq:false,tend:false,sel:null,ord:'enc'};
     const PRES=[
@@ -615,6 +673,132 @@
       const blob=new Blob(['﻿'+cab.join(',')+'\n'+rows.join('\n')],{type:'text/csv;charset=utf-8'});
       const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='trazoxi_busqueda'+(act.length?'_'+act.length+'umbrales':'')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
     go();
+  })();
+
+  /* ---------- 8. Armador de equipo ---------- */
+  (function(){
+    // perfil por rol: métrica -> peso (percentiles 0-100 en su competición y línea)
+    const ROLES={
+      ARQ:{n:'Arquero',lin:['ARQ'],pos:['GK'],w:{pct_atajadas:.4,atajadas_90:.25,goles_recibidos_90:.2,pase_pct:.15}},
+      DFC:{n:'Central',lin:['DEF'],pos:['CB'],w:{duelos_90:.18,pct_duelos:.18,intercepciones_90:.16,bloqueos_90:.1,entradas_90:.1,pase_pct:.12,regateado_90:.08,faltas_90:.08}},
+      LD:{n:'Lateral der.',lin:['DEF'],pos:['RB'],w:{entradas_90:.14,intercepciones_90:.14,pct_duelos:.1,regateado_90:.12,pases_clave_90:.16,asist_90:.1,regates_90:.1,pases_90:.14}},
+      LI:{n:'Lateral izq.',lin:['DEF'],pos:['LB'],w:{entradas_90:.14,intercepciones_90:.14,pct_duelos:.1,regateado_90:.12,pases_clave_90:.16,asist_90:.1,regates_90:.1,pases_90:.14}},
+      CAD:{n:'Carrilero der.',lin:['DEF','MED'],pos:['RB','RW'],w:{pases_clave_90:.18,asist_90:.12,regates_90:.16,faltas_recibidas_90:.08,entradas_90:.14,intercepciones_90:.12,pases_90:.1,pct_duelos:.1}},
+      CAI:{n:'Carrilero izq.',lin:['DEF','MED'],pos:['LB','LW'],w:{pases_clave_90:.18,asist_90:.12,regates_90:.16,faltas_recibidas_90:.08,entradas_90:.14,intercepciones_90:.12,pases_90:.1,pct_duelos:.1}},
+      MCD:{n:'Contención',lin:['MED','DEF'],pos:['DM'],w:{intercepciones_90:.2,entradas_90:.18,pct_duelos:.14,pase_pct:.18,pases_90:.15,faltas_90:.08,bloqueos_90:.07}},
+      MC:{n:'Interior',lin:['MED'],pos:['CM','DM','AM'],w:{pases_90:.17,pase_pct:.15,pases_clave_90:.17,duelos_90:.1,intercepciones_90:.1,regates_90:.1,asist_90:.1,tiros_arco_90:.11}},
+      MCO:{n:'Enganche',lin:['MED','DEL'],pos:['AM','SS'],w:{pases_clave_90:.28,asist_90:.18,regates_90:.14,tiros_arco_90:.14,goles_90:.12,faltas_recibidas_90:.14}},
+      ED:{n:'Extremo der.',lin:['DEL','MED'],pos:['RW'],w:{regates_90:.22,pct_regate:.08,pases_clave_90:.18,asist_90:.14,goles_90:.14,tiros_arco_90:.1,faltas_recibidas_90:.14}},
+      EI:{n:'Extremo izq.',lin:['DEL','MED'],pos:['LW'],w:{regates_90:.22,pct_regate:.08,pases_clave_90:.18,asist_90:.14,goles_90:.14,tiros_arco_90:.1,faltas_recibidas_90:.14}},
+      DC:{n:'Centrodelantero',lin:['DEL'],pos:['CF','SS'],w:{goles_90:.3,tiros_arco_90:.18,conversion:.16,precision_remate:.08,duelos_90:.1,asist_90:.08,faltas_recibidas_90:.1}}};
+    const ABR={ARQ:'ARQ',DFC:'DFC',LD:'LD',LI:'LI',CAD:'CD',CAI:'CI',MCD:'MCD',MC:'MC',MCO:'MCO',ED:'ED',EI:'EI',DC:'DC'};
+    const FORM={
+      '4-3-3':[['ARQ',50,91],['LI',14,71],['DFC',37,76],['DFC',63,76],['LD',86,71],['MC',28,50],['MCD',50,57],['MC',72,50],['EI',17,26],['DC',50,17],['ED',83,26]],
+      '4-4-2':[['ARQ',50,91],['LI',14,71],['DFC',37,76],['DFC',63,76],['LD',86,71],['EI',14,45],['MC',38,52],['MCD',62,52],['ED',86,45],['DC',38,20],['DC',62,20]],
+      '4-2-3-1':[['ARQ',50,91],['LI',14,71],['DFC',37,76],['DFC',63,76],['LD',86,71],['MCD',37,57],['MC',63,57],['EI',16,33],['MCO',50,36],['ED',84,33],['DC',50,15]],
+      '3-5-2':[['ARQ',50,91],['DFC',26,75],['DFC',50,78],['DFC',74,75],['CAI',10,49],['MC',31,52],['MCD',50,59],['MC',69,52],['CAD',90,49],['DC',38,20],['DC',62,20]],
+      '3-4-3':[['ARQ',50,91],['DFC',26,75],['DFC',50,78],['DFC',74,75],['CAI',11,51],['MCD',38,55],['MC',62,55],['CAD',89,51],['EI',19,26],['DC',50,17],['ED',81,26]],
+      '5-3-2':[['ARQ',50,91],['CAI',9,64],['DFC',30,76],['DFC',50,79],['DFC',70,76],['CAD',91,64],['MC',29,49],['MCD',50,56],['MC',71,49],['DC',38,20],['DC',62,20]]};
+    // estrategia: multiplicadores por métrica (1 = neutro)
+    const EST={
+      'Equilibrada':{d:'Sin sesgo: el perfil base de cada puesto.',m:{}},
+      'Posesión':{d:'Tener la pelota: sube % de pase, volumen de pases y pases clave; baja el peso del remate.',m:{pase_pct:1.7,pases_90:1.7,pases_clave_90:1.25,tiros_90:.8,tiros_arco_90:.85,regateado_90:1.2}},
+      'Presión alta':{d:'Recuperar arriba: sube entradas, intercepciones y duelos en todos los puestos, también en los de ataque.',m:{entradas_90:1.7,intercepciones_90:1.6,duelos_90:1.5,pct_duelos:1.4,faltas_90:.7}},
+      'Transiciones':{d:'Atacar rápido tras recuperar: sube regates, faltas recibidas, goles y conversión; baja el volumen de pase.',m:{regates_90:1.6,pct_regate:1.3,faltas_recibidas_90:1.4,goles_90:1.3,conversion:1.4,pases_90:.6,intercepciones_90:1.2}},
+      'Bloque bajo':{d:'Defender cerca del área y salir directo: sube bloqueos, % duelos, intercepciones y conversión; baja el % de pase.',m:{bloqueos_90:1.8,pct_duelos:1.5,intercepciones_90:1.3,regateado_90:1.4,conversion:1.4,pase_pct:.6,pases_90:.6}}};
+    // en presión alta los delanteros también cuentan sus métricas defensivas
+    const EXTRA_EST={'Presión alta':{entradas_90:.12,intercepciones_90:.08,duelos_90:.1}};
+    const LIGS=['Chile',...ligasExt];
+    const xs={form:'4-3-3',est:'Equilibrada',lig:new Set(['Chile']),coq:false,noCoq:false,xi:[],lock:new Set(),slot:null};
+    try{const g=JSON.parse(localStorage.getItem('trazoxi_xi')||'null');if(g&&FORM[g.form]){xs.form=g.form;xs.est=EST[g.est]?g.est:xs.est;xs.xi=g.xi.map(id=>BYID[id]?id:null);xs.lock=new Set((g.lock||[]).filter(id=>BYID[id]));
+      if(g.lig)xs.lig=new Set(g.lig.filter(l=>LIGS.includes(l)));if(!xs.lig.size)xs.lig.add('Chile');}}catch(e){}
+    const chipRow=(id,arr,on,cb)=>{$(id).innerHTML=arr.map(v=>`<span class="chip ${on(v)?'on':''}" data-v="${esc(v)}" tabindex="0">${esc(v)}</span>`).join('');
+      $(id).querySelectorAll('.chip').forEach(c=>{c.onclick=()=>cb(c.dataset.v);c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click();}};});};
+    function cfg(){
+      chipRow('xForm',Object.keys(FORM),v=>v===xs.form,v=>{const prev=FORM[xs.form];xs.form=v;
+        // conservar jugadores cuyo rol existe en la nueva formación
+        const nuevo=FORM[v].map(()=>null),usados=new Set();
+        FORM[v].forEach(([r],i)=>{const k=prev.findIndex(([r2],k2)=>r2===r&&xs.xi[k2]&&!usados.has(k2));if(k>=0){nuevo[i]=xs.xi[k];usados.add(k);}});
+        xs.xi=nuevo;xs.slot=null;cfg();draw();});
+      chipRow('xEst',Object.keys(EST),v=>v===xs.est,v=>{xs.est=v;cfg();draw();});
+      $('xEstD').textContent=EST[xs.est].d;
+      $('xLig').innerHTML=LIGS.map(l=>{const j=P.find(x=>LIGA(x)===l);return `<span class="chip ${xs.lig.has(l)?'on':''}" data-v="${esc(l)}" style="--lc:${j?colL(j):'#aab8c4'}" tabindex="0"><span class="dot"></span>${esc(l)}</span>`;}).join('');
+      $('xLig').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const l=c.dataset.v;xs.lig.has(l)?xs.lig.delete(l):xs.lig.add(l);if(!xs.lig.size)xs.lig.add('Chile');cfg();draw();});
+      $('xCoq').classList.toggle('on',xs.coq);$('xNoCoq').classList.toggle('on',xs.noCoq);
+      $('oxEdad').textContent=$('xEdad').value;$('oxMin').textContent=$('xMin').value+"'";
+    }
+    $('xLigAll').onclick=()=>{xs.lig=new Set(xs.lig.size===LIGS.length?['Chile']:LIGS);cfg();draw();};
+    $('xCoq').onclick=()=>{xs.coq=!xs.coq;if(xs.coq)xs.noCoq=false;cfg();draw();};
+    $('xNoCoq').onclick=()=>{xs.noCoq=!xs.noCoq;if(xs.noCoq)xs.coq=false;cfg();draw();};
+    ['xEdad','xMin'].forEach(id=>$(id).oninput=()=>{cfg();if(xs.slot!=null)cands();});
+    const pesos=rol=>{const w={...ROLES[rol].w},m=EST[xs.est].m;
+      if(EXTRA_EST[xs.est]&&['DC','ED','EI','MCO'].includes(rol))Object.entries(EXTRA_EST[xs.est]).forEach(([k,v])=>w[k]=(w[k]||0)+v);
+      Object.keys(w).forEach(k=>w[k]*=(m[k]??1));return w;};
+    function nota(j,rol){if(!j||!j._p)return null;const w=pesos(rol);let t=0,s=0,cov=0,tot=0;
+      Object.entries(w).forEach(([k,v])=>{tot+=v;const p=j._p[k];if(p==null)return;t+=v*p;s+=v;cov+=v;});
+      if(!s||cov/tot<.6)return null;let n=t/s;
+      if(!j.liga&&j.pos&&ROLES[rol].pos.includes(j.pos))n+=4; // puesto exacto conocido (Chile)
+      if(!j.liga&&j.pos&&['LB','LW'].includes(j.pos)&&['LD','ED','CAD'].includes(rol))n-=6;
+      if(!j.liga&&j.pos&&['RB','RW'].includes(j.pos)&&['LI','EI','CAI'].includes(rol))n-=6;
+      return Math.max(0,Math.min(100,n));}
+    function pool(rol){const emax=+$('xEdad').value,mn=+$('xMin').value;
+      return P.filter(j=>ROLES[rol].lin.includes(j.linea)&&(xs.coq?j.eq==='Coquimbo Unido':xs.lig.has(LIGA(j)))&&(!xs.noCoq||j.eq!=='Coquimbo Unido')
+        &&(j.edad==null||j.edad<=emax)&&MINS(j)>=(COPA(j)?Math.min(mn,270):mn));}
+    const PK=j=>(NOM(j)+'|'+j.eq).toLowerCase(); // misma persona en liga y copa
+    function sugerir(){const F=FORM[xs.form],usados=new Set(xs.xi.filter((id,i)=>id&&xs.lock.has(id)).map(id=>PK(BYID[id])));
+      const nuevo=F.map((_,i)=>xs.lock.has(xs.xi[i])?xs.xi[i]:null);
+      // orden: puestos con menos candidatos buenos primero
+      const orden=F.map((f,i)=>i).filter(i=>!nuevo[i]).sort((a,b)=>pool(F[a][0]).length-pool(F[b][0]).length);
+      orden.forEach(i=>{const rol=F[i][0];let best=null,bn=-1;
+        pool(rol).forEach(j=>{if(usados.has(PK(j)))return;const n=nota(j,rol);if(n!=null&&n>bn){bn=n;best=j;}});
+        if(best){nuevo[i]=best.id;usados.add(PK(best));}});
+      xs.xi=nuevo;const vac=nuevo.filter(x=>!x).length;
+      $('xMsg').textContent=vac?`${vac} puesto(s) sin candidato con estos filtros: suma competiciones o baja los minutos.`:'XI sugerido. Clic en un puesto para ver alternativas; doble clic para fijar a un jugador.';
+      draw();}
+    $('xSug').onclick=sugerir;
+    $('xVac').onclick=()=>{xs.xi=FORM[xs.form].map((_,i)=>xs.lock.has(xs.xi[i])?xs.xi[i]:null);draw();};
+    $('xGuar').onclick=()=>{localStorage.setItem('trazoxi_xi',JSON.stringify({form:xs.form,est:xs.est,xi:xs.xi,lock:[...xs.lock],lig:[...xs.lig]}));$('xMsg').textContent='Equipo guardado en este navegador.';};
+    function cands(){const i=xs.slot;if(i==null)return;const [rol]=FORM[xs.form][i];
+      const cur=xs.xi[i],vis=new Set(),enXI=new Set(xs.xi.filter((id,k)=>id&&k!==i).map(id=>PK(BYID[id])));
+      const L=pool(rol).map(j=>({j,n:nota(j,rol)})).filter(x=>x.n!=null).sort((a,b)=>b.n-a.n)
+        .filter(({j})=>{const k=PK(j);if(vis.has(k))return false;vis.add(k);return true;}).slice(0,14);
+      $('xCand').innerHTML=`<h3>${ROLES[rol].n} · ${xs.est}</h3><div class="sub" style="margin-bottom:6px">Pesa: ${Object.entries(pesos(rol)).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k])=>esc(MET[k]||k)).join(', ')}.</div>`+
+        (L.length?L.map(({j,n})=>`<div class="cand ${cur===j.id?'in':''}" data-id="${j.id}"><b>${esc(NOM(j))}</b><span class="sc2" style="--lc:${colL(j)};display:inline-block;font-size:11px;font-weight:800;border-radius:5px;padding:0 5px;background:${colL(j)};color:#0a0d11">${Math.round(n)}</span>
+          <span class="sub">${esc(j.eq)} · ${SIG(j)} · ${j.pos||j.linea} · ${j.edad??'—'} años · ${Math.round(MINS(j))}'</span><span class="sub">${enXI.has(PK(j))?'ya está en el XI':''}</span></div>`).join('')
+          :'<div class="empty">Sin candidatos con estos filtros.</div>')+
+        (cur?`<div class="row" style="margin-top:8px"><button class="gh" id="xQuitar">Quitar del puesto</button><button class="gh" id="xVerSim">Ver similares</button></div>`:'');
+      $('xCand').querySelectorAll('.cand').forEach(c=>c.onclick=()=>{const id=c.dataset.id,k=xs.xi.findIndex(x=>x&&PK(BYID[x])===PK(BYID[id]));if(k>=0&&k!==i)xs.xi[k]=xs.xi[i]; xs.xi[i]=id;draw();});
+      if(cur){$('xQuitar').onclick=()=>{xs.lock.delete(cur);xs.xi[i]=null;draw();};
+        $('xVerSim').onclick=()=>{const j=BYID[cur];if(!j.liga)fijarRef(cur);else{st.ref=cur;st.cmp=null;if(!st.ext){st.ext=true;$('cExt').classList.add('on');}}
+          document.querySelector('.tab[data-t="sim"]').click();renderSim();window.scrollTo({top:0,behavior:'smooth'});};}}
+    function draw(){const F=FORM[xs.form];if(xs.xi.length!==F.length)xs.xi=F.map((_,i)=>xs.xi[i]||null);
+      let h=`<svg class="lines" viewBox="0 0 68 100" preserveAspectRatio="none"><g fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".35">
+        <rect x="2" y="2" width="64" height="96"/><line x1="2" y1="50" x2="66" y2="50"/><circle cx="34" cy="50" r="7.5"/>
+        <rect x="15" y="2" width="38" height="14"/><rect x="25" y="2" width="18" height="5"/><rect x="15" y="84" width="38" height="14"/><rect x="25" y="93" width="18" height="5"/>
+        <path d="M27 16 A8 8 0 0 0 41 16"/><path d="M27 84 A8 8 0 0 1 41 84"/></g><circle cx="34" cy="50" r=".6" fill="rgba(255,255,255,.4)"/></svg>`;
+      F.forEach(([rol,x,y],i)=>{const j=BYID[xs.xi[i]],n=j?nota(j,rol):null;
+        h+=`<div class="slot ${j?'full':''} ${xs.slot===i?'on':''} ${j&&xs.lock.has(j.id)?'lock':''}" data-i="${i}" style="left:${x}%;top:${y}%;${j?'--lc:'+colL(j):''}" tabindex="0" title="${j?esc(j.n||NOM(j))+' · '+esc(j.eq):ROLES[rol].n}">
+          <div class="dot">${j?(n==null?'—':Math.round(n)):ABR[rol]}</div><div class="nm">${j?esc(NOM(j)):'&nbsp;'}</div>
+          <div class="rl">${j?`<span class="sc2">${SIG(j)}</span> `:''}${ABR[rol]}</div></div>`;});
+      $('xPitch').innerHTML=h;
+      $('xPitch').querySelectorAll('.slot').forEach(sl=>{const i=+sl.dataset.i;
+        sl.onclick=()=>{xs.slot=i;draw();cands();};
+        sl.ondblclick=()=>{const id=xs.xi[i];if(!id)return;xs.lock.has(id)?xs.lock.delete(id):xs.lock.add(id);draw();};
+        sl.onkeydown=e=>{if(e.key==='Enter'){sl.click();}};});
+      perfil();if(xs.slot!=null)cands();}
+    function perfil(){const J11=xs.xi.map(id=>BYID[id]).filter(Boolean);
+      const DIM=[['Ataque',['goles_90','tiros_arco_90','conversion']],['Creación',['pases_clave_90','asist_90','regates_90']],['Posesión',['pase_pct','pases_90']],
+        ['Defensa',['intercepciones_90','entradas_90','pct_duelos']],['Duelo físico',['duelos_90','bloqueos_90']]];
+      const campo=J11.filter(j=>j.linea!=='ARQ');
+      $('xProf').innerHTML=J11.length?DIM.map(([n,ks])=>{const v=campo.flatMap(j=>ks.map(k=>j._p&&j._p[k]).filter(x=>x!=null));const m=v.length?v.reduce((a,b)=>a+b,0)/v.length:null;
+        const c=m==null?'#5b6772':m>=65?'var(--green)':m>=50?'var(--gold)':m>=35?'var(--amber)':'var(--red)';
+        return `<div class="fbar"><span>${n}</span><span class="tr"><i style="width:${m??0}%;background:${c}"></i></span><b class="n">${m==null?'—':Math.round(m)}</b></div>`;}).join('')
+        :'<div class="sub">Arma o sugiere un XI para ver su perfil.</div>';
+      const notas=xs.xi.map((id,i)=>id?nota(BYID[id],FORM[xs.form][i][0]):null).filter(x=>x!=null);
+      const edades=J11.map(j=>j.edad).filter(x=>x!=null);const ligs={};J11.forEach(j=>ligs[LIGA(j)]=(ligs[LIGA(j)]||0)+1);
+      $('xRes').innerHTML=J11.length?`${J11.length}/11 jugadores · encaje medio <b>${notas.length?Math.round(notas.reduce((a,b)=>a+b,0)/notas.length):'—'}</b> · edad media <b>${edades.length?(edades.reduce((a,b)=>a+b,0)/edades.length).toFixed(1):'—'}</b><br>`+
+        Object.entries(ligs).map(([l,n])=>`${esc(l)}: ${n}`).join(' · ')+`<br>Perfil = promedio de percentiles de los 10 de campo [INFERENCIA].`:'';}
+    cfg();draw();
   })();
 
   /* ---------- 5. Alertas ---------- */
