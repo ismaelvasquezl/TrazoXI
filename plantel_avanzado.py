@@ -12,29 +12,16 @@ import json, statistics
 from pathlib import Path
 BASE = Path(__file__).resolve().parent  # ruta relativa al script (blindaje de ruta)
 
-# CFDB player_season_stats (Primera 2026). min=minutos; duels=duelos ganados (totales).
-# campos: short,pos,line,MP,min,G,A,rating,passpct,KP,shots,SoT,bigch,tk,intc,duels,drib,fouls,yc,rc
-P = [
- ("D. Sánchez","GK","GK",19,1710,0,0,6.82,63.64,0,0,0,0,1,0,8,3,1,2,1),
- ("Gazzolo","CB","DEF",19,1620,0,0,6.89,80.42,4,4,0,0,34,20,95,3,14,5,1),
- ("M. Fernández","CB","DEF",15,1190,1,0,6.79,84.63,1,4,2,0,20,21,81,1,17,6,2),
- ("Cornejo","LB","DEF",19,1487,0,7,7.27,68.90,34,10,2,9,19,25,65,3,8,3,1),
- ("Salinas","RB","DEF",19,1581,0,2,7.06,74.84,14,24,9,4,18,31,109,17,22,5,1),
- ("Cabrera","LB","DEF",19,646,0,1,6.65,71.43,8,2,0,3,8,5,18,2,5,3,0),
- ("Galani","DM","MID",18,1469,1,0,6.86,83.24,10,10,3,1,34,12,74,4,12,5,0),
- ("Camargo","DM","MID",22,1489,4,0,7.00,83.08,3,20,9,0,36,18,70,0,18,3,0),
- ("S. Cordero","DM","MID",19,666,0,0,6.59,79.43,4,9,2,0,15,8,31,4,5,4,0),
- ("Vadalá","AM","MID",19,990,3,0,6.68,75.33,14,15,6,1,12,1,28,8,7,2,0),
- ("P. Rodríguez","AM","MID",14,680,3,1,6.59,80.92,1,6,2,0,16,2,39,6,11,2,0),
- ("Zavala","RW","FWD",15,915,2,3,6.83,70.04,19,12,4,3,8,2,27,13,6,5,0),
- ("Azócar","RW","FWD",19,561,2,1,6.93,71.52,10,13,5,3,11,8,37,9,7,1,0),
- ("Riveros","RW","FWD",19,1023,2,3,6.77,72.07,12,21,7,1,9,4,39,10,11,1,1),
- ("Chandía","LW","FWD",21,874,1,3,6.57,77.06,9,18,4,4,8,4,17,3,11,0,0),
- ("Johansen","CF","FWD",22,1317,7,0,6.85,65.97,17,30,12,3,8,1,56,3,11,1,0),
- ("Pratto","CF","FWD",17,476,2,0,6.71,58.70,4,11,5,0,5,2,34,3,5,0,0),
-]
-keys=["short","pos","line","MP","min","G","A","rating","passpct","KP","shots","SoT","bigch","tk","intc","duels","drib","fouls","yc","rc"]
-rows=[dict(zip(keys,r)) for r in P]
+from datos import jugadores
+
+# Datos: data/jugadores_temporada.csv (CFDB player_season_stats, Primera 2026), solo Coquimbo Unido.
+# duels=duelos ganados (totales).
+rows=[dict(short=r["jugador"],pos=r["pos"],line=r["linea"],MP=r["pj"],min=r["min"],G=r["goles"],A=r["asist"],
+           rating=r["rating"],passpct=r["pase_pct"],KP=r["pases_clave"],shots=r["tiros"],SoT=r["tiros_arco"],
+           bigch=r["big_chances"],tk=r["entradas"],intc=r["intercepciones"],duels=r["duelos_ganados"],
+           drib=r["regates"],fouls=r["faltas"],yc=r["amarillas"],rc=r["rojas"],
+           saves=r["atajadas"],gc=r["goles_recibidos"],full=r["nombre_completo"])
+      for r in jugadores(["Coquimbo Unido"])]
 gk=[r for r in rows if r["line"]=="GK"][0]
 out=[r for r in rows if r["line"]!="GK"]   # jugadores de campo
 
@@ -110,9 +97,9 @@ insights=[
  "Disciplina como fuga de puntos: agresividad alta = 8 rojas de equipo (Fernández 2, y varias más). Es la mejora entrenable de mayor impacto inmediato.",
 ]
 
-arquero=dict(nombre="Diego Sánchez", min=gk["min"], MP=gk["MP"], rating=gk["rating"],
-             saves=gk["saves_"] if "saves_" in gk else 37, gc=18,
-             savepct=round(37/(37+18)*100,1), pass_pct=gk["passpct"],
+arquero=dict(nombre=gk["full"] or gk["short"], min=gk["min"], MP=gk["MP"], rating=gk["rating"],
+             saves=gk["saves"], gc=gk["gc"],
+             savepct=round(gk["saves"]/(gk["saves"]+gk["gc"])*100,1), pass_pct=gk["passpct"],
              lectura="Diego Sánchez sostiene: 37 atajadas y 67% de paradas sobre tiros al arco recibidos (rating 6,82). Aporta poco en salida de pie (63,6% de acierto), coherente con un equipo que juega directo. Es un seguro, no un iniciador de juego.")
 
 PLANTEL=dict(

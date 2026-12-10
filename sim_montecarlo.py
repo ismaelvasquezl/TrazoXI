@@ -22,15 +22,10 @@ TOTAL_FECHAS = 30
 HFA = 1.20
 RELEGA = 2; COPA_LIB = 4; COPA_TOT = 8
 
-# ---- Tabla actual CFDB (DATO): nombre, PJ, pts, GF, GA ----
-TB = [  # CFDB league_standings 13-10-2026
- ("Colo-Colo",24,54,50,27),("U. de Chile",24,45,41,19),("U. Católica",23,42,50,33),
- ("Everton",24,39,40,27),("Palestino",24,37,38,35),("D. Limache",24,34,45,37),
- ("Huachipato",24,34,34,39),("Coquimbo Unido",24,32,36,34),("D. Concepción",24,32,26,27),
- ("Ñublense",24,32,28,37),("La Serena",24,30,36,41),("Audax Italiano",23,28,26,31),
- ("O'Higgins",24,27,28,38),("Cobresal",24,25,35,45),("U. de Concepción",24,23,18,40),
- ("U. La Calera",24,18,20,41),
-]
+from datos import tabla, forma, h2h, equipos_info, calendario
+
+# ---- Tabla actual CFDB (DATO): nombre, PJ, pts, GF, GA  (data/equipos_tabla.csv) ----
+TB=[(r["equipo"],r["pj"],r["pts"],r["gf"],r["ga"]) for r in tabla()]
 teams=[t[0] for t in TB]
 pj={t[0]:t[1] for t in TB}; pts0={t[0]:t[2] for t in TB}
 gf0={t[0]:t[3] for t in TB}; ga0={t[0]:t[4] for t in TB}
@@ -44,16 +39,13 @@ def lam(team,opp,is_home):
 
 # ---- Fixture REAL de Coquimbo (calendario oficial; H=local, A=visita) ----
 COQ="Coquimbo Unido"
-COQ_FIX=[
- dict(date="2026-10-25", opp="Ñublense",       ven="A", comp="LIG"),
- dict(date="2026-10-31", opp="U. La Calera",   ven="H", comp="LIG"),  # fecha/hora CFDB fixture 245929 (21:00)
- dict(date="2026-11-08", opp="Audax Italiano", ven="A", comp="LIG"),
- dict(date="2026-11-22", opp="Everton",        ven="H", comp="LIG"),
- dict(date="2026-11-29", opp="D. Limache",     ven="H", comp="LIG"),
- dict(date="2026-12-06", opp="O'Higgins",      ven="A", comp="LIG"),
-]
-COPA=[dict(date="2026-09-22",opp="Cobreloa",ven="A",comp="COPA",nota="Copa Chile · Octavos IDA"),
-      dict(date="2026-10-07",opp="Cobreloa",ven="H",comp="COPA",nota="Copa Chile · Octavos VUELTA")]
+_CAL=calendario(COQ)  # data/partidos_calendario.csv
+def _fx(r):
+    d=dict(date=r["fecha"],opp=r["rival"],ven=r["sede"],comp=r["competicion"])
+    if r["nota"]: d["nota"]=r["nota"]
+    return d
+COQ_FIX=[_fx(r) for r in _CAL if r["competicion"]=="LIG"]
+COPA=[_fx(r) for r in _CAL if r["competicion"]=="COPA"]
 coq_opps={f["opp"] for f in COQ_FIX}
 
 # ---- Poisson helpers ----
@@ -157,26 +149,11 @@ SIM=dict(meta=dict(
 # Datos CFDB embebidos (DATO): standing, forma L5 (más reciente primero), H2H, goleador destacado.
 STAND={r["team"]:r for r in [dict(team=t[0],pos=i+1,pj=t[1],pts=t[2],gf=t[3],ga=t[4]) for i,t in enumerate(TB)]}
 # forma L5: lista de (res,gf,ga,ven) reciente->antiguo
-FORM={  # CFDB team_form (Primera División) al 13-10-2026, reciente->antiguo
- "Ñublense":[("L",0,6,"A"),("L",1,3,"H"),("L",1,2,"A"),("L",0,2,"A"),("L",0,1,"H")],
- "U. La Calera":[("D",1,1,"A"),("W",1,0,"H"),("L",1,2,"A"),("L",0,1,"H"),("D",0,0,"A")],
- "Audax Italiano":[("W",1,0,"H"),("W",1,0,"A"),("L",1,5,"A"),("D",0,0,"H"),("D",1,1,"A")],
- "Everton":[("W",3,2,"H"),("W",3,1,"A"),("L",0,1,"H"),("W",3,0,"A"),("W",3,1,"H")],
- "D. Limache":[("D",2,2,"H"),("L",0,1,"A"),("W",3,0,"H"),("W",2,0,"H"),("L",0,3,"H")],
- "O'Higgins":[("L",0,2,"A"),("L",0,1,"A"),("W",2,1,"H"),("L",2,3,"A"),("L",0,1,"H")],
-}
-# H2H all-time (Coquimbo persp): W-D-L y últimos 5 (concis)
-H2H={
- "Colo-Colo":dict(w=11,d=19,l=35,tot=65,ult="1-0,0-3,1-1,1-0,0-2",nota="Desventaja histórica marcada; en casa le ganó los últimos dos (1-0)."),
- "Ñublense":dict(w=7,d=3,l=6,tot=16,ult="1-1,2-1,0-0,1-0,0-0",nota="Historial parejo; Coquimbo fuerte de local."),
- "U. La Calera":dict(w=13,d=10,l=11,tot=34,ult="0-1,1-0,2-1,2-0,4-1",nota="Favorable en liga; cayó los dos de Copa de la Liga 0-1."),
- "Audax Italiano":dict(w=16,d=11,l=26,tot=53,ult="3-0,1-0,2-1,1-1,1-0",nota="Desventaja histórica pero invicto en los últimos 5 (goleó 3-0)."),
- "Everton":dict(w=19,d=18,l=29,tot=66,ult="1-1,2-1,0-0,2-2,2-1",nota="Invicto en los últimos 5 cruces (2 W, 3 E)."),
- "D. Limache":dict(w=4,d=2,l=2,tot=8,ult="1-1,1-1,3-2,3-2,2-1",nota="Rival nuevo; Coquimbo ganó los dos de liga (3-2, 2-1)."),
- "O'Higgins":dict(w=20,d=11,l=21,tot=52,ult="0-0,1-0,2-0,1-1,2-0",nota="Todo igualado histórico; Coquimbo invicto en los últimos 5."),
-}
-GOLEADOR={"Colo-Colo":"M. Correa (12) y M. Romero (8)","D. Limache":"D. Castro (13, 3º de la liga) y G. Sosa (8)",
- "Everton":"A. Medina (12)","U. La Calera":"J. Sáez (9)","Ñublense":"—","Audax Italiano":"—","O'Higgins":"—"}
+# forma L5 (data/equipos_forma.csv): lista de (res,gf,ga,ven) reciente->antiguo
+FORM=forma()
+# H2H all-time (Coquimbo persp, data/h2h.csv): W-D-L y últimos 5
+H2H=h2h(COQ)
+GOLEADOR={e["equipo"]:(e["goleador_ref"] or "—") for e in equipos_info()}
 
 def forma_pts(f): return sum(3 if x[0]=="W" else 1 if x[0]=="D" else 0 for x in f)
 def lectura(opp,ven,pred):
