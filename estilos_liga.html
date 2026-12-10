@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estilos de equipo · Primera 2026 · por TrazoXI</title>
+<link rel="stylesheet" href="trazoxi_fx.css">
+<script src="trazoxi_guard.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="estilos_liga.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+  :root{--bg1:#0e1319;--panel:#151b22;--panel2:#1b222b;--gold:#ffd21f;--white:#f4f7fa;--txt:#dfe6ec;--mut:#aab8c4;
+    --green:#38d98a;--amber:#f5a623;--red:#ff5f5f;--teal:#3fd0c4;--line:rgba(255,255,255,.075);--line-gold:rgba(255,210,0,.22);--r:14px;
+    --f-display:'Barlow Condensed','Segoe UI',system-ui,sans-serif;--f-body:'Inter','Segoe UI',system-ui,Arial,sans-serif;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--f-body);color:var(--txt);line-height:1.5;background:radial-gradient(1200px 700px at 18% -8%,#14202c 0,#0d131a 52%,#090c10 100%) fixed}
+  h1,h2,h3,.brand{font-family:var(--f-display);letter-spacing:.3px}
+  a{color:var(--teal);text-decoration:none}
+  header{position:sticky;top:0;z-index:40;background:rgba(8,11,15,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-gold)}
+  .hin{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px;color:var(--white)}
+  .crest{width:26px;height:26px;border-radius:50%;background:repeating-conic-gradient(var(--gold) 0 25%,#000 0 50%);border:2px solid var(--gold);flex:none}
+  .back{margin-left:auto;font-size:13px;color:var(--mut)}
+  main{max-width:1180px;margin:0 auto;padding:16px 16px 80px}
+  h1{font-size:30px;margin:8px 0 0;color:var(--white)}
+  h2{font-size:22px;margin:22px 0 2px;display:flex;align-items:center;gap:9px}
+  h2::before{content:"";width:6px;height:20px;background:var(--gold);border-radius:3px}
+  h3{font-size:14px;color:var(--gold);text-transform:uppercase;letter-spacing:.7px;margin:4px 0 6px}
+  .sub{color:var(--mut);font-size:13.5px}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:12px}
+  .grid{display:grid;gap:12px} @media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .kpi{background:var(--bg1);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+  .kpi b{display:block;font-family:var(--f-display);font-size:28px;color:var(--white)} .kpi span{font-size:12.5px;color:var(--mut)}
+  .tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:4px;vertical-align:middle}
+  .DATO{background:rgba(56,217,138,.15);color:var(--green)} .INF{background:rgba(245,166,35,.15);color:var(--amber)} .HIP{background:rgba(255,95,95,.15);color:var(--red)}
+  table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:right} th{color:var(--mut);font-weight:600}
+  td:first-child,th:first-child{text-align:left} .wrap{overflow-x:auto}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+  ul{padding-left:18px;margin:6px 0} li{margin:3px 0}
+  .pos{color:var(--green)} .neg{color:var(--red)}
+</style>
+</head>
+<body>
+<header><div class="hin"><span class="crest"></span><span class="brand">TrazoXI · Estilos de liga</span><a class="back" href="index.html">← Inicio</a></div></header>
+<main>
+<h1>Perfiles de estilo · Primera División 2026</h1>
+<div class="sub" id="fuente"></div>
+<div class="sub" style="margin-top:6px"><span class="tag DATO">DATO</span>cifra de fuente <span class="tag INF">INFERENCIA</span>cálculo propio <span class="tag HIP">HIPÓTESIS</span>lectura a validar</div>
+
+<div class="card kpis" id="kpis"></div>
+
+<h2>Mapa de estilos</h2>
+<div class="sub"><span class="tag INF">INFERENCIA</span>KMeans (k=4) sobre 6 rasgos de estilo Wyscout tras F23: centros/90, toques en área/90, % duelos ofensivos y defensivos, % aéreos y línea de 3. El xG <b>no</b> entra al agrupamiento: primero se describe <i>cómo</i> juega cada equipo y después se compara con <i>cuánto</i> rinde.</div>
+<div class="grid g2">
+  <div class="card"><h3>Plano de componentes principales</h3><canvas id="cMap" height="300"></canvas><div class="sub" id="pcaTxt"></div></div>
+  <div class="card"><h3>Los 4 perfiles <span class="tag HIP">HIPÓTESIS</span> (nombres propios)</h3><div id="clusters"></div></div>
+</div>
+
+<h2>¿Qué explica los puntos?</h2>
+<div class="grid g2">
+  <div class="card"><h3>Correlación con puntos por partido (F1–F23)</h3><canvas id="cCorr" height="260"></canvas>
+    <div class="sub">Calidad de ocasiones (xG/xPts) contra rasgos de estilo. n = 16 equipos: con este n, |r| bajo 0,5 no se distingue bien del ruido.</div></div>
+  <div class="card"><h3>Validación: ¿qué anticipó las fechas 24–30?</h3><canvas id="cPred" height="260"></canvas>
+    <div class="sub"><span class="tag DATO">DATO</span>Puntos F24–F30 = tabla final CFDB menos puntos a F23. <span class="tag INF">INFERENCIA</span>Solo 7 partidos por equipo: sirve como indicio, no como prueba.</div></div>
+</div>
+<div class="card" id="lecturas"></div>
+
+<h2>Tabla por equipo</h2>
+<div class="card wrap"><table id="tbl"></table>
+<div class="sub">GF−xG positivo = convierte más de lo esperado. xGA−GA positivo = recibe menos de lo esperado (arquero/defensa o suerte). Estabilidad = % de remuestreos (bootstrap) en que el equipo cae con su mismo grupo; bajo 0,4 = asignación frágil. PPDA de informes «Informe Partido» (5–12 partidos, 9 equipos).</div></div>
+
+<h2>Métricas de jugadores</h2>
+<div class="grid g2">
+  <div class="card"><h3>Goleadores sobre su xG <span class="tag DATO">DATO</span></h3><table id="gol"></table></div>
+  <div class="card"><h3>Perfil del XI (CFDB) vs puntos <span class="tag HIP">HIPÓTESIS</span></h3><canvas id="cRad" height="230"></canvas>
+    <div class="sub">Percentil medio del XI ponderado por minutos, 8 equipos con radares (corte sept.). Con n = 8 es una pista, no un resultado.</div></div>
+</div>
+
+<h2>Límites</h2>
+<div class="card"><ul>
+  <li>Los grupos son débiles: silhouette entre 0,16 y 0,23 para k = 2 a 5 y acuerdo KMeans/Ward moderado. El estilo en esta liga se lee mejor como un continuo (el plano de arriba) que como cajas cerradas.</li>
+  <li>No hay posesión ni PPDA de liga para los 16 equipos. La posesión de datalabs es 2025 y no se usa. El PPDA sale de muestras de 5–12 partidos y solo cubre 9 equipos, por eso queda fuera del agrupamiento.</li>
+  <li>Las métricas de jugadores cubren 8 equipos (radares CFDB) y los 8 goleadores del resumen Wyscout. Para un modelo jugador→equipo hace falta la planilla completa de jugadores de los 16 equipos.</li>
+</ul></div>
+</main>
+<script>
+const D=ESTILOS_LIGA, COL=["#3fd0c4","#f5a623","#ff5f5f","#ffd21f"];
+Chart.defaults.color="#aab8c4";Chart.defaults.borderColor="rgba(255,255,255,.07)";Chart.defaults.font.family="Inter";
+const f=(x,d=2)=>x==null?"–":(+x).toFixed(d).replace(".",","), sg=(x,d=1)=>x==null?"–":`<span class="${x>0?'pos':x<0?'neg':''}">${x>0?'+':''}${f(x,d)}</span>`;
+document.getElementById("fuente").textContent=`Fuente: ${D.fuente} · actualizado ${D.actualizado}`;
+document.getElementById("kpis").innerHTML=[
+ [f(D.explica["xPts"]),"r xPts vs puntos (F1–F23)"],[f(D.predice["xPts F1-23"]),"r xPts F23 → puntos F24–F30"],
+ [f(D.predice["Puntos F1-23"]),"r puntos F23 → puntos F24–F30"],[f(D.r2LOO["estilo→pts"]),"R² (LOO) estilo → puntos"],
+ [f(D.ppdaCorr),"r PPDA vs puntos (n=9)"]].map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join("");
+// mapa
+new Chart(cMap,{type:"scatter",data:{datasets:D.clusters.map(c=>({label:c.nombre,backgroundColor:COL[c.id],pointRadius:6,
+  data:D.teams.filter(t=>t.cluster===c.id).map(t=>({x:t.pc1,y:t.pc2,t:t.team}))}))},
+ options:{plugins:{tooltip:{callbacks:{label:c=>c.raw.t}},legend:{position:"bottom"}},
+  scales:{x:{title:{display:true,text:"PC1 · volumen por bandas y área (+)"}},y:{title:{display:true,text:"PC2 · aéreo (+) vs duelo ofensivo (−)"}}}},
+ plugins:[{id:"lbl",afterDatasetsDraw(ch){const c=ch.ctx;c.save();c.font="11px Inter";c.fillStyle="#dfe6ec";
+  ch.data.datasets.forEach((ds,i)=>ch.getDatasetMeta(i).data.forEach((p,j)=>c.fillText(ds.data[j].t.replace("Universidad","U."),p.x+7,p.y-5)));c.restore();}}]});
+document.getElementById("pcaTxt").textContent=`PC1 explica ${Math.round(D.pca.varExpl[0]*100)}% y PC2 ${Math.round(D.pca.varExpl[1]*100)}% de la variación de estilo.`;
+document.getElementById("clusters").innerHTML=D.clusters.map(c=>`<div style="margin:8px 0 12px"><b style="color:${COL[c.id]}"><span class="dot" style="background:${COL[c.id]}"></span>${c.nombre}</b>
+ <div class="sub">${c.desc}</div><div style="font-size:13px">${c.equipos.join(" · ")}</div>
+ <div class="sub">Pts/PJ ${f(c.ppg)} · xPts/PJ ${f(c.xppg)} · xG dif/PJ ${sg(c.xgdPJ,2)} · Pts/PJ F24–30 ${f(c.ppgF24_30)}${c.ppda.length?` · PPDA ${c.ppda.map(x=>f(x,1)).join(", ")}`:""}</div></div>`).join("");
+// correlaciones
+const corr=[["xPts",D.explica["xPts"]],["xG dif",D.explica["xG dif"]],["xG a favor",D.explica["xG a favor"]],["xG en contra",D.explica["xG en contra"]],
+ ...Object.entries(D.estiloCorr).map(([k,v])=>[k,v.ppg])];
+new Chart(cCorr,{type:"bar",data:{labels:corr.map(c=>c[0]),datasets:[{data:corr.map(c=>c[1]),backgroundColor:corr.map((c,i)=>i<4?"#3fd0c4":"#f5a623")}]},
+ options:{indexAxis:"y",plugins:{legend:{display:false}},scales:{x:{min:-1,max:1}}}});
+const pr=Object.entries(D.predice);
+new Chart(cPred,{type:"bar",data:{labels:[...pr.map(p=>p[0]),"Toques área/90","% duelos def."],datasets:[{data:[...pr.map(p=>p[1]),D.estiloCorr["Toques área/90"].post,D.estiloCorr["% duelos def."].post],
+ backgroundColor:["#aab8c4","#3fd0c4","#3fd0c4","#f5a623","#f5a623"]}]},options:{indexAxis:"y",plugins:{legend:{display:false}},scales:{x:{min:-1,max:1,title:{display:true,text:"r con pts/PJ F24–F30"}}}}});
+const T=n=>D.teams.find(t=>t.team===n);
+document.getElementById("lecturas").innerHTML=`<h3>Lectura</h3><ul>
+<li><span class="tag INF">INFERENCIA</span>La calidad de ocasiones explica casi todo el resultado: xPts y diferencia de xG correlacionan ${f(D.explica["xPts"])} y ${f(D.explica["xG dif"])} con los puntos. El estilo por sí solo no predice puntos fuera de muestra (R² LOO ${f(D.r2LOO["estilo→pts"])}), pero sí explica parte de la diferencia de xG (R² ${f(D.r2LOO["estilo→xGdif"])}).</li>
+<li><span class="tag INF">INFERENCIA</span>Los dos rasgos que más acompañan al rendimiento son <b>toques en área/90</b> (r ${f(D.estiloCorr["Toques área/90"].ppg)} con puntos, ${f(D.estiloCorr["Toques área/90"].xgd)} con xG dif) y <b>% de duelos defensivos ganados</b> (${f(D.estiloCorr["% duelos def."].ppg)} / ${f(D.estiloCorr["% duelos def."].xgd)}). Centros/90 se asocia con xG (${f(D.estiloCorr["Centros/90"].xgd)}) pero bastante menos con puntos.</li>
+<li><span class="tag INF">INFERENCIA</span>Para anticipar F24–F30, el xPts de F23 anticipó mejor que la tabla (r ${f(D.predice["xPts F1-23"])} contra ${f(D.predice["Puntos F1-23"])}). Coquimbo es el caso claro: a F23 tenía ${f(T("Coquimbo Unido").ppg)} pts/PJ con xPts de ${f(T("Coquimbo Unido").xppg)}, y en F24–F30 sumó ${f(T("Coquimbo Unido").ppgF24_30)} pts/PJ.</li>
+<li><span class="tag HIP">HIPÓTESIS</span>El PPDA no muestra relación con los puntos (r ${f(D.ppdaCorr)}, n = 9). Puede deberse a la muestra corta y no a que la presión no importe.</li>
+<li><span class="tag HIP">HIPÓTESIS</span>El grupo «Asedio por bandas» (Colo-Colo, Coquimbo, La Calera) tiene el mejor xG dif medio, pero mezcla al líder con el 14°. Ese estilo genera ocasiones y la conversión decide el resto: Coquimbo y La Calera quedaron bajo su xG.</li></ul>`;
+// tabla
+const cn=Object.fromEntries(D.clusters.map(c=>[c.id,c]));
+tbl.innerHTML=`<tr><th>Equipo</th><th>Perfil</th><th>Estab.</th><th>Pts/PJ</th><th>xPts/PJ</th><th>xG dif/PJ</th><th>GF−xG</th><th>xGA−GA</th><th>Pts/PJ F24–30</th><th>Pts final</th><th>PPDA</th><th>Centros/90</th><th>Área/90</th><th>Duelo def %</th><th>Aéreo %</th></tr>`+
+ D.teams.map(t=>`<tr><td>${t.team}</td><td><span class="dot" style="background:${COL[t.cluster]}"></span>${cn[t.cluster].nombre}</td><td>${f(t.estabilidad)}</td><td>${f(t.ppg)}</td><td>${f(t.xppg)}</td><td>${sg(t.xgdPJ,2)}</td><td>${sg(t.gfMenosXg)}</td><td>${sg(t.xgaMenosGa)}</td><td>${f(t.ppgF24_30)}</td><td>${t.ptsFinal}</td><td>${t.ppda==null?"–":f(t.ppda,1)}</td><td>${f(t["Centros/90"],1)}</td><td>${f(t["Toques área/90"],1)}</td><td>${t["% duelos def."]}</td><td>${t["% aéreos"]}</td></tr>`).join("");
+gol.innerHTML=`<tr><th>Jugador</th><th>Equipo</th><th>G</th><th>xG</th><th>G−xG</th><th>Equipo GF−xG</th></tr>`+D.goleadores.map(g=>`<tr><td>${g.n}</td><td>${g.team}</td><td>${g.g}</td><td>${f(g.xg)}</td><td>${sg(g.dif,2)}</td><td>${sg(T(g.team).gfMenosXg)}</td></tr>`).join("")+
+ `<tr><td colspan="6" class="sub" style="text-align:left">Zampedri explica unos ${Math.round(D.goleadores[0].dif/T("Universidad Católica").gfMenosXg*100)}% de la sobreconversión de U. Católica (+${f(T("Universidad Católica").gfMenosXg,1)} goles sobre xG). Es el caso más claro de un jugador que mueve el resultado de un equipo por encima de su xG.</td></tr>`;
+const ra=Object.entries(D.radarCorr);
+new Chart(cRad,{type:"bar",data:{labels:ra.map(r=>r[0]),datasets:[{data:ra.map(r=>r[1]),backgroundColor:"#ffd21f"}]},options:{plugins:{legend:{display:false}},scales:{y:{min:-1,max:1,title:{display:true,text:"r con pts/PJ"}}}}});
+</script>
+</body>
+</html>
