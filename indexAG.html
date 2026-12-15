@@ -6,6 +6,7 @@
 <title>Atlético Grau · Dossier de Rendimiento y Scouting 2026</title>
 <script src="trazoxi_guard.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="trazoxi_charts.js"></script>
 <style>
   :root{
     --navy:#0a1f3c;        /* azul profundo Grau */
@@ -386,7 +387,7 @@
 /* ---------- helpers ---------- */
 const C={navy:'#0a1f3c',cel:'#33c1f0',celD:'#1e93bd',white:'#f4f8ff',mut:'#9fb6d6',
   green:'#37d38a',amber:'#ffcf5c',red:'#ff6b6b',grid:'rgba(255,255,255,.08)'};
-Chart.defaults.color=C.mut;Chart.defaults.font.family="'Segoe UI',system-ui,sans-serif";
+Chart.defaults.color=C.mut;Chart.defaults.font.family=window.TrazoCharts?TrazoCharts.fuente:"'Segoe UI',sans-serif";
 Chart.defaults.plugins.legend.labels.boxWidth=12;
 const $=s=>document.querySelector(s);
 const posColor={GK:'#5a3fb0',DEF:'#1e6fb8',MID:'#149a7a',FWD:'#c0562e'};
