@@ -23,6 +23,8 @@
 <script src="primera_equipos.js"></script>
 <script src="fixtures.js"></script>
 <script src="datalabs.js"></script>
+<script src="apifootball_liga.js"></script>
+<script src="apifootball_ui.js"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
   :root{--bg0:#0a0d11;--bg1:#0e1319;--panel:#151b22;--panel2:#1b222b;--panel3:#212a34;
@@ -182,7 +184,7 @@
   <div class="hin">
     <button id="rivToggle" aria-label="Ver lista de rivales">☰ Rivales</button>
     <div class="brand"><span class="crest"></span>CENTRO DE LECTURAS DE RIVALES <span style="color:var(--mut);font-size:10px;font-weight:700;letter-spacing:1px;margin-left:4px">· COQUIMBO UNIDO · por TrazoXI</span></div>
-    <a class="back" href="acumulado_wyscout.html">📚 Acumulado Hudl</a><a class="back" style="margin-left:14px" href="index_conapi.html">← Volver al dashboard</a>
+    <a class="back" href="acumulado_wyscout.html">📚 Acumulado Hudl</a><a class="back" style="margin-left:14px" href="index.html">← Volver al dashboard</a>
   </div>
 </header>
 <div class="fixrow" id="fixrow"></div>
@@ -200,6 +202,14 @@
     <p class="sub">Dato de evento de liga: cuántos puntos “merece” cada equipo según su xG/xGA, vs los que tiene. La diferencia revela quién rinde por encima o por debajo de su juego.</p>
     <div class="card"><div class="chart-wrap" style="height:360px"><canvas id="chLiga"></canvas></div>
       <div class="callout" id="ligaNote"></div></div>
+  </section>
+
+
+  <section id="apifRival" style="margin-top:24px">
+    <h2>Perfil del rival · temporada completa <span class="badge" style="font-size:10px;background:rgba(43,179,168,.16);color:#3fd0c4">API-FOOTBALL 2026</span></h2>
+    <p class="sub">Para cualquier equipo de la liga, no solo los que tienen informe Hudl: cómo remata, cuándo marca y le marcan, si cuida las ventajas y cuánto depende de su estadio. Las cifras salen de los partidos de Liga 2026 de API-Football y se comparan con el promedio de la liga.</p>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 12px"><label for="apifRivSel" class="sub">Equipo</label><select id="apifRivSel" style="background:#151b22;color:#dfe6ec;border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:7px 10px;font:inherit"></select></div>
+    <div id="apifRivPanel"></div>
   </section>
 
   <h2 style="margin-top:28px">Organización de datos · inventario de fuentes</h2>
@@ -836,5 +846,21 @@ renderLigaPanorama();
 })();
 </script>
 <script src="trazoxi_fx.js"></script>
+<script>
+/* Perfil API-Football del rival (independiente de la lectura Hudl) */
+(function(){
+  var APFUI=window.APFUI;
+  if(!APFUI||!APFUI.ok){var p=document.getElementById('apifRival');if(p)p.style.display='none';return;}
+  var sel=document.getElementById('apifRivSel'),eqs=APFUI.equipos().filter(function(e){return e!=='Coquimbo Unido';}).sort(function(a,b){return a.localeCompare(b,'es');});
+  eqs.push('Coquimbo Unido');
+  sel.innerHTML=eqs.map(function(e){return '<option'+(e==='Coquimbo Unido'?' value="Coquimbo Unido">Coquimbo Unido (nosotros)':'>'+e)+'</option>';}).join('');
+  var norm=function(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[^a-z]/g,'').replace('universidad','u').replace('deportes','d');};
+  function pinta(eq){APFUI.montar('#apifRivPanel',{equipo:eq,bloques:['kpis','tramos','ventajas','calidad','localia','reparto']});}
+  sel.onchange=function(){pinta(sel.value);};
+  // si se elige un rival arriba, sincroniza el perfil
+  document.addEventListener('click',function(ev){var f=ev.target.closest&&ev.target.closest('.fix');if(!f)return;setTimeout(function(){var t=norm(f.textContent);var hit=eqs.filter(function(e){return t.indexOf(norm(e))>=0;})[0];if(hit&&hit!==sel.value){sel.value=hit;pinta(hit);}},50);});
+  sel.value='U. de Chile'; pinta(sel.value); // último rival enfrentado (semifinal Copa Chile)
+})();
+</script>
 </body>
 </html>

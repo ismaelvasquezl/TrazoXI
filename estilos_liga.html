@@ -9,6 +9,8 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="trazoxi_charts.js"></script>
 <script src="estilos_liga.js"></script>
+<script src="apifootball_liga.js"></script>
+<script src="apifootball_ui.js"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
   :root{--bg1:#0e1319;--panel:#151b22;--panel2:#1b222b;--gold:#ffd21f;--white:#f4f7fa;--txt:#dfe6ec;--mut:#aab8c4;
@@ -79,10 +81,14 @@
     <div class="sub">Percentil medio del XI ponderado por minutos, 8 equipos con radares (corte sept.). Con n = 8 es una pista, no un resultado.</div></div>
 </div>
 
+<h2>Temporada completa · 16 equipos con API-Football</h2>
+<div class="sub"><span class="tag DATO">DATO</span>Promedios por partido de los 30 partidos de Liga 2026 de cada equipo (API-Football). Completa lo que Wyscout no tiene para los 16: posesión, cuota de remates, remates dentro del área, localía y ventajas. Coquimbo resaltado en dorado.</div>
+<div id="apifLiga" style="margin-top:10px"></div>
+
 <h2>Límites</h2>
 <div class="card"><ul>
   <li>Los grupos son débiles: silhouette entre 0,16 y 0,23 para k = 2 a 5 y acuerdo KMeans/Ward moderado. El estilo en esta liga se lee mejor como un continuo (el plano de arriba) que como cajas cerradas.</li>
-  <li>No hay posesión ni PPDA de liga para los 16 equipos. La posesión de datalabs es 2025 y no se usa. El PPDA sale de muestras de 5–12 partidos y solo cubre 9 equipos, por eso queda fuera del agrupamiento.</li>
+  <li>El agrupamiento usa solo Wyscout F23. La posesión de los 16 equipos ya está en la sección de API-Football, pero no entra a los perfiles para no mezclar fuentes ni cortes. No hay PPDA de liga para los 16 equipos. El PPDA sale de muestras de 5–12 partidos y solo cubre 9 equipos, por eso queda fuera del agrupamiento.</li>
   <li>Las métricas de jugadores cubren 8 equipos (radares CFDB) y los 8 goleadores del resumen Wyscout. Para un modelo jugador→equipo hace falta la planilla completa de jugadores de los 16 equipos.</li>
 </ul></div>
 </main>
@@ -130,5 +136,6 @@ gol.innerHTML=`<tr><th>Jugador</th><th>Equipo</th><th>G</th><th>xG</th><th>G−x
 const ra=Object.entries(D.radarCorr);
 new Chart(cRad,{type:"bar",data:{labels:ra.map(r=>r[0]),datasets:[{data:ra.map(r=>r[1]),backgroundColor:"#ffd21f"}]},options:{plugins:{legend:{display:false}},scales:{y:{min:-1,max:1,title:{display:true,text:"r con pts/PJ"}}}}});
 </script>
+<script>try{if(window.APFUI)APFUI.montar('#apifLiga',{equipo:'Coquimbo Unido',bloques:['tabla','calidad','localia','ventajas','reparto']});}catch(e){console.error('[apif]',e);}</script>
 </body>
 </html>

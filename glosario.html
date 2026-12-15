@@ -56,7 +56,7 @@
 <header>
   <div class="hin">
     <div class="brand"><span class="crest"></span> Glosario de Análisis <span style="color:var(--mut);font-size:10px;font-weight:700;letter-spacing:1px;margin-left:4px">· COQUIMBO UNIDO · por TrazoXI</span></div>
-    <a class="back" href="index_conapi.html">← Volver al panel</a>
+    <a class="back" href="index.html">← Volver al panel</a>
   </div>
 </header>
 <nav class="tabs"><div class="tabsin" id="tabs"></div></nav>
@@ -78,6 +78,86 @@
 <script src="trazoxi_guard.js"></script>
 <script>
 const GLOS=[
+{
+ "sec": "Métricas de temporada (API-Football)",
+ "hint": "Cifras de los 30 partidos de Liga de cada equipo. Elegimos las que se repiten de un año a otro; las tasas de eficiencia quedan fuera porque cambian demasiado.",
+ "items": [
+  {
+   "t": "Cuota de remates",
+   "abbr": "% rem.",
+   "lvl": "dato",
+   "d": "De todos los remates de un partido, qué parte hizo el equipo. 50 % es un reparto parejo; sobre 50 % remata más que su rival.",
+   "ex": "Una cuota de 55 % = de cada 100 remates de sus partidos, 55 fueron suyos.",
+   "an": "Es como contar cuántas veces cada uno tocó la puerta del otro. Quien toca más seguido tiene más opciones de que le abran."
+  },
+  {
+   "t": "% de remates dentro del área",
+   "abbr": "% área",
+   "lvl": "dato",
+   "d": "Qué parte de los remates de un equipo se hacen dentro del área. Sin xG completo, es la mejor señal de que busca tiros de calidad.",
+   "ex": "Coquimbo patea el 73,8 % de sus remates dentro del área, el valor más alto de la liga en 2026.",
+   "an": "Es la diferencia entre lanzar al aro desde abajo del canasto o desde media cancha: lo primero entra mucho más seguido."
+  },
+  {
+   "t": "Goles por tramo de 15 minutos",
+   "lvl": "dato",
+   "d": "Goles a favor y en contra según el momento del partido (0-15, 16-30… 76-90).",
+   "ex": "Si el tramo 76-90 junta muchos goles en contra, el equipo sufre en el cierre.",
+   "an": "Es el horario punta de una calle: dice a qué hora conviene poner más vigilancia."
+  },
+  {
+   "t": "Puntos perdidos estando en ventaja",
+   "lvl": "dato",
+   "d": "Puntos que un equipo dejó escapar en partidos en los que en algún momento iba ganando. Se calcula reconstruyendo el marcador minuto a minuto con los goles.",
+   "ex": "Iba ganando y empató: perdió 2 puntos. Iba ganando y perdió: perdió 3.",
+   "an": "Es el vendedor que tenía la venta hecha y la pierde antes de firmar."
+  },
+  {
+   "t": "Puntos rescatados estando abajo",
+   "lvl": "dato",
+   "d": "Puntos que un equipo sumó en partidos en los que en algún momento iba perdiendo.",
+   "ex": "Iba perdiendo y empató: rescató 1 punto.",
+   "an": "Es remontar una cuesta: mide el carácter para volver."
+  },
+  {
+   "t": "Estabilidad del XI",
+   "abbr": "XI estable",
+   "lvl": "dato",
+   "d": "Qué porcentaje de los minutos del plantel se reparten los 11 jugadores más usados. Alto = once de memoria; bajo = mucha rotación.",
+   "ex": "Un 67 % significa que los 11 más usados juntaron dos tercios de todos los minutos.",
+   "an": "Es como una orquesta que ensaya siempre con los mismos músicos: se entienden mejor, pero se cansan más."
+  },
+  {
+   "t": "Reparto del ataque",
+   "lvl": "dato",
+   "d": "Qué parte de los goles más asistencias del equipo concentra el jugador que más aporta.",
+   "ex": "13,7 % = ataque muy repartido; 30 % o más = depende de una figura.",
+   "an": "Si toda la cosecha sale de un solo árbol, basta con cercar ese árbol para quedarse sin fruta."
+  },
+  {
+   "t": "Puntos esperados por diferencia de gol",
+   "lvl": "infer",
+   "d": "Los puntos que un equipo 'debería' tener según cuántos goles hizo y recibió (ajuste con Chile 2025 y 2026). La diferencia con los reales se parece a la suerte en partidos cerrados.",
+   "ex": "+5 = sumó 5 puntos más de lo que valía su diferencia de gol; suele corregirse al año siguiente.",
+   "an": "Es como sacar mejor nota de la que indican tus respuestas correctas: puede pasar, pero rara vez se repite."
+  },
+  {
+   "t": "Uso del plantel (roles)",
+   "lvl": "infer",
+   "d": "Indiscutido: titular en el 80 % de sus partidos y 75 minutos o más por partido. Revulsivo: la mitad o más de sus partidos entrando desde la banca. Titular rotativo: 900 minutos o más sin ser indiscutido. Marginal: el resto.",
+   "ex": "Un titular que casi siempre sale reemplazado es titular rotativo, no indiscutido.",
+   "an": "Son los roles de un equipo de trabajo: el que está siempre, el que entra a apagar incendios y el que espera su oportunidad."
+  },
+  {
+   "t": "Repetibilidad",
+   "abbr": "r año a año",
+   "lvl": "infer",
+   "d": "Si los que destacan en una métrica un año vuelven a destacar al siguiente. Va de 0 (azar) a 1 (siempre igual). Volumen por 90 (remates, pases, duelos) ronda 0,8-0,9; eficiencia (conversión, nota) ronda 0,25.",
+   "ex": "Por eso el sitio muestra remates y duelos por 90, pero no ordena por conversión.",
+   "an": "Un alumno que saca buena nota en dos pruebas distintas sabe; uno que la saca en una sola pudo tener un buen día."
+  }
+ ]
+},
  {
   "sec": "Métricas avanzadas (datos de evento · Wyscout)",
   "hint": "Números medidos a partir de los eventos del partido. Son el salto de calidad respecto a estimaciones: miden lo que realmente pasó.",
