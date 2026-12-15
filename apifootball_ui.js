@@ -47,6 +47,21 @@
     '.apf-tbl th:focus-visible{outline:2px solid var(--apf-oro);outline-offset:-2px}' +
     '.apf-bar{display:inline-block;height:6px;border-radius:3px;background:#2bb3a8;vertical-align:middle;margin-left:6px;opacity:.8}' +
     '.apf-note{font-size:11.5px;color:var(--apf-mut);line-height:1.5;margin-top:10px}' +
+    '.apf-mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}' +
+    '.apf-mini div{background:rgba(255,255,255,.03);border:1px solid var(--apf-borde);border-radius:10px;padding:8px 10px}' +
+    '.apf-mini b{display:block;font:800 22px/1.1 "Barlow Condensed",Oswald,sans-serif;color:var(--apf-fuerte);font-variant-numeric:tabular-nums}' +
+    '.apf-mini span{font-size:11px;color:var(--apf-mut);line-height:1.3;display:block}' +
+    '.apf-seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}' +
+    '.apf-seg button{background:transparent;border:1px solid var(--apf-borde);color:var(--apf-mut);border-radius:999px;padding:5px 11px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer;transition:all .15s}' +
+    '.apf-seg button.on{background:var(--apf-oro);border-color:var(--apf-oro);color:#111}' +
+    '.apf-seg button:focus-visible{outline:2px solid var(--apf-oro);outline-offset:2px}' +
+    '.apf-hm td{padding:0;border:1px solid rgba(0,0,0,.25);width:22px;min-width:22px;height:20px;text-align:center;font-size:9.5px;font-variant-numeric:tabular-nums}' +
+    '.apf-hm th{font-size:10px;font-weight:600;color:var(--apf-mut);padding:2px 4px;white-space:nowrap}' +
+    '.apf-hm th.r{writing-mode:vertical-rl;transform:rotate(180deg);height:92px;text-align:left}' +
+    '.apf-hm td.n{text-align:left;padding:0 8px 0 0;border:none;width:auto;font-size:12px;color:var(--apf-txt);white-space:nowrap}' +
+    '.apf-tl{position:relative;height:16px;background:rgba(255,255,255,.04);border-radius:8px;min-width:160px}' +
+    '.apf-tl i{position:absolute;top:3px;width:10px;height:10px;border-radius:50%;background:#ffd21f;margin-left:-5px}' +
+    '.apf-tl i.p{background:#2bb3a8}' +
     '@media(max-width:900px){.apf-grid{grid-template-columns:1fr}.apf-cw.t{height:300px}}';
   function injectCss() {
     if (document.getElementById('apf-css')) return;
@@ -206,24 +221,47 @@
   B.plantel = function () {
     var J = (APIF.coquimbo && APIF.coquimbo.jugadores) || []; if (!J.length) return '';
     var POS = { Goalkeeper: 'ARQ', Defender: 'DEF', Midfielder: 'VOL', Attacker: 'DEL' };
-    var tid = 'apfPl' + (++uid);
-    var cols = [['jugador', 'Jugador'], ['pos', 'Línea'], ['rol', 'Uso'], ['min', 'Min'], ['tit', 'Tit.'], ['ent', 'Entró'], ['sal', 'Salió'], ['g', 'G'], ['a', 'A'], ['rem90', 'Rem/90'], ['clave90', 'P. clave/90'], ['def90', 'Acc. def/90'], ['duelos_pct', '% duelos']];
-    var state = { k: 'min', asc: false };
+    var tid = 'apfPl' + (++uid), sid = tid + 'S';
+    var base = [['jugador', 'Jugador'], ['pos', 'Línea'], ['min', 'Min']];
+    var SETS = {
+      'Uso': [['rol', 'Uso'], ['pj', 'PJ'], ['tit', 'Tit.'], ['ent', 'Entró'], ['sal', 'Salió']],
+      'Ataque': [['g', 'G'], ['a', 'A'], ['rem90', 'Rem/90'], ['arco90', 'Al arco/90'], ['clave90', 'P. clave/90'], ['reg_int90', 'Regates/90'], ['reg_pct', '% regate'], ['pen_gol', 'Pen. gol'], ['pen_err', 'Pen. err.']],
+      'Pase': [['pases90', 'Pases/90'], ['pase_pct', '% pase'], ['clave90', 'P. clave/90'], ['a', 'A']],
+      'Defensa y duelos': [['def90', 'Acc. def/90'], ['duelos90', 'Duelos/90'], ['duelos_pct', '% duelos'], ['fr90', 'Faltas recib./90']],
+      'Disciplina': [['fc90', 'Faltas com./90'], ['ta', 'Amarillas'], ['tr', 'Rojas'], ['pen_com', 'Pen. cometidos'], ['pen_gan', 'Pen. ganados']],
+      'Arqueros': [['atajadas90', 'Atajadas/90'], ['gc90', 'Goles recib./90'], ['pase_pct', '% pase']],
+      'Nota': [['nota', 'Nota API-Football']]
+    };
+    var state = { set: 'Uso', k: 'min', asc: false };
+    var pctK = { pase_pct: 1, reg_pct: 1, duelos_pct: 1 }, int = { min: 1, pj: 1, tit: 1, ent: 1, sal: 1, g: 1, a: 1, ta: 1, tr: 1, pen_gol: 1, pen_err: 1, pen_com: 1, pen_gan: 1 };
+    function val(j, k) { var v = j[k]; if (k === 'pos') return POS[v] || ''; if (v == null) return '—'; if (typeof v === 'string') return esc(v); if (pctK[k]) return v + '%'; return int[k] ? fmt(v) : fmt(v, 2); }
     function render() {
-      var arr = J.filter(function (j) { return j.min >= 300; }).slice().sort(function (a, b) { var x = a[state.k], y = b[state.k]; if (x == null) return 1; if (y == null) return -1; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * (state.asc ? 1 : -1); });
-      var html = '<thead><tr>' + cols.map(function (c) { return '<th tabindex="0" data-k="' + c[0] + '" aria-sort="' + (state.k === c[0] ? (state.asc ? 'ascending' : 'descending') : 'none') + '">' + c[1] + (state.k === c[0] ? (state.asc ? ' ▲' : ' ▼') : '') + '</th>'; }).join('') + '</tr></thead><tbody>' +
-        arr.map(function (j) { return '<tr><td>' + esc(j.jugador) + '</td><td>' + (POS[j.pos] || '') + '</td><td>' + j.rol + '</td><td>' + fmt(j.min) + '</td><td>' + j.tit + '</td><td>' + j.ent + '</td><td>' + j.sal + '</td><td>' + j.g + '</td><td>' + j.a + '</td><td>' + fmt(j.rem90, 2) + '</td><td>' + fmt(j.clave90, 2) + '</td><td>' + fmt(j.def90, 2) + '</td><td>' + (j.duelos_pct == null ? '—' : j.duelos_pct + '%') + '</td></tr>'; }).join('') + '</tbody>';
-      var t = document.getElementById(tid); if (!t) return; t.innerHTML = html;
+      var cols = base.concat(SETS[state.set]);
+      var arr = J.filter(function (j) { return j.min >= 300 && (state.set !== 'Arqueros' || j.pos === 'Goalkeeper'); }).slice().sort(function (a, b) { var x = a[state.k], y = b[state.k]; if (x == null) return 1; if (y == null) return -1; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * (state.asc ? 1 : -1); });
+      var t = document.getElementById(tid); if (!t) return;
+      t.innerHTML = '<thead><tr>' + cols.map(function (c) { return '<th tabindex="0" data-k="' + c[0] + '" aria-sort="' + (state.k === c[0] ? (state.asc ? 'ascending' : 'descending') : 'none') + '">' + c[1] + (state.k === c[0] ? (state.asc ? ' ▲' : ' ▼') : '') + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        arr.map(function (j) { return '<tr>' + cols.map(function (c) { return '<td>' + val(j, c[0]) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
       [].forEach.call(t.querySelectorAll('th'), function (th) {
         function go() { var k = th.getAttribute('data-k'); if (state.k === k) state.asc = !state.asc; else { state.k = k; state.asc = false; } render(); }
         th.onclick = go; th.onkeydown = function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } };
       });
+      var sg = document.getElementById(sid);
+      if (sg) [].forEach.call(sg.querySelectorAll('button'), function (b) { b.classList.toggle('on', b.getAttribute('data-s') === state.set); b.setAttribute('aria-pressed', b.getAttribute('data-s') === state.set); });
+      var nt = document.getElementById(tid + 'N');
+      if (nt) nt.innerHTML = state.set === 'Nota' ? badge('INFERENCIA') + ' La nota de API-Football es un resumen automático: cambia mucho de partido a partido (r ≈ 0,22) y de un año a otro (r ≈ 0,25). Úsala como pista, nunca para decidir sola.'
+        : state.set === 'Ataque' ? badge('INFERENCIA') + ' % de regate y penales tienen muestras chicas: lee los volúmenes por 90 (remates, pases clave, regates intentados) antes que los porcentajes.'
+        : badge('DATO') + ' Volumen por 90 minutos y % de duelos son las cifras de API-Football que más se repiten de un año a otro (r ≈ 0,8–0,9). "Regateado" no se muestra porque API-Football no lo entrega en Chile.';
     }
-    setTimeout(render, 0);
-    return '<div class="apf-card" style="grid-column:1/-1"><h4>Plantel de Coquimbo · uso y producción por 90 minutos</h4><p class="q">Jugadores con 300 minutos o más en la Liga 2026 (con menos, las cifras por 90 minutos engañan). Haz clic en un encabezado para ordenar. ' +
+    setTimeout(function () {
+      render();
+      var sg = document.getElementById(sid);
+      if (sg) [].forEach.call(sg.querySelectorAll('button'), function (b) { b.onclick = function () { state.set = b.getAttribute('data-s'); if (!J[0].hasOwnProperty(state.k) || ['jugador', 'pos', 'min'].indexOf(state.k) < 0) { state.k = 'min'; state.asc = false; } render(); }; });
+    }, 0);
+    return '<div class="apf-card" style="grid-column:1/-1"><h4>Plantel de Coquimbo · todas las métricas por jugador</h4><p class="q">Jugadores con 300 minutos o más en la Liga 2026 (con menos, las cifras por 90 minutos engañan). Elige un grupo de métricas y haz clic en un encabezado para ordenar. ' +
       '<b>Uso</b>: indiscutido (titular en el 80 % de sus partidos y 75 minutos o más por partido), titular rotativo, revulsivo (la mitad o más de sus partidos entrando desde la banca) o marginal.</p>' +
+      '<div class="apf-seg" id="' + sid + '" role="group" aria-label="Grupo de métricas">' + Object.keys(SETS).map(function (k) { return '<button type="button" data-s="' + k + '">' + k + '</button>'; }).join('') + '</div>' +
       '<div class="apf-sx"><table class="apf-tbl" id="' + tid + '"></table></div>' +
-      '<div class="apf-note">' + badge('DATO') + ' Volumen por 90 minutos (remates, pases clave, acciones defensivas) y % de duelos ganados: son las cifras de API-Football que más se repiten de un año a otro (r ≈ 0,8–0,9), o sea, las más confiables. Las tasas de eficiencia (conversión, % de regate, nota) cambian mucho de un año a otro y por eso no se muestran aquí.</div></div>';
+      '<div class="apf-note" id="' + tid + 'N"></div></div>';
   };
 
   B.reparto = function (sel) {
@@ -263,6 +301,145 @@
     return '<div class="apf-card" style="grid-column:1/-1"><h4>Tabla de la liga · métricas de API-Football</h4><p class="q">Promedios por partido de la Liga 2026. Haz clic en un encabezado para ordenar. Ordenada por <b>cuota de remates</b>: de cada 100 remates del partido, cuántos son del equipo (sobre 50, domina el área rival más de lo que lo dominan).</p>' +
       '<div class="apf-sx"><table class="apf-tbl" id="' + tid + '"></table></div>' +
       '<div class="apf-note">*PJ con estadística de equipo en API-Football (algunos partidos vienen sin ella). <b>Pts vs esperados</b>: puntos reales menos los que "valía" su diferencia de gol (ajuste lineal con Chile 2025 y 2026). Se parece a la suerte en partidos cerrados y casi no se repite de un año a otro, así que avisa de una vuelta a la media, no de una virtud. ' + badge('DATO') + ' en las cifras, ' + badge('INFERENCIA') + ' en los puntos esperados.</div></div>';
+  };
+
+
+  function X() { return (APIF.coquimbo && APIF.coquimbo.extra) || null; }
+  function cmp(v, liga, mejorAlto, d) {
+    if (v == null || liga == null) return '';
+    var dif = v - liga, ok = Math.abs(dif) < 0.05 ? null : ((dif > 0) === mejorAlto);
+    return '<span class="' + (ok == null ? 'apf-eq' : ok ? 'apf-up' : 'apf-dn') + '">' + (ok == null ? '＝' : dif > 0 ? '▲' : '▼') + ' liga ' + fmt(liga, d == null ? 1 : d) + '</span>';
+  }
+
+  B.temporada = function () {
+    var x = X(); if (!x) return '';
+    var t = x.temporada, oc = x.origen_contra;
+    function m(v, l, extra) { return '<div><b>' + v + '</b><span>' + l + '</span>' + (extra ? '<span>' + extra + '</span>' : '') + '</div>'; }
+    return '<div class="apf-card" style="grid-column:1/-1"><h4>Temporada en cifras</h4><p class="q">Resumen de la Liga 2026 que entrega API-Football (' + t.pj + ' partidos con estadística de equipo). La flecha compara con el promedio de los 16 equipos.</p><div class="apf-mini">' +
+      m(t.vallas_invictas.v, 'Vallas invictas', 'local ' + t.vallas_local.v + ' · visita ' + t.vallas_visita.v + ' · ' + cmp(t.vallas_invictas.v, t.vallas_invictas.liga, true)) +
+      m(t.sin_marcar.v, 'Partidos sin marcar', cmp(t.sin_marcar.v, t.sin_marcar.liga, false)) +
+      m(t.over25_favor.v, 'Partidos con 3+ goles propios', cmp(t.over25_favor.v, t.over25_favor.liga, true)) +
+      m(t.over25_contra.v, 'Partidos con 3+ goles recibidos', cmp(t.over25_contra.v, t.over25_contra.liga, false)) +
+      m(t.pen_convertidos.v + ' de ' + (t.pen_convertidos.v + t.pen_errados.v), 'Penales a favor convertidos') +
+      m(oc.penal, 'Goles de penal recibidos', 'de ' + oc.total + ' goles en contra') +
+      m(t.racha_victorias.v, 'Racha más larga de victorias', cmp(t.racha_victorias.v, t.racha_victorias.liga, true)) +
+      m(t.racha_derrotas.v, 'Racha más larga de derrotas', cmp(t.racha_derrotas.v, t.racha_derrotas.liga, false)) +
+      m(esc(t.biggest_wins_home || '—'), 'Mayor victoria de local') +
+      m(esc(t.biggest_wins_away || '—'), 'Mayor victoria de visita (local-visita)') +
+      m(esc(t.biggest_loses_away || '—'), 'Peor derrota de visita (local-visita)') +
+      m(esc(t.biggest_loses_home || '—'), 'Peor derrota de local') +
+      '</div><div class="lec">' + badge('DATO') + ' Marcadores escritos como local-visita, igual que en API-Football.</div></div>';
+  };
+
+  B.promedios = function () {
+    var x = X(); if (!x) return '';
+    var e = eq(COQ), L = APIF.liga;
+    var filas = [
+      { l: 'Remates', v: e.rem_f, liga: L.rem_f, r: rank('rem_f', COQ) },
+      { l: 'Remates al arco', v: e.arco_f, liga: L.arco_f, r: rank('arco_f', COQ) },
+      { l: 'Remates concedidos', v: e.rem_c, liga: null, r: rank('rem_c', COQ, true), menor: true },
+      { l: 'Posesión (%)', v: e.posesion, liga: L.posesion, r: rank('posesion', COQ) }
+    ].concat(x.promedios.map(function (p) { return { l: p.l, v: p.v, liga: p.liga, r: p.rank }; }));
+    var menos = { 'Faltas cometidas': 1, 'Amarillas': 1, 'Rojas': 1, 'Remates concedidos': 1 };
+    var rows = filas.map(function (f) {
+      return '<tr><td>' + f.l + '</td><td>' + fmt(f.v, 1) + '</td><td>' + (f.liga == null ? '—' : fmt(f.liga, 1)) + '</td><td>' + (f.r ? f.r + 'º' : '—') + (menos[f.l] ? ' <span class="apf-src">(1º = menos)</span>' : '') + '</td></tr>';
+    }).join('');
+    return '<div class="apf-card"><h4>Promedios por partido · Coquimbo vs. liga</h4><p class="q">Todas las estadísticas de equipo que API-Football da por partido. El puesto ordena de mayor a menor entre los 16.</p>' +
+      '<div class="apf-sx"><table class="apf-tbl"><thead><tr><th>Métrica</th><th>Coquimbo</th><th>Liga</th><th>Puesto</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<div class="lec">' + badge('DATO') + ' Atajadas altas no siempre es bueno: también dicen que el rival llega al arco.</div></div>';
+  };
+
+  B.goleadores = function () {
+    var x = X(); if (!x) return '';
+    var og = x.origen_goles;
+    var rows = x.goleadores.map(function (g) {
+      return '<tr><td>' + esc(g.jugador) + '</td><td>' + g.goles + '</td><td>' + (g.penal || '') + '</td><td><div class="apf-tl" title="Minutos de sus goles">' +
+        g.min.map(function (m) { return '<i style="left:' + Math.min(100, m / 95 * 100) + '%" title="' + m + '\''+'"></i>'; }).join('') + '</div></td></tr>';
+    }).join('');
+    var soc = x.sociedades.slice(0, 6).map(function (s) { return '<li>' + esc(s.da) + ' → ' + esc(s.recibe) + ' <b>' + s.n + '</b></li>'; }).join('');
+    return '<div class="apf-card" style="grid-column:1/-1"><h4>Quién marca, cuándo y con quién</h4><p class="q">Goles de Liga según los eventos de cada partido. La barra va del minuto 0 al 90: cada punto es un gol.</p>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px"><div class="apf-sx"><table class="apf-tbl"><thead><tr><th>Jugador</th><th>Goles</th><th>De penal</th><th style="text-align:left;min-width:180px">Minuto de cada gol (0 → 90)</th></tr></thead><tbody>' + rows + '</tbody></table></div><div>' +
+      '<div class="lec">' + badge('DATO') + ' Origen: ' + og.jugada + ' en jugada, ' + og.penal + ' de penal y ' + og.autogol_rival + ' autogoles del rival; ' + og.con_asistencia + ' de los ' + og.total + ' llegaron con asistencia. Penales fallados: ' + x.pen_fallados + '.</div>' +
+      '<h4 style="margin-top:12px;font-size:15px">Sociedades: quién asiste a quién</h4><ul style="margin:4px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6">' + soc + '</ul></div></div></div>';
+  };
+
+  B.tarjetas = function () {
+    var x = X(); if (!x) return '';
+    var id = 'apfTj' + (++uid), t = x.temporada;
+    var TR = ["0-15'", "16-30'", "31-45'", "46-60'", "61-75'", "76-90'", "90+'"];
+    setTimeout(function () {
+      chart(id, { type: 'bar', data: { labels: TR, datasets: [
+        { label: 'Amarillas', data: t.amarillas_tramo, backgroundColor: T.marca },
+        { label: 'Rojas', data: t.rojas_tramo, backgroundColor: T.neg },
+        { type: 'line', label: 'Amarillas · promedio liga', data: t.amarillas_tramo_liga, borderColor: T.neutro, borderDash: [5, 4], pointRadius: 0 }
+      ] }, options: { maintainAspectRatio: false, scales: { y: { beginAtZero: true } } } });
+    }, 0);
+    var MOT = { 'Foul': 'falta', 'Argument': 'protestar', 'Simulation': 'simulación', 'Violent conduct': 'conducta violenta', 'Professional foul last man': 'último hombre', 'Time wasting': 'hacer tiempo', 'Unsportsmanlike conduct': 'antideportiva', 'Dissent': 'desaprobación', 'Sin detalle': 'sin detalle' };
+    var mot = Object.keys(x.motivos_tarjeta).map(function (k) { return (MOT[k] || k) + ' ' + x.motivos_tarjeta[k]; }).join(' · ');
+    var rows = x.tarjetas.slice(0, 8).map(function (j) { return '<tr><td>' + esc(j.jugador) + '</td><td>' + j.am + '</td><td>' + j.ro + '</td></tr>'; }).join('');
+    return '<div class="apf-card"><h4>Disciplina: cuándo y quién</h4><p class="q">Tarjetas por tramo del partido (dato de temporada) y los más amonestados (eventos).</p><div class="apf-cw"><canvas id="' + id + '"></canvas></div>' +
+      '<div class="apf-sx" style="margin-top:8px"><table class="apf-tbl"><thead><tr><th>Jugador</th><th>Amarillas</th><th>Rojas</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<div class="lec">' + badge('DATO') + ' Motivos: ' + esc(mot) + '. ' + badge('INFERENCIA') + ' Las faltas explican casi todas las tarjetas; las de protestar son las más fáciles de evitar.</div></div>';
+  };
+
+  B.cambios = function () {
+    var x = X(); if (!x) return '';
+    var c = x.cambios, b = x.banca;
+    var l1 = c.mas_sustituidos.map(function (j) { return esc(j.jugador) + ' (' + j.n + ')'; }).join(', ');
+    var l2 = c.mas_ingresos.map(function (j) { return esc(j.jugador) + ' (' + j.n + ')'; }).join(', ');
+    return '<div class="apf-card"><h4>Cambios y banca</h4><p class="q">Cómo y cuándo mueve el banco el cuerpo técnico. En los eventos de API-Football, en cada cambio "jugador" es el que sale y "asistencia" el que entra.</p><div class="apf-mini">' +
+      '<div><b>' + fmt(c.primer_cambio_min) + '\'</b><span>Minuto medio del primer cambio</span><span>' + cmp(c.primer_cambio_min, c.primer_cambio_liga, false, 0) + '</span></div>' +
+      '<div><b>' + fmt(c.por_partido, 1) + '</b><span>Cambios por partido</span><span>' + cmp(c.por_partido, c.por_partido_liga, true) + '</span></div>' +
+      '<div><b>' + c.antes_60 + '</b><span>Cambios antes del 60\' (de ' + c.total + ')</span></div>' +
+      '<div><b>' + b.goles + ' + ' + b.asist + '</b><span>Goles + asistencias de los que entraron</span><span>en ' + fmt(b.min) + ' minutos</span></div>' +
+      '</div><div class="lec">' + badge('DATO') + ' Más veces reemplazados: ' + l1 + '. Más veces ingresados: ' + l2 + '.</div></div>';
+  };
+
+  B.minutos = function () {
+    var x = X(); if (!x) return '';
+    var M = x.minutos;
+    var head = '<tr><th></th>' + M.partidos.map(function (p) { return '<th class="r">' + esc(p) + '</th>'; }).join('') + '</tr>';
+    var rows = M.filas.map(function (f) {
+      return '<tr><td class="n">' + esc(f.jugador) + '</td>' + f.m.map(function (v, i) {
+        if (v == null) return '<td style="background:rgba(255,255,255,.03)"></td>';
+        var a = 0.18 + 0.82 * Math.min(1, v / 90), tit = f.t[i];
+        return '<td title="' + v + '\' ' + (tit ? 'titular' : 'entró') + '" style="background:' + (tit ? 'rgba(43,179,168,' + a + ')' : 'rgba(255,210,31,' + a + ')') + ';color:#0d131a">' + v + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+    return '<div class="apf-card" style="grid-column:1/-1"><h4>Minutos por partido · quién jugó cada fecha</h4><p class="q">Cada fila es un jugador y cada columna un partido de Liga. <span style="color:#3fd0c4">Teal</span> = titular, <span style="color:#ffd21f">dorado</span> = entró desde la banca; más intenso = más minutos. Vacío = no jugó.</p>' +
+      '<div class="apf-sx"><table class="apf-hm" style="border-collapse:collapse">' + head + rows + '</table></div>' +
+      '<div class="lec">' + badge('DATO') + ' Sirve para ver rotaciones, lesiones o sanciones y cuándo se consolidó un once.</div></div>';
+  };
+
+  B.comparativa = function () {
+    var C = APIF.coquimbo && APIF.coquimbo.comparativa; if (!C) return '';
+    var menos = { gc_pj: 1, rem_c: 1, area_pct_c: 1, faltas: 1, amarillas: 1, pts_perdidos_ganando: 1 };
+    var rows = C.filas.map(function (f) {
+      var d = (f.a == null || f.b == null) ? null : f.b - f.a, ok = d == null || Math.abs(d) < 0.005 ? null : ((d > 0) !== !!menos[f.k]);
+      return '<tr><td>' + f.l + '</td><td>' + fmt(f.a, 2) + '</td><td>' + fmt(f.b, 2) + '</td><td class="' + (ok == null ? 'apf-eq' : ok ? 'apf-up' : 'apf-dn') + '">' + (d == null ? '—' : (d > 0 ? '▲ +' : '▼ ') + fmt(d, 2)) + '</td></tr>';
+    }).join('');
+    return '<div class="apf-card"><h4>' + C.anios[0] + ' vs. ' + C.anios[1] + ' · mismo cálculo</h4><p class="q">Coquimbo en la Liga de ' + C.anios[0] + ' (campeón) y de ' + C.anios[1] + ', con las mismas fórmulas. Verde = mejoró, rojo = empeoró.</p>' +
+      '<div class="apf-sx"><table class="apf-tbl"><thead><tr><th>Métrica</th><th>' + C.anios[0] + '</th><th>' + C.anios[1] + '</th><th>Cambio</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<div class="lec">' + badge('DATO') + ' ' + badge('INFERENCIA') + ' El ataque se mantuvo; lo que cambió fue la defensa: más remates concedidos, más tiros rivales desde el área, más puntos perdidos estando arriba y menos estabilidad del once.</div></div>';
+  };
+
+  B.tablas = function () {
+    var a = B.comparativa(), b = B.promedios(); if (!a && !b) return '';
+    return '<div style="grid-column:1/-1;min-width:0"><div class="apf-grid" style="grid-template-columns:repeat(auto-fit,minmax(380px,1fr))">' + a + b + '</div></div>';
+  };
+
+  B.partidosTabla = function () {
+    var P = (APIF.coquimbo && APIF.coquimbo.partidos) || []; if (!P.length) return '';
+    var cols = [['Fecha', function (p) { return p.fecha.slice(8, 10) + '-' + p.fecha.slice(5, 7); }], ['Rival', function (p) { return esc(p.rival) + ' (' + p.ven + ')'; }],
+      ['Res.', function (p) { return '<b style="color:' + (p.res === 'W' ? '#38d98a' : p.res === 'D' ? '#aab8c4' : '#ff8a6b') + '">' + p.gf + '-' + p.gc + '</b>'; }],
+      ['Form.', function (p) { return p.formacion || '—'; }], ['Pos.%', function (p) { return fmt(p.posesion); }], ['Rem.', function (p) { return fmt(p.rem_f) + '-' + fmt(p.rem_c); }],
+      ['Al arco', function (p) { return fmt(p.arco_f) + '-' + fmt(p.arco_c); }], ['En área', function (p) { return fmt(p.area_f) + '-' + fmt(p.area_c); }],
+      ['Pases', function (p) { return fmt(p.pases); }], ['% pase', function (p) { return p.pase_pct == null ? '—' : p.pase_pct + '%'; }], ['Córners', function (p) { return fmt(p.corners); }],
+      ['Faltas', function (p) { return fmt(p.faltas); }], ['TA', function (p) { return fmt(p.amarillas); }], ['TR', function (p) { return p.rojas ? p.rojas : '—'; }],
+      ['Atajadas', function (p) { return fmt(p.atajadas); }], ['xG', function (p) { return p.xg == null ? '<span class="apf-src">s/d</span>' : fmt(p.xg, 2); }]];
+    var rows = P.map(function (p) { return '<tr>' + cols.map(function (c) { return '<td>' + c[1](p) + '</td>'; }).join('') + '</tr>'; }).join('');
+    return '<div class="apf-card" style="grid-column:1/-1"><h4>Partido a partido · todas las estadísticas de equipo</h4><p class="q">Pares "a favor-en contra". (L) local, (V) visita. El xG de API-Football solo viene en algunos partidos (s/d = sin dato); el xG de referencia sigue siendo el de Wyscout.</p>' +
+      '<div class="apf-sx"><table class="apf-tbl"><thead><tr>' + cols.map(function (c) { return '<th>' + c[0] + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div></div>';
   };
 
   // ---------- montaje ----------

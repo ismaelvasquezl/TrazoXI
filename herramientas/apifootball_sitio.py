@@ -107,15 +107,7 @@ def marcador_en_el_tiempo(ev, partidos):
     return out, descuadres
 
 
-def main():
-    if len(sys.argv) < 2:
-        print(__doc__)
-        sys.exit(1)
-    base = Path(sys.argv[1])
-    anio = int(sys.argv[2]) if len(sys.argv) > 2 else 2026
-    if not (base / f"chile_{anio}_partidos.csv").exists():
-        print(f"No encuentro chile_{anio}_partidos.csv en {base}: no cambio nada.")
-        return
+def calcular(base, anio):
     D = cargar(base, anio)
     P = D["partidos"].copy()
     # solo fase regular (API-Football agrega partidos extra como "Final")
@@ -234,6 +226,15 @@ def main():
             "arco_f": None if pd.isna(row.shots_on_goal) else int(row.shots_on_goal),
             "arco_c": None if pd.isna(row.arco_c) else int(row.arco_c),
             "posesion": r(row.ball_possession, 0),
+            "pases": None if pd.isna(row.total_passes) else int(row.total_passes),
+            "pase_pct": r(row.passes_pct, 0),
+            "corners": None if pd.isna(row.corner_kicks) else int(row.corner_kicks),
+            "faltas": None if pd.isna(row.fouls) else int(row.fouls),
+            "amarillas": None if pd.isna(row.yellow_cards) else int(row.yellow_cards),
+            "rojas": None if pd.isna(row.red_cards) else int(row.red_cards),
+            "atajadas": None if pd.isna(row.goalkeeper_saves) else int(row.goalkeeper_saves),
+            "offsides": None if pd.isna(row.offsides) else int(row.offsides),
+            "xg": r(row.expected_goals, 2),
             "formacion": form.get(row.apif_partido_id) if isinstance(form.get(row.apif_partido_id), str) else None,
         })
     por_form = defaultdict(lambda: [0, 0, 0, 0])
@@ -277,6 +278,17 @@ def main():
             "duelos_pct": r(j.duels_won / j.duels_total * 100, 0) if j.duels_total and not pd.isna(j.duels_total) else None,
             "def90": p90((j.tackles_total if not pd.isna(j.tackles_total) else 0) + (j.tackles_interceptions if not pd.isna(j.tackles_interceptions) else 0) + (j.tackles_blocks if not pd.isna(j.tackles_blocks) else 0)),
             "nota": r(j.games_rating, 2) if not pd.isna(j.games_rating) else None,
+            "pases90": p90(j.passes_total), "pase_pct": None if pd.isna(j.passes_accuracy) else int(j.passes_accuracy),
+            "arco90": p90(j.shots_on),
+            "reg_int90": p90(j.dribbles_attempts),
+            "reg_pct": r(j.dribbles_success / j.dribbles_attempts * 100, 0) if not pd.isna(j.dribbles_attempts) and j.dribbles_attempts else None,
+            "duelos90": p90(j.duels_total),
+            "fc90": p90(j.fouls_committed), "fr90": p90(j.fouls_drawn),
+            "ta": int(0 if pd.isna(j.cards_yellow) else j.cards_yellow), "tr": int((0 if pd.isna(j.cards_red) else j.cards_red) + (0 if pd.isna(j.cards_yellowred) else j.cards_yellowred)),
+            "pen_gan": int(0 if pd.isna(j.penalty_won) else j.penalty_won), "pen_com": int(0 if pd.isna(j.penalty_commited) else j.penalty_commited),
+            "pen_gol": int(0 if pd.isna(j.penalty_scored) else j.penalty_scored), "pen_err": int(0 if pd.isna(j.penalty_missed) else j.penalty_missed),
+            "atajadas90": p90(j.goals_saves) if j.games_position == "Goalkeeper" else None,
+            "gc90": p90(j.goals_conceded) if j.games_position == "Goalkeeper" else None,
         })
 
     # promedios de liga
@@ -304,6 +316,26 @@ def main():
         "equipos": equipos,
         "coquimbo": {"partidos": partidos, "formaciones": formaciones, "jugadores": jugadores},
     }
+    salida["coquimbo"]["extra"] = extra_coquimbo(D, P, equipos)
+    return salida
+
+
+def main():
+    if len(sys.argv) < 2:
+        print(__doc__)
+        sys.exit(1)
+    base = Path(sys.argv[1])
+    anio = int(sys.argv[2]) if len(sys.argv) > 2 else 2026
+    if not (base / f"chile_{anio}_partidos.csv").exists():
+        print(f"No encuentro chile_{anio}_partidos.csv en {base}: no cambio nada.")
+        return
+    salida = calcular(base, anio)
+    # comparación con la temporada anterior (si está descargada)
+    if (base / f"chile_{anio - 1}_partidos.csv").exists():
+        prev = calcular(base, anio - 1)
+        salida["coquimbo"]["comparativa"] = comparativa(prev, salida)
+    equipos = salida["equipos"]; partidos = salida["coquimbo"]["partidos"]; jugadores = salida["coquimbo"]["jugadores"]
+    desc = salida["meta"]["descuadres_marcador"]
     destino = RAIZ / "apifootball_liga.js"
     destino.write_text(
         "/* Generado por herramientas/apifootball_sitio.py — no editar a mano. */\n"
@@ -311,6 +343,148 @@ def main():
         encoding="utf-8")
     print(f"OK {destino.name}: {len(equipos)} equipos, {len(partidos)} partidos de Coquimbo, "
           f"{len(jugadores)} jugadores; descuadres de marcador: {desc}")
+
+
+def _num(v):
+    try:
+        if v is None or (isinstance(v, float) and math.isnan(v)):
+            return None
+        return float(str(v).replace("%", ""))
+    except ValueError:
+        return None
+
+
+def extra_coquimbo(D, P, equipos):
+    """Todo lo demás que API-Football entrega para Coquimbo (temporada, eventos, cambios, minutos)."""
+    EQ = D["equipos"].set_index("equipo")
+    out = {}
+    # --- A. resumen de temporada (teams/statistics) con promedio de liga ---
+    campos = {
+        "vallas_invictas": "clean_sheet_total", "vallas_local": "clean_sheet_home", "vallas_visita": "clean_sheet_away",
+        "sin_marcar": "failed_to_score_total", "pen_convertidos": "penalty_scored_total", "pen_errados": "penalty_missed_total",
+        "racha_victorias": "biggest_streak_wins", "racha_empates": "biggest_streak_draws", "racha_derrotas": "biggest_streak_loses",
+        "over25_favor": "goals_for_under_over_2.5_over", "over25_contra": "goals_against_under_over_2.5_over",
+    }
+    temp = {}
+    for k, c in campos.items():
+        vals = [_num(v) for v in EQ[c]] if c in EQ.columns else []
+        vals = [0.0 if v is None else v for v in vals]
+        me = _num(EQ.loc[COQ, c]) if c in EQ.columns else None
+        temp[k] = {"v": 0 if me is None else int(me), "liga": r(sum(vals) / len(vals), 1) if vals else None,
+                   "rank": 1 + sum(1 for v in vals if v > (me or 0))}
+    temp["pj"] = int(_num(EQ.loc[COQ, "fixtures_played_total"]) or 0)
+    for k in ["biggest_wins_home", "biggest_wins_away", "biggest_loses_home", "biggest_loses_away"]:
+        temp[k] = None if pd.isna(EQ.loc[COQ, k]) else str(EQ.loc[COQ, k])
+    tr = ["0-15", "16-30", "31-45", "46-60", "61-75", "76-90", "91-105"]
+    temp["amarillas_tramo"] = [int(_num(EQ.loc[COQ, f"cards_yellow_{t}_total"]) or 0) for t in tr]
+    temp["rojas_tramo"] = [int(_num(EQ.loc[COQ, f"cards_red_{t}_total"]) or 0) for t in tr]
+    temp["amarillas_tramo_liga"] = [r(sum((_num(v) or 0) for v in EQ[f"cards_yellow_{t}_total"]) / len(EQ), 1) for t in tr]
+    out["temporada"] = temp
+
+    # --- B. promedios por partido vs liga (team statistics por partido) ---
+    cols = {"total_passes": "Pases", "passes_pct": "% de pase", "corner_kicks": "Córners", "offsides": "Fueras de juego",
+            "fouls": "Faltas cometidas", "yellow_cards": "Amarillas", "red_cards": "Rojas", "goalkeeper_saves": "Atajadas",
+            "blocked_shots": "Remates bloqueados", "shots_outsidebox": "Remates desde fuera del área", "free_kicks": "Tiros libres"}
+    prom = []
+    g = P.groupby("equipo")
+    for c, lbl in cols.items():
+        if c not in P.columns:
+            continue
+        m = pd.to_numeric(P[c], errors="coerce").groupby(P.equipo).mean()
+        if COQ not in m.index or pd.isna(m[COQ]):
+            continue
+        orden = m.dropna().sort_values(ascending=False)
+        prom.append({"k": c, "l": lbl, "v": r(m[COQ], 1), "liga": r(orden.mean(), 1),
+                     "rank": int(list(orden.index).index(COQ) + 1), "n": int(len(orden))})
+    out["promedios"] = prom
+
+    # --- C. eventos: goles, asociaciones, tarjetas, cambios ---
+    # nombres: API-Football escribe distinto al mismo jugador según el partido; se usa el de la ficha de temporada
+    NOMJ = {int(k): v for k, v in D["jug"].drop_duplicates("apif_jugador_id").set_index("apif_jugador_id").jugador.items()}
+    def nj(i, alt):
+        try:
+            return NOMJ.get(int(i), alt)
+        except (TypeError, ValueError):
+            return alt
+    ev = D["eventos"].copy()
+    ev = ev[ev.apif_partido_id.isin(P.apif_partido_id.unique())]
+    ev["jugador"] = [nj(i, a) for i, a in zip(ev.apif_jugador_id, ev.jugador)]
+    ev["asistencia"] = [a if pd.isna(a) else nj(i, a) for i, a in zip(ev.asistencia_id, ev.asistencia)]
+    mine = ev[ev.equipo == COQ]
+    goles = mine[(mine.tipo == "Goal") & (mine.detalle != "Missed Penalty")]
+    propios = goles[goles.detalle != "Own Goal"]
+    gol = []
+    for jug, gg in propios.groupby("jugador"):
+        gol.append({"jugador": jug, "goles": int(len(gg)), "penal": int((gg.detalle == "Penalty").sum()),
+                    "min": sorted(int(m) for m in gg.minuto)})
+    gol.sort(key=lambda x: (-x["goles"], x["jugador"]))
+    out["goleadores"] = gol
+    asoc = propios[propios.asistencia.notna()].groupby(["asistencia", "jugador"]).size().sort_values(ascending=False)
+    out["sociedades"] = [{"da": a, "recibe": b, "n": int(n)} for (a, b), n in asoc.head(10).items()]
+    out["origen_goles"] = {"jugada": int((propios.detalle == "Normal Goal").sum()), "penal": int((propios.detalle == "Penalty").sum()),
+                           "autogol_rival": int((goles.detalle == "Own Goal").sum()),
+                           "con_asistencia": int(propios.asistencia.notna().sum()), "total": int(len(goles))}
+    contra = ev[(ev.rival == COQ) & (ev.tipo == "Goal") & (ev.detalle != "Missed Penalty")]
+    out["origen_contra"] = {"jugada": int((contra.detalle == "Normal Goal").sum()), "penal": int((contra.detalle == "Penalty").sum()),
+                            "autogol_propio": int((contra.detalle == "Own Goal").sum()), "total": int(len(contra))}
+    out["pen_fallados"] = int(((mine.tipo == "Goal") & (mine.detalle == "Missed Penalty")).sum())
+    cards = mine[mine.tipo == "Card"]
+    tarj = []
+    for jug, gg in cards.groupby("jugador"):
+        tarj.append({"jugador": jug, "am": int((gg.detalle == "Yellow Card").sum()), "ro": int((gg.detalle == "Red Card").sum()),
+                     "motivos": {str(k): int(v) for k, v in gg.comentario.fillna("Sin detalle").value_counts().items()}})
+    tarj.sort(key=lambda x: (-(x["ro"] * 3 + x["am"]), x["jugador"]))
+    out["tarjetas"] = tarj[:12]
+    out["motivos_tarjeta"] = {str(k): int(v) for k, v in cards.comentario.fillna("Sin detalle").value_counts().items()}
+    # cambios (en subst: jugador = sale, asistencia = entra)
+    sub = mine[mine.tipo == "subst"].copy()
+    sub["t"] = sub.minuto + sub.adicional.fillna(0)
+    prim = sub.groupby("apif_partido_id").t.min()
+    liga_sub = ev[ev.tipo == "subst"].copy(); liga_sub["t"] = liga_sub.minuto + liga_sub.adicional.fillna(0)
+    prim_l = liga_sub.groupby(["apif_partido_id", "equipo"]).t.min()
+    n_l = liga_sub.groupby(["apif_partido_id", "equipo"]).size()
+    out["cambios"] = {
+        "primer_cambio_min": r(prim.mean(), 0), "primer_cambio_liga": r(prim_l.mean(), 0),
+        "por_partido": r(sub.groupby("apif_partido_id").size().mean(), 1), "por_partido_liga": r(n_l.mean(), 1),
+        "antes_60": int((sub.t < 60).sum()), "total": int(len(sub)),
+        "mas_sustituidos": [{"jugador": k, "n": int(v)} for k, v in sub.jugador.value_counts().head(6).items()],
+        "mas_ingresos": [{"jugador": k, "n": int(v)} for k, v in sub.asistencia.value_counts().head(6).items()],
+    }
+    # goles y asistencias de quienes entraron desde la banca
+    pj = D["pj"]; pjc = pj[(pj.equipo == COQ) & (pj.apif_partido_id.isin(P.apif_partido_id.unique()))].copy()
+    pjc["jugador"] = [nj(i, a) for i, a in zip(pjc.apif_jugador_id, pjc.jugador)]
+    pjc = pjc[pjc.games_minutes.fillna(0) > 0]
+    banca = pjc[pjc.games_substitute == True]
+    out["banca"] = {"goles": int(banca.goals_total.fillna(0).sum()), "asist": int(banca.goals_assists.fillna(0).sum()),
+                    "min": int(banca.games_minutes.fillna(0).sum())}
+    # --- D. matriz de minutos (jugador x partido) ---
+    Pc = P[P.equipo == COQ].sort_values("fecha")
+    ids = list(Pc.apif_partido_id)
+    mins = pjc.pivot_table(index="jugador", columns="apif_partido_id", values="games_minutes", aggfunc="sum")
+    tit = pjc[pjc.games_substitute == False].pivot_table(index="jugador", columns="apif_partido_id", values="games_minutes", aggfunc="count")
+    orden = mins.sum(axis=1).sort_values(ascending=False).head(24).index
+    out["minutos"] = {"partidos": [("F" + str(row.ronda).split("-")[-1].strip()) + " " + nom(row.rival) for _, row in Pc.iterrows()],
+                      "filas": [{"jugador": j, "m": [None if pd.isna(mins.loc[j].get(i)) else int(mins.loc[j].get(i)) for i in ids],
+                                 "t": [bool(j in tit.index and not pd.isna(tit.loc[j].get(i))) for i in ids]} for j in orden]}
+    # --- E. nota media por partido (solo como referencia) ---
+    nota = pjc.groupby("apif_partido_id").games_rating.mean()
+    out["nota_equipo"] = [r(nota.get(i), 2) for i in ids]
+    return out
+
+
+def comparativa(prev, cur):
+    """Coquimbo 2025 vs 2026 con las mismas métricas de equipo."""
+    a = next(e for e in prev["equipos"] if e["equipo"] == COQ)
+    b = next(e for e in cur["equipos"] if e["equipo"] == COQ)
+    ks = [("pts_pj", "Puntos por partido"), ("gf_pj", "Goles a favor por partido"), ("gc_pj", "Goles en contra por partido"),
+          ("rem_f", "Remates por partido"), ("rem_c", "Remates concedidos"), ("cuota_rem", "Cuota de remates (%)"),
+          ("arco_f", "Remates al arco"), ("area_pct_f", "% remates dentro del área"), ("area_pct_c", "% rival dentro del área"),
+          ("posesion", "Posesión (%)"), ("corn_f", "Córners"), ("faltas", "Faltas"), ("amarillas", "Amarillas"),
+          ("xi_pct", "Estabilidad del XI (%)"), ("pts_perdidos_ganando", "Puntos perdidos ganando"), ("ga_banca", "G+A desde la banca")]
+    for e in (a, b):
+        e["pts_pj"] = r(e["pts"] / e["pj"], 2); e["gf_pj"] = r(e["gf"] / e["pj"], 2); e["gc_pj"] = r(e["gc"] / e["pj"], 2)
+    return {"anios": [prev["meta"]["temporada"], cur["meta"]["temporada"]],
+            "filas": [{"k": k, "l": l, "a": a.get(k), "b": b.get(k)} for k, l in ks]}
 
 
 if __name__ == "__main__":
