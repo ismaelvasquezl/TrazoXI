@@ -223,7 +223,7 @@
   <section class="view" id="v-fases"></section>
   <section class="view" id="v-mapas"></section>
   <section class="view" id="v-apif"><h2>Temporada completa · API-Football</h2>
-    <p class="sub" style="margin:0 0 10px">Complementa el autoanálisis Hudl (últimos partidos) con la temporada entera de Liga 2026: cuándo recibimos los goles, cómo cuidamos las ventajas, cómo usamos el plantel y qué rinde cada dibujo.</p>
+    <p class="sub" style="margin:0 0 10px">Complementa el autoanálisis Hudl (últimos partidos) con todo lo que API-Football entrega de la Liga 2026: resumen de temporada, comparación con 2025, cada estadística de equipo por partido, goles y sociedades, disciplina, cambios, minutos de cada jugador por fecha y el plantel completo por 90 minutos. Lo que es poco confiable (xG de API-Football, nota, porcentajes con muestra chica) va marcado.</p>
     <div id="apifNos"></div></section>
 </main>
 <div class="ov" id="ov"><div class="modal" id="modalBox"></div></div>
@@ -581,7 +581,7 @@ function metJugTable(d){const p=N.players.find(x=>x.d===d),serie=PM.jug[String(d
   $('#metjbody').innerHTML=`<div class="scroll-x"><table class="mt"><caption>#${p.d} ${esc(p.n)} · ${esc(p.pos)}</caption>${head}${rows}</table></div>`;
 }
 /* Lazy render: solo la vista activa al inicio; el resto se dibuja al abrir su pestaña (mucho más ágil en móvil). */
-const RENDERV={resumen:renderResumen,GK:()=>renderGroup('GK'),DEF:()=>renderGroup('DEF'),LAT:()=>renderGroup('LAT'),VOL:()=>renderGroup('VOL'),DEL:()=>renderGroup('DEL'),informe:renderInforme,campo:renderCampo,metricas:renderMetricas,fases:renderFases,mapas:renderMapas,apif:()=>{if(window.APFUI)APFUI.montar('#apifNos',{equipo:'Coquimbo Unido',bloques:['kpis','tramos','ventajas','partidos','formaciones','reparto','plantel']});}};
+const RENDERV={resumen:renderResumen,GK:()=>renderGroup('GK'),DEF:()=>renderGroup('DEF'),LAT:()=>renderGroup('LAT'),VOL:()=>renderGroup('VOL'),DEL:()=>renderGroup('DEL'),informe:renderInforme,campo:renderCampo,metricas:renderMetricas,fases:renderFases,mapas:renderMapas,apif:()=>{if(window.APFUI)APFUI.montar('#apifNos',{equipo:'Coquimbo Unido',bloques:['kpis','temporada','tablas','tramos','ventajas','partidos','calidad','localia','goleadores','tarjetas','cambios','formaciones','reparto','partidosTabla','minutos','plantel']});}};
 const viewDone={};
 function showView(v){ if(viewDone[v])return; viewDone[v]=true; try{(RENDERV[v]||function(){})();}catch(e){console.error('render '+v,e);} }
 showView('resumen');
