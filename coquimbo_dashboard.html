@@ -6,6 +6,7 @@
 <title>Coquimbo Unido · Dossier de Rendimiento 2026 (Liga de Primera)</title>
 <script src="trazoxi_guard.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="trazoxi_charts.js"></script>
 <style>
   :root{
     --navy:#0b2a5b;--navy2:#123a75;--panel:#16407e;--gold:#ffd200;--gold-d:#e0b400;
@@ -234,7 +235,7 @@
 <script src="coquimbo_data.js"></script>
 <script>
 const C={navy:'#0b2a5b',gold:'#ffd200',goldD:'#e0b400',mut:'#a7c0e6',green:'#3ad494',amber:'#ffcf5c',red:'#ff6b6b',grid:'rgba(255,255,255,.08)'};
-Chart.defaults.color=C.mut;Chart.defaults.font.family="'Segoe UI',sans-serif";Chart.defaults.plugins.legend.labels.boxWidth=12;
+Chart.defaults.color=C.mut;Chart.defaults.font.family=window.TrazoCharts?TrazoCharts.fuente:"'Segoe UI',sans-serif";Chart.defaults.plugins.legend.labels.boxWidth=12;
 const $=s=>document.querySelector(s);
 const posColor={GK:'#c9a3ff',DF:'#8ec5ff',MF:'#8bf0c9',FW:'#ffd200'};
 const P=COQ.players, T=COQ.team, O=COQ.opp;

@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="trazoxi_fx.css">
 <script src="trazoxi_guard.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="trazoxi_charts.js"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Oswald:wght@400;500;600;700&family=Pirata+One&family=Inter:wght@400;500;600;700&display=swap');
   :root{
@@ -729,7 +730,7 @@
 <script src="wyscout_acumulado.js"></script>
 <script>
 const C={gold:'#ffd200',blue:'#7fb0ff',mut:'#b7b7ad',green:'#4ad991',amber:'#ffcf5c',red:'#ff6b6b',grid:'rgba(255,210,0,.10)'};
-Chart.defaults.color=C.mut;Chart.defaults.font.family="'Segoe UI',sans-serif";Chart.defaults.plugins.legend.labels.boxWidth=12;
+Chart.defaults.color=C.mut;Chart.defaults.font.family=window.TrazoCharts?TrazoCharts.fuente:"'Segoe UI',sans-serif";Chart.defaults.plugins.legend.labels.boxWidth=12;
 const $=s=>document.querySelector(s), R=REPORTES;
 /* buscador datalabs (API-Football): cruza por equipo + apellido → 2ª fuente (ratingAPI, win%) */
 const DL_ALIAS={"U. La Calera":"Unión La Calera","U. Católica":"Universidad Católica","U. de Chile":"Universidad de Chile","U. de Concepción":"Universidad de Concepción","Concepcion":"D. Concepción"};
