@@ -12,6 +12,8 @@
 <script src="nosotros_partidos.js"></script>
 <script src="wyscout_acumulado.js"></script>
 <script src="liga_wyscout.js"></script>
+<script src="apifootball_liga.js"></script>
+<script src="apifootball_ui.js"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
   :root{--bg0:#0a0d11;--bg1:#0e1319;--panel:#151b22;--panel2:#1b222b;--panel3:#212a34;--gold:#ffd21f;--gold2:#e8bd00;--gold-ink:#0a0d11;
@@ -192,7 +194,7 @@
 </head>
 <body>
 <div class="stickytop">
-<header><div class="hin"><div class="brand"><span class="crest"></span>LECTURA DE NOSOTROS · COQUIMBO UNIDO <span style="color:var(--mut);font-size:10px;font-weight:700;letter-spacing:1px;margin-left:4px">por TrazoXI</span></div><a class="back" href="index_conapi.html">← Dashboard</a></div></header>
+<header><div class="hin"><div class="brand"><span class="crest"></span>LECTURA DE NOSOTROS · COQUIMBO UNIDO <span style="color:var(--mut);font-size:10px;font-weight:700;letter-spacing:1px;margin-left:4px">por TrazoXI</span></div><a class="back" href="index.html">← Dashboard</a></div></header>
 <nav class="tabs"><div class="tabsin" id="tabs">
   <button class="tab active" data-v="resumen">Resumen</button>
   <button class="tab" data-v="GK">Arqueros</button>
@@ -205,6 +207,7 @@
   <button class="tab" data-v="metricas">Métricas</button>
   <button class="tab" data-v="fases">Por fase</button>
   <button class="tab" data-v="mapas">Mapas</button>
+  <button class="tab" data-v="apif">📈 API-Football</button>
 </div></nav>
 </div>
 <main>
@@ -219,6 +222,9 @@
   <section class="view" id="v-metricas"></section>
   <section class="view" id="v-fases"></section>
   <section class="view" id="v-mapas"></section>
+  <section class="view" id="v-apif"><h2>Temporada completa · API-Football</h2>
+    <p class="sub" style="margin:0 0 10px">Complementa el autoanálisis Hudl (últimos partidos) con la temporada entera de Liga 2026: cuándo recibimos los goles, cómo cuidamos las ventajas, cómo usamos el plantel y qué rinde cada dibujo.</p>
+    <div id="apifNos"></div></section>
 </main>
 <div class="ov" id="ov"><div class="modal" id="modalBox"></div></div>
 <script>
@@ -575,7 +581,7 @@ function metJugTable(d){const p=N.players.find(x=>x.d===d),serie=PM.jug[String(d
   $('#metjbody').innerHTML=`<div class="scroll-x"><table class="mt"><caption>#${p.d} ${esc(p.n)} · ${esc(p.pos)}</caption>${head}${rows}</table></div>`;
 }
 /* Lazy render: solo la vista activa al inicio; el resto se dibuja al abrir su pestaña (mucho más ágil en móvil). */
-const RENDERV={resumen:renderResumen,GK:()=>renderGroup('GK'),DEF:()=>renderGroup('DEF'),LAT:()=>renderGroup('LAT'),VOL:()=>renderGroup('VOL'),DEL:()=>renderGroup('DEL'),informe:renderInforme,campo:renderCampo,metricas:renderMetricas,fases:renderFases,mapas:renderMapas};
+const RENDERV={resumen:renderResumen,GK:()=>renderGroup('GK'),DEF:()=>renderGroup('DEF'),LAT:()=>renderGroup('LAT'),VOL:()=>renderGroup('VOL'),DEL:()=>renderGroup('DEL'),informe:renderInforme,campo:renderCampo,metricas:renderMetricas,fases:renderFases,mapas:renderMapas,apif:()=>{if(window.APFUI)APFUI.montar('#apifNos',{equipo:'Coquimbo Unido',bloques:['kpis','tramos','ventajas','partidos','formaciones','reparto','plantel']});}};
 const viewDone={};
 function showView(v){ if(viewDone[v])return; viewDone[v]=true; try{(RENDERV[v]||function(){})();}catch(e){console.error('render '+v,e);} }
 showView('resumen');

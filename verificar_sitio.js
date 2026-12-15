@@ -91,18 +91,26 @@ if(RIV&&RIV.fixture){
   const fut=(RIV.fixture||[]).filter(r=>r.date> lastPlayed).sort((a,b)=>a.date<b.date?-1:1);
   next=fut[0]||null;
 }
-if(!next) warn('no pude derivar el próximo rival de rivales_prematch');
+const TEMP=loadConst('temporada_2026.js','TEMPORADA');
+if(!next && TEMP && TEMP.proximos && TEMP.proximos.length){
+  // temporada cerrada: la tarjeta debe mostrar el primer compromiso de temporada_2026.js
+  const p0=TEMP.proximos[0];
+  const idx0=exists('index.html')?fs.readFileSync('index.html','utf8'):'';
+  const m0=idx0.match(/id="cmdNextVs"[^>]*>([\s\S]*?)<\/div>/);
+  (m0&&m0[1].includes(p0.comp.split(' ')[0]))?ok(`temporada cerrada: la portada muestra el próximo compromiso (${p0.comp})`):bad(`la tarjeta de próximo del index no muestra "${p0.comp}"`);
+}
+else if(!next) warn('no pude derivar el próximo rival de rivales_prematch');
 else{
   const comp = next.comp==='COPA'?'Copa Chile':next.comp==='LIG'?'liga':next.comp;
   ok(`próximo partido derivado: ${next.opp} (${next.date}, ${next.ven==='H'?'local':'visita'}, ${comp})`);
   // ¿lo muestra el dashboard EN EL ELEMENTO del próximo partido (no en cualquier parte)?
-  const idx=exists('index_conapi.html')?fs.readFileSync('index_conapi.html','utf8'):'';
+  const idx=exists('index.html')?fs.readFileSync('index.html','utf8'):'';
   const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[^a-z]/g,'');
   const lastWord=next.opp.trim().split(/\s+/).pop().replace(/[.'`]/g,''); // palabra distintiva: Chile, Limache, Higgins...
   const mNext=idx.match(/id="cmdNextVs"[^>]*>([\s\S]*?)<\/div>/);
   const mMeta=idx.match(/id="cmdNextMeta"[^>]*>([\s\S]*?)<\/div>/);
   const zone=(mNext?mNext[1]:'')+' '+(mMeta?mMeta[1]:'');
-  (norm(zone).includes(norm(lastWord)))?ok(`index_conapi muestra "${next.opp}" en la tarjeta de próximo partido`):bad(`la tarjeta de próximo partido del index NO coincide con "${next.opp}" (dice: "${zone.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim().slice(0,60)}")`);
+  (norm(zone).includes(norm(lastWord)))?ok(`index muestra "${next.opp}" en la tarjeta de próximo partido`):bad(`la tarjeta de próximo partido del index NO coincide con "${next.opp}" (dice: "${zone.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim().slice(0,60)}")`);
   // ¿tiene módulo Wyscout? (buscar por contenido: qué archivo monta ese rival)
   const modFile=fs.readdirSync('.').filter(f=>/^wyscout_[a-z]+\.js$/.test(f)).find(f=>fs.readFileSync(f,'utf8').includes('WYSCOUT.equipos["'+next.opp+'"]'));
   modFile?ok(`módulo del próximo rival presente (${modFile})`):warn(`sin módulo Wyscout para "${next.opp}" — lectura proxy`);
@@ -184,7 +192,7 @@ function initCheck(page){
   // .call(window): ata 'this' a la ventana mock para que los módulos UMD (ej. registro_core.js) asignen bien
   try{ new Function('document','window','localStorage','Chart','navigator',code).call(window,document,window,localStorage,Chart,navigator); return null; }catch(e){ return e.message; }
 }
-const PAGES=['index_conapi.html','lectura_de_nosotros.html','lecturas_rivales.html','acumulado_wyscout.html','coquimbo_dashboard.html','formativo.html','glosario.html','registro_en_vivo.html','presentacion.html','identidad.html'].filter(exists);
+const PAGES=['index.html','lectura_de_nosotros.html','lecturas_rivales.html','acumulado_wyscout.html','coquimbo_dashboard.html','formativo.html','glosario.html','registro_en_vivo.html','presentacion.html','identidad.html'].filter(exists);
 for(const p of PAGES){ const err=initCheck(p); err?bad(`${p} => ${err}`):ok(`${p}`); }
 
 /* ===== RESUMEN ===== */

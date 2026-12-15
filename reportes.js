@@ -10,13 +10,13 @@
    Estados válidos: "DATO" | "REQUIERE_VERIFICACION" | "HIPOTESIS"
    ========================================================================= */
 const REPORTES = {
-  actualizado: "2026-10-28",
+  actualizado: "2026-12-15",
 
   // ---- Perfil interpretativo de Coquimbo (2026) ----
   coquimbo: {
-    titular: "Campeón vigente 2025 · reactivo, intenso y de ataque lateral",
+    titular: "Campeón de la Copa de la Liga 2026 · 5º en la Liga · reactivo, intenso y de ataque lateral",
     perfil: [
-      "ACTUALIDAD (al 04-11): 26 PJ · 10-5-11 · 35 pts · 8º, DG +2 (GF 38 / GC 36). RACHA DE 3 VICTORIAS: tras golear 5-2 a Colo-Colo y caer 2-1 ante Ñublense, GANAMOS 1-0 a Unión La Calera (fecha 26) con gol de Riveros (63') y jugando con 10 desde el minuto 22 (roja de Cabrera): la identidad reactiva se sostiene incluso en inferioridad y Riveros responde a la ausencia de Johansen. Próximo: Audax Italiano (VISITA, La Florida).",
+      "CIERRE 2026 (al 15-12): CAMPEÓN DE LA COPA DE LA LIGA (3-0 a O'Higgins en la final, 14-11) y cupo Chile 3 a la Libertadores 2027. Liga: 30 PJ · 13-5-12 · 44 pts · 5º (empatado en puntos con Everton, 4º por diferencia de gol), GF 45 / GC 40 (CFDB). Cierre en baja: tres derrotas seguidas (0-2 y 0-3 ante U. de Chile en la semifinal de Copa Chile, y 2-1 en Rancagua en la última fecha). Próximo: sorteo de la fase previa de Libertadores el jueves 17-12 y Supercopa 2027 (fecha por definir)",
       "Equipo REACTIVO, no dominador: posesión ~50% y correlación posesión→goles negativa. Ante rivales que se cierran debe evitar la 'trampa del dominio': lo logró venciendo 1-0 a U. de Concepción con 60% de balón, tras insistir hasta el 85'.",
       "Ataque muy LATERAL: 24,0 centros/partido (rango 10–47). Es su sello y su límite: si le cierran las bandas, se vuelve previsible. Contrapunto: ante Colo-Colo (5-2) ganó con solo 29% de balón y 10 centros, golpeando por dentro y en transición (6 big chances a 0, CFDB).",
       "Dos deudas de fondo agravadas: se le escapan los CIERRES (colapsó 1-2→4 vs U. de Chile en 8') y es un COLADOR de visita (1,83 GC/PJ frente a 0,78 de local).",

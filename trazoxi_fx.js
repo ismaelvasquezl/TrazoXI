@@ -30,11 +30,15 @@
     var views=document.querySelectorAll('.view'), i;
     for(i=0;i<views.length;i++){ (function(v){
       try{
+        // Solo actúa al PASAR de inactiva a activa. Antes reaccionaba a cualquier cambio de
+        // clase, incluido su propio fx-cf, y entraba en un bucle infinito que colgaba la página.
         var mo=new MutationObserver(function(){
-          if(v.classList.contains('active')){
+          var act=v.classList.contains('active');
+          if(act && !v.__fxAct){
+            v.__fxAct=true;
             if(!reduce){ v.classList.remove('fx-cf'); void v.offsetWidth; v.classList.add('fx-cf'); }
             mark(v); observe();
-          }
+          } else if(!act){ v.__fxAct=false; }
         });
         mo.observe(v,{attributes:true,attributeFilter:['class']});
       }catch(e){}
